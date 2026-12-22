@@ -1,20 +1,12 @@
 # Gridiron Analytics
 
-Explore NFL player performance and team efficiency. Phase 1 downloads weekly player and team stats and play-by-play from [nflverse](https://github.com/nflverse/nflverse-data) via nflreadpy.
+[Open the 2024 NFL dashboard](https://jakobe6625.github.io/gridiron-analytics/)
 
-## Run locally
+Compare weekly offensive production, rank teams and search player leaders across the regular season and playoffs. The published app uses a fixed snapshot of [nflverse](https://github.com/nflverse/nflverse-data) data and runs entirely in the browser.
 
-Tested with Python 3.13 and Node 22 on Windows. From the repository root in PowerShell run
+## Local development
 
-~~~powershell
-python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
-.\.venv\Scripts\python ingest.py 2024
-.\.venv\Scripts\python -m pytest -q
-.\.venv\Scripts\python -m uvicorn api:app
-~~~
-
-Open http://127.0.0.1:8000/api/seasons/2024 to see row counts. In another terminal from the same folder run
+Use Node 22. From the repository root run
 
 ~~~powershell
 cd frontend
@@ -22,14 +14,20 @@ npm ci
 npm run dev
 ~~~
 
-Open the printed Vite URL and click **Check import**. The development proxy forwards /api to FastAPI. Use npm run build to check compilation.
+## Refresh the 2024 snapshot
 
-## Data flow
+With Python 3.13, from the repository root run
 
-Replace 2024 with another available season to add it. Internet access is required for imports. The script validates the season and identifiers before replacing files in data/<year>/. Each run refreshes that season without appending duplicates. Parquet preserves the source columns for offline analysis. FastAPI reads a small JSON summary so checking an import requires no live downloads. Missing seasons return HTTP 404.
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python ingest.py 2024
+.\.venv\Scripts\python export_season.py
+.\.venv\Scripts\python -m pytest -q
+~~~
 
-The 2024 sample covered 32 teams and 285 games including playoffs. Player and team counts in the UI are weekly records. Play-by-play includes administrative events. Filter those before calculating efficiency. Source corrections may change counts.
+The importer saves weekly and play-level Parquet files locally. Only aggregate data goes into frontend/season.json. The optional FastAPI import summary is available at /api/seasons/2024 with uvicorn api:app. The dashboard runs independently of that service and PostgreSQL.
 
-## Optional database for Phase 2
+## Publish
 
-With Docker Compose installed, set POSTGRES_PASSWORD in an ignored local .env file and run docker compose up -d db. PostgreSQL listens on localhost port 5432 with database and user gridiron. Database loading and the analytics dashboard are planned for later phases.
+Run npm --prefix frontend run build after installing the frontend dependencies. Copy frontend/dist/index.html and frontend/dist/assets to the repository root, replacing the previous build. Commit the source and built files to main. GitHub Pages serves the root of main.
