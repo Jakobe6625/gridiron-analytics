@@ -43,3 +43,9 @@ Team logos load from the ESPN image CDN with an abbreviation fallback. Inter and
 Trend combines each player's last three recorded games with the season average at equal weight, then applies the matchup factors. Use node --test frontend/projection.test.mjs to run the model checks.
 
 The NFL headlines workflow checks ESPN every 15 minutes and commits changed headline metadata only. The News tab checks that snapshot on open, every five minutes and on manual refresh. Story times are local to the visitor. The last bundled snapshot is available if the feed cannot load.
+
+## Projection accuracy
+
+From the root run python accuracy.py 2026 and then node accuracy.mjs 2026 after ingest. Use node --test accuracy.test.mjs frontend/projection.test.mjs to verify the results. Historical years require their corresponding local player and team Parquet files.
+
+The tracker compares single-game yards and TDs for regular-season appearances after three prior recorded games. The current game never enters training. Each game uses the same compare function as the projections page. Historical tests use today's corrected source data and earlier weeks only. The upcoming week is frozen in the locks field of frontend/public/accuracy/2026.json after all earlier weeks are complete and before its first scheduled calendar date in UTC. Keep that file when refreshing to preserve pregame forecasts. Missing appearances and mismatched team or opponent records are excluded. Lower mean absolute error is better. The tracker is not a test of projected full-season totals.

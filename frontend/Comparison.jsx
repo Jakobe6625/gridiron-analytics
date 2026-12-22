@@ -54,8 +54,7 @@ export default function Comparison({ list, cat, names, Logo, sort, setSort }) {
           <p>
             All three assume every remaining game is played. Injuries and role
             changes are excluded. Small samples can mislead. Totals use
-            unrounded forecasts. The models have not been backtested for
-            accuracy.
+            unrounded forecasts. See Accuracy for single-game results.
           </p>
         </details>
       </div>

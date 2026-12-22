@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/refresh.yml", "matchups.py", "export_season.py", "ingest.py"]
+    paths: [".github/workflows/refresh.yml", "accuracy.py", "accuracy.mjs", "frontend/projection.mjs", "matchups.py", "export_season.py", "ingest.py"]
 
 permissions:
   contents: write
@@ -18,6 +18,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
@@ -26,9 +31,12 @@ jobs:
         run: |
           python ingest.py 2026
           python export_season.py 2026
+          python accuracy.py 2026
+          node accuracy.mjs 2026
+          node --test accuracy.test.mjs frontend/projection.test.mjs
       - name: Publish changed statistics
         run: |
-          git add frontend/seasons/2026.json
+          git add frontend/seasons/2026.json frontend/public/accuracy/2026.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

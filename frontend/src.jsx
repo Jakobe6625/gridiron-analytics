@@ -1,3 +1,4 @@
+import Accuracy from "./Accuracy.jsx";
 import News from "./News.jsx";
 import Comparison from "./Comparison.jsx";
 import { compare } from "./projection.mjs";
@@ -400,7 +401,7 @@ function App() {
             {menu ? "×" : "☰"}
           </button>
           <nav id="navigation" className={menu ? "open" : ""}>
-            {["Overview", "Teams", "Players", "News"].map((p) => (
+            {["Overview", "Teams", "Players", "Accuracy", "News"].map((p) => (
               <button
                 key={p}
                 aria-current={page === p ? "page" : undefined}
@@ -434,6 +435,8 @@ function App() {
       <main className="wrap">
         {page === "News" ? (
           <News />
+        ) : page === "Accuracy" ? (
+          <Accuracy key={year} year={year} />
         ) : (
           <>
             {" "}
@@ -483,7 +486,7 @@ function App() {
         <footer>
           <div className="row">
             <b>© {new Date().getFullYear()} Gridiron Analytics</b>
-            {page !== "News" && (
+            {page !== "News" && page !== "Accuracy" && (
               <span
                 role="status"
                 className={status.includes("unavailable") ? "warn" : "health"}
