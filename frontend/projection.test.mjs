@@ -93,8 +93,34 @@ test("all matchups are reciprocal and all three forecast categories preserve V1"
       for (const k of ["yards", "tds"]) {
         assert.equal(result[k].total, base[k].total);
         assert.ok(Number.isFinite(result[k].adjusted));
+        assert.ok(Number.isFinite(result[k].trend));
+        assert.equal(p.recent.length, Math.min(3, p.games));
+        if (p.games <= 3) assert.equal(result[k].trend, result[k].adjusted);
         for (const g of result.schedule)
           assert.ok(g[k].rank >= 1 && g[k].rank <= 32);
       }
     }
+});
+test("recent form changes future games only and keeps both earlier projections", () => {
+  const player = {
+    games: 10,
+    latestTeam: "A",
+    passing_yards: 2000,
+    passing_tds: 20,
+    recent: [300, 0, 600].map((passing_yards) => ({
+      passing_yards,
+      passing_tds: 1,
+    })),
+  };
+  const data = {
+    remaining: { A: [{ opponent: "B" }] },
+    defense: {
+      B: { passing_yards: { ratio: 1.2 }, passing_tds: { ratio: 1 } },
+    },
+  };
+  const p = compare(player, "passing", new Map([["A", 16]]), data);
+  assert.equal(p.yards.total, 2200);
+  assert.equal(p.yards.adjusted, 2220);
+  assert.equal(p.yards.trend, 2275);
+  assert.equal(p.tds.trend, 22);
 });

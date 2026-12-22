@@ -37,3 +37,9 @@ Run npm --prefix frontend run build after installing the frontend dependencies. 
 The Refresh NFL data workflow runs at 05:23, 11:23, 17:23 and 23:23 UTC, or manually from Actions. It checks 2026 only and commits changed summaries when game coverage matches and previous games are retained. The browser loads the latest 2026 summary from main on page load, falling back to the bundled data on failure. The 2024 and 2025 seasons are archived. To add a future year, update the workflow and frontend season list and rebuild.
 
 Team logos load from the ESPN image CDN with an abbreviation fallback. Inter and Barlow Condensed are served locally under the included font licenses.
+
+## Trends and NFL news
+
+Trend combines each player's last three recorded games with the season average at equal weight, then applies the matchup factors. Use node --test frontend/projection.test.mjs to run the model checks.
+
+The NFL headlines workflow checks ESPN every 15 minutes and commits changed headline metadata only. The News tab checks that snapshot on open, every five minutes and on manual refresh. Story times are local to the visitor. The last bundled snapshot is available if the feed cannot load.

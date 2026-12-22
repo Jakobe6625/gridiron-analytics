@@ -41,11 +41,14 @@ def build(year):
                                 (pl.col("passing_yards") + pl.col("sack_yards_lost")).alias("pass"),
                                 pl.col("rushing_yards").alias("rush"),
                                 "epa", "snaps", "wins").sort("week", "team")
+        if players.filter(segment).select("player_id","game_id").is_duplicated().any():
+            raise ValueError("Duplicate player games")
         totals = (players.filter(segment).sort("week").group_by("player_id")
                   .agg(pl.col("player_display_name").last().alias("name"),
                        pl.col("game_id").n_unique().alias("games"),
                        pl.col("team").last().alias("latestTeam"),
                        pl.col("team").unique(maintain_order=True).str.join("/"),
+                       pl.struct(["week", *stats]).tail(3).alias("recent"),
                        *[pl.col(k).sum() for k in stats])
                   .filter(pl.any_horizontal([pl.col(k) != 0 for k in stats]))
                   .sort("player_id").drop("player_id"))

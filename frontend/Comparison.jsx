@@ -23,6 +23,7 @@ export default function Comparison({ list, cat, names, Logo, sort, setSort }) {
             onChange={(e) => setSort(e.target.value)}
           >
             <option value="total">Rank by average-based yards</option>
+            <option value="trend">Rank by trend yards</option>
             <option value="adjusted">Rank by matchup yards</option>
           </select>
         </div>
@@ -46,10 +47,15 @@ export default function Comparison({ list, cat, names, Logo, sort, setSort }) {
             rates stand among 32 teams, with ties sharing a rank.
           </p>
           <p>
-            Both assume every remaining game is played. Injuries and role
+            <b>Trend</b> averages the last three recorded games and the full
+            season with equal weight, then applies the same matchup adjustments.
+            With three or fewer recorded games, Trend equals Matchup.
+          </p>
+          <p>
+            All three assume every remaining game is played. Injuries and role
             changes are excluded. Small samples can mislead. Totals use
-            unrounded forecasts. The matchup model has not been tested for
-            better accuracy.
+            unrounded forecasts. The models have not been backtested for
+            accuracy.
           </p>
         </details>
       </div>
@@ -59,6 +65,7 @@ export default function Comparison({ list, cat, names, Logo, sort, setSort }) {
           <span>Player</span>
           <span>Average</span>
           <span>Matchup</span>
+          <span>Trend</span>
           <span />
         </div>
         {list.map((r) => (
@@ -74,7 +81,7 @@ export default function Comparison({ list, cat, names, Logo, sort, setSort }) {
                   </small>
                 </span>
               </span>
-              {["total", "adjusted"].map((k) => (
+              {["total", "adjusted", "trend"].map((k) => (
                 <span key={k} className={k === sort ? "chosen" : ""}>
                   <b>{num(r.yards[k])}</b> yd<small>{r.tds[k]} TD</small>
                 </span>
@@ -89,11 +96,27 @@ export default function Comparison({ list, cat, names, Logo, sort, setSort }) {
                 TD &nbsp; <b>Per game</b> {r.yards.average.toFixed(1)} yd ·{" "}
                 {r.tds.average.toFixed(2)} TD
               </p>
+              <div className="recent">
+                <b>
+                  Last {r.recent.length}{" "}
+                  {r.recent.length === 1 ? "game" : "games"}
+                </b>
+                {r.recent.map((g) => (
+                  <span key={g.week}>
+                    W{g.week} · {g[cat + "_yards"]} yd · {g[cat + "_tds"]} TD
+                  </span>
+                ))}
+                <b>
+                  Avg {r.yards.recent.toFixed(1)} yd · {r.tds.recent.toFixed(2)}{" "}
+                  TD
+                </b>
+              </div>
               <div className="game headings">
                 <span>Opponent</span>
                 <span>Yards defense</span>
                 <span>TD defense</span>
-                <span>Forecast</span>
+                <span>Matchup</span>
+                <span>Trend</span>
               </div>
               {r.schedule.map((g) => (
                 <div key={g.week} className="game">
@@ -111,6 +134,10 @@ export default function Comparison({ list, cat, names, Logo, sort, setSort }) {
                   <div>
                     <b>{g.yards.value.toFixed(1)} yd</b>
                     <small>{g.tds.value.toFixed(2)} TD</small>
+                  </div>
+                  <div>
+                    <b>{g.yards.trend.toFixed(1)} yd</b>
+                    <small>{g.tds.trend.toFixed(2)} TD</small>
                   </div>
                 </div>
               ))}

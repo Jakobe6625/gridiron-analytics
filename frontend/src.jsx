@@ -1,3 +1,4 @@
+import News from "./News.jsx";
 import Comparison from "./Comparison.jsx";
 import { compare } from "./projection.mjs";
 import React, { useState } from "react";
@@ -337,6 +338,9 @@ function App() {
       })
       .then((next) => {
         if (
+          next.REG.players.every(
+            (p) => p.recent?.length === Math.min(3, p.games),
+          ) &&
           next.REG.defense &&
           next.REG.remaining &&
           next.REG.teams.length >= y2026.REG.teams.length &&
@@ -396,7 +400,7 @@ function App() {
             {menu ? "×" : "☰"}
           </button>
           <nav id="navigation" className={menu ? "open" : ""}>
-            {["Overview", "Teams", "Players"].map((p) => (
+            {["Overview", "Teams", "Players", "News"].map((p) => (
               <button
                 key={p}
                 aria-current={page === p ? "page" : undefined}
@@ -407,73 +411,86 @@ function App() {
               </button>
             ))}
           </nav>
-          <select
-            className="year"
-            aria-label="NFL season"
-            value={year}
-            onChange={(e) => {
-              setYear(e.target.value);
-              setPhase("REG");
-            }}
-          >
-            {["2026", "2025", "2024"].map((y) => (
-              <option key={y} value={y}>
-                NFL {y}
-              </option>
-            ))}
-          </select>
+          {page !== "News" && (
+            <select
+              className="year"
+              aria-label="NFL season"
+              value={year}
+              onChange={(e) => {
+                setYear(e.target.value);
+                setPhase("REG");
+              }}
+            >
+              {["2026", "2025", "2024"].map((y) => (
+                <option key={y} value={y}>
+                  NFL {y}
+                </option>
+              ))}
+            </select>
+          )}
           <ThemePicker />
         </div>
       </header>
       <main className="wrap">
-        <div className="row title">
-          <div>
-            <h1>
-              {page === "Overview"
-                ? "League overview"
-                : page === "Players"
-                  ? "Player leaders"
-                  : "Team rankings"}
-            </h1>
-            <div className="meta">
-              {year} NFL · {games.length / 2} games · Through week{" "}
-              {Math.max(...games.map((g) => g.week))}
+        {page === "News" ? (
+          <News />
+        ) : (
+          <>
+            {" "}
+            <div className="row title">
+              <div>
+                <h1>
+                  {page === "Overview"
+                    ? "League overview"
+                    : page === "Players"
+                      ? "Player leaders"
+                      : "Team rankings"}
+                </h1>
+                <div className="meta">
+                  {year} NFL · {games.length / 2} games · Through week{" "}
+                  {Math.max(...games.map((g) => g.week))}
+                </div>
+              </div>
+              <div className="switch">
+                {["REG", "POST"].map((p) => (
+                  <button
+                    key={p}
+                    disabled={!season[p]}
+                    title={
+                      season[p] ? undefined : "No playoff games available yet"
+                    }
+                    aria-pressed={phase === p}
+                    onClick={() => setPhase(p)}
+                  >
+                    {p === "REG" ? "Regular season" : "Playoffs"}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-          <div className="switch">
-            {["REG", "POST"].map((p) => (
-              <button
-                key={p}
-                disabled={!season[p]}
-                title={season[p] ? undefined : "No playoff games available yet"}
-                aria-pressed={phase === p}
-                onClick={() => setPhase(p)}
-              >
-                {p === "REG" ? "Regular season" : "Playoffs"}
-              </button>
-            ))}
-          </div>
-        </div>
-        <Dashboard
-          season={season}
-          metric={metric}
-          change={change}
-          cat={cat}
-          choose={choose}
-          key={year + phase + page + games.length}
-          page={page}
-          phase={phase}
-          go={go}
-        />
+            <Dashboard
+              season={season}
+              metric={metric}
+              change={change}
+              cat={cat}
+              choose={choose}
+              key={year + phase + page + games.length}
+              page={page}
+              phase={phase}
+              go={go}
+            />
+          </>
+        )}{" "}
         <footer>
           <div className="row">
             <b>© {new Date().getFullYear()} Gridiron Analytics</b>
-            <span
-              role="status"
-              className={status.includes("unavailable") ? "warn" : "health"}
-            >
-              {year === "2026" ? status : "Archived season"}
-            </span>
+            {page !== "News" && (
+              <span
+                role="status"
+                className={status.includes("unavailable") ? "warn" : "health"}
+              >
+                {year === "2026" ? status : "Archived season"}
+              </span>
+            )}
             <div className="links">
               <a href="https://github.com/nflverse/nflverse-data">
                 Data source ↗

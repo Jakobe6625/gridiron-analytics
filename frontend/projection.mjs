@@ -20,15 +20,31 @@ export function compare(player, category, played, { remaining, defense }) {
   const base = project(player, category, played);
   const games = remaining[player.latestTeam];
   if (games.length !== base.left) throw Error("Incomplete schedule");
+  const recent = player.recent || [];
+  for (const k of ["yards", "tds"]) {
+    const stat = base[k];
+    stat.recent = recent.length
+      ? recent.reduce((sum, g) => sum + g[category + "_" + k], 0) /
+        recent.length
+      : stat.average;
+    stat.blend = (stat.average + stat.recent) / 2;
+  }
   const schedule = games.map((game) => {
     const opponent = defense[game.opponent];
     function forecast(k) {
       const rate = opponent[category + "_" + k];
-      return { ...rate, value: base[k].average * factor(rate.ratio) };
+      return {
+        ...rate,
+        value: base[k].average * factor(rate.ratio),
+        trend: base[k].blend * factor(rate.ratio),
+      };
     }
     return { ...game, yards: forecast("yards"), tds: forecast("tds") };
   });
   for (const k of ["yards", "tds"]) {
+    base[k].trend = Math.round(
+      base[k].actual + schedule.reduce((sum, g) => sum + g[k].trend, 0),
+    );
     base[k].adjusted = Math.round(
       base[k].actual + schedule.reduce((sum, g) => sum + g[k].value, 0),
     );
