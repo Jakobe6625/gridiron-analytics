@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: gridiron
+      POSTGRES_USER: gridiron
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD locally}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - gridiron:/var/lib/postgresql/data
+volumes:
+  gridiron:
