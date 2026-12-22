@@ -937,3 +937,173 @@ input:focus-visible,
     max-width: 100%;
   }
 }
+
+:root {
+  --series1: #087f70;
+  --series2: #4765e8;
+  --series3: #ec782d;
+  --grid: #e2e8ee;
+  --surface: white;
+}
+.themePicker {
+  position: relative;
+  display: grid;
+  align-items: center;
+}
+.themePicker svg {
+  position: absolute;
+  left: 10px;
+  pointer-events: none;
+  color: #73e4c4;
+}
+.themePicker select {
+  padding-left: 34px;
+  background: #1c304a;
+  border-color: #45566b;
+  color: white;
+  color-scheme: dark;
+}
+@media (max-width: 960px) {
+  .themePicker select {
+    width: 38px;
+    height: 38px;
+    opacity: 0;
+    padding: 0;
+  }
+  .themePicker {
+    background: #1c304a;
+    box-shadow: inset 0 0 0 1px #45566b;
+    border-radius: 8px;
+  }
+  .themePicker:focus-within {
+    outline: 3px solid #3098e9;
+  }
+}
+@media (max-width: 800px) and (min-width: 721px) {
+  nav {
+    gap: 2px;
+  }
+  .brand strong {
+    font-size: 17px;
+  }
+}
+@media (max-width: 370px) {
+  .brand strong span {
+    display: none;
+  }
+  header .row {
+    gap: 3px;
+  }
+}
+:root[data-theme="dark"] {
+  --series1: #52e0b3;
+  --series2: #92abff;
+  --series3: #ffa35f;
+  --grid: #374a60;
+  --surface: #142237;
+  --muted: #afc0d5;
+  --text: #f1f6ff;
+  --accent: #65e5c2;
+  --edge: #2c3d54;
+}
+[data-theme="dark"] body {
+  background: #0a1220;
+  color: var(--text);
+}
+[data-theme="dark"] header {
+  background: #0c182a;
+  border-bottom: 1px solid var(--edge);
+}
+[data-theme="dark"] section {
+  background: var(--surface);
+  border-color: var(--edge);
+}
+[data-theme="dark"] .card {
+  background: linear-gradient(
+    110deg,
+    var(--surface) 45%,
+    color-mix(in srgb, var(--club) 27%, #253751)
+  );
+  border-color: var(--edge);
+}
+[data-theme="dark"] .card::before {
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 7px,
+    #ffffff0d 7px 9px
+  );
+}
+[data-theme="dark"] .card label:before {
+  background: color-mix(in srgb, var(--club) 55%, white);
+}
+[data-theme="dark"] .card:hover {
+  border-color: var(--accent);
+}
+[data-theme="dark"] .crest {
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 4px 8px #0005);
+}
+[data-theme="dark"] .badge {
+  background: #e8eff8;
+  border-radius: 50%;
+  padding: 2px;
+}
+[data-theme="dark"]
+  :is(
+    .meta,
+    label,
+    small,
+    footer,
+    details,
+    .paceInfo p,
+    .paceInfo details,
+    .switch button
+  ) {
+  color: var(--muted);
+}
+[data-theme="dark"] .switch {
+  background: #080f1b;
+}
+[data-theme="dark"] .switch button[aria-pressed="true"] {
+  background: #24415a;
+  color: var(--text);
+}
+[data-theme="dark"] :is(.forecast summary, .breakdown b) {
+  color: var(--text);
+}
+[data-theme="dark"] main :is(input, select) {
+  background: #1d3048;
+  color: var(--text);
+  border-color: #40546c;
+}
+[data-theme="dark"] input::placeholder {
+  color: var(--muted);
+}
+[data-theme="dark"] .legend div {
+  background: #1d3048;
+  border-color: #40546c;
+}
+[data-theme="dark"] .plot svg {
+  fill: var(--muted);
+}
+[data-theme="dark"] .plot aside {
+  background: #060e1ef5;
+  border: 1px solid #45566b;
+}
+[data-theme="dark"]
+  :is(.link, a, .accent, .paceInfo summary, .forecast .chosen, .arrow) {
+  color: var(--accent);
+}
+[data-theme="dark"] :is(.rank, .forecast, td, footer, .game) {
+  border-color: var(--edge);
+}
+[data-theme="dark"] :is(th, .headings) {
+  color: #c6d6ea;
+  background: #1e314a;
+}
+[data-theme="dark"]
+  :is(tr:hover, .forecast summary:hover, .forecast[open] summary, .paceInfo) {
+  background: #143440;
+}
+[data-theme="dark"] .health:before {
+  background: var(--accent);
+}

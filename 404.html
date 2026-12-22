@@ -2,12 +2,35 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      let preference = "system";
+      try {
+        const saved = localStorage.getItem("gridiron-theme");
+        if (saved === "dark" || saved === "light") preference = saved;
+      } catch {}
+      document.documentElement.dataset.preference = preference;
+      document.documentElement.dataset.theme =
+        preference === "system"
+          ? matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light"
+          : preference;
+    </script>
+    <style>
+      html {
+        background: #f2f5f8;
+      }
+      html[data-theme="dark"] {
+        background: #0a1220;
+        color-scheme: dark;
+      }
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Page not found | Gridiron Analytics</title>
     <link rel="icon" href="/gridiron-analytics/favicon.svg" />
     <style>
       body {
-        background: #101e32;
+        background: inherit;
         color: white;
         display: grid;
         place-items: center;
@@ -18,6 +41,12 @@
       b,
       a {
         color: #52e0b3;
+      }
+      html[data-theme="light"] body {
+        color: #132238;
+      }
+      html[data-theme="light"] :is(b, a) {
+        color: #00765f;
       }
       h1 {
         font-size: clamp(30px, 6vw, 60px);

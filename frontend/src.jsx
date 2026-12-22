@@ -1,4 +1,4 @@
-﻿import Comparison from "./Comparison.jsx";
+import Comparison from "./Comparison.jsx";
 import { compare } from "./projection.mjs";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -47,7 +47,7 @@ WAS Washington Commanders`
     .split("\n")
     .map((s) => [s.split(" ")[0], s.slice(s.indexOf(" ") + 1)]),
 );
-const colors = ["#087f70", "#4765e8", "#ec782d"];
+const colors = ["var(--series1)", "var(--series2)", "var(--series3)"];
 const categories = ["passing", "rushing", "receiving"];
 const metrics = {
   yards: "Yards / game",
@@ -197,7 +197,7 @@ function Chart({ selected, metric, post }) {
               x2="638"
               y1={230 - 51 * i}
               y2={230 - 51 * i}
-              stroke="#e2e8ee"
+              stroke="var(--grid)"
               strokeDasharray="4 3"
             />
           </g>
@@ -224,7 +224,7 @@ function Chart({ selected, metric, post }) {
                 cx={x(g.week)}
                 cy={y(g[metric])}
                 r="4"
-                stroke="white"
+                stroke="var(--surface)"
                 strokeWidth="1.5"
               />
             ))}
@@ -261,6 +261,63 @@ function Chart({ selected, metric, post }) {
           })}
         </aside>
       )}
+    </div>
+  );
+}
+function ThemePicker() {
+  const root = document.documentElement;
+  const [mode, setMode] = useState(root.dataset.preference);
+  React.useEffect(() => {
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    function apply() {
+      root.dataset.preference = mode;
+      root.dataset.theme =
+        mode === "system" ? (system.matches ? "dark" : "light") : mode;
+    }
+    apply();
+    system.addEventListener("change", apply);
+    return () => system.removeEventListener("change", apply);
+  }, [mode]);
+  function choose(event) {
+    const next = event.target.value;
+    setMode(next);
+    try {
+      localStorage.setItem("gridiron-theme", next);
+    } catch {
+      // The choice still works for this visit when storage is disabled.
+    }
+  }
+  return (
+    <div className="themePicker" title={"Theme · " + mode}>
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        aria-hidden="true"
+      >
+        {mode === "system" ? (
+          <>
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <path d="M12 17v4M7 21h10" />
+          </>
+        ) : mode === "dark" ? (
+          <path d="M21 14A9.5 9.5 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z" />
+        ) : (
+          <>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+          </>
+        )}
+      </svg>
+      <select aria-label="Theme" value={mode} onChange={choose}>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
     </div>
   );
 }
@@ -365,6 +422,7 @@ function App() {
               </option>
             ))}
           </select>
+          <ThemePicker />
         </div>
       </header>
       <main className="wrap">

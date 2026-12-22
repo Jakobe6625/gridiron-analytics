@@ -2,6 +2,21 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      let preference = "system";
+      try {
+        const saved = localStorage.getItem("gridiron-theme");
+        if (saved === "dark" || saved === "light") preference = saved;
+      } catch {}
+      document.documentElement.dataset.preference = preference;
+      document.documentElement.dataset.theme =
+        preference === "system"
+          ? matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light"
+          : preference;
+    </script>
+    <style>html{background:#f2f5f8}html[data-theme=dark]{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#0a1220}</style>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <meta
@@ -10,8 +25,8 @@
     />
     <meta name="theme-color" content="#101e32" />
     <title>Gridiron Analytics | NFL Seasons</title>
-    <script type="module" crossorigin src="./assets/index-BDRicHAc.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-By8BtNJj.css">
+    <script type="module" crossorigin src="./assets/index-CYKR-VZO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C0ouGKQi.css">
   </head>
   <body style="margin: 0">
     <div id="root"></div>
