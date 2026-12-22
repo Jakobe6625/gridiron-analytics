@@ -1,9 +1,9 @@
 name: PostgreSQL integration
 on:
   push:
-    paths: ["database.py", "migrations/**", "test_postgres.py", "ingest.py", "compose.yaml", "team_names.json", "requirements.txt", ".github/workflows/postgres.yml"]
+    paths: ["api.py", "api_*.py", "test_api.py", "conftest.py", "database.py", "migrations/**", "test_postgres.py", "ingest.py", "compose.yaml", "team_names.json", "requirements.txt", ".github/workflows/postgres.yml"]
   pull_request:
-    paths: ["database.py", "migrations/**", "test_postgres.py", "ingest.py", "compose.yaml", "team_names.json", "requirements.txt", ".github/workflows/postgres.yml"]
+    paths: ["api.py", "api_*.py", "test_api.py", "conftest.py", "database.py", "migrations/**", "test_postgres.py", "ingest.py", "compose.yaml", "team_names.json", "requirements.txt", ".github/workflows/postgres.yml"]
   workflow_dispatch:
 permissions:
   contents: read

@@ -132,3 +132,43 @@ Remove-Item Env:RUN_POSTGRES_TESTS
 ~~~
 
 The PostgreSQL integration workflow starts a disposable Compose database on GitHub-hosted runners for database changes. It generates a temporary password per run without using repository secrets.
+## Local FastAPI backend
+
+The API is local and read-only. GitHub Pages still reads its JSON snapshots directly. No API server or database credentials are deployed to the frontend. The database routes use a read-only transaction per request. The original /api/seasons/{season} file summary also works without PostgreSQL.
+
+Complete the [PostgreSQL setup](#local-postgresql-17) first. Existing installations need migration 003 and a one-time reimport of each stored season to populate sack yardage, kneels and spikes. The following PowerShell commands use cached Parquet files. For a season without cached data, omit --from-cache to download it.
+
+~~~powershell
+.\.venv\Scripts\python database.py
+foreach ($year in 2024,2025,2026) {
+    .\.venv\Scripts\python ingest.py $year --postgres --from-cache
+}
+.\.venv\Scripts\python -m uvicorn api:app --host 127.0.0.1 --port 8000
+~~~
+
+Open [Swagger UI](http://127.0.0.1:8000/docs), select a route and choose **Try it out**. The [OpenAPI schema](http://127.0.0.1:8000/openapi.json) includes response models and query constraints. Keep this unauthenticated development service on loopback.
+
+### Example requests
+
+Run from another terminal. Search first to find the nflverse player ID.
+
+~~~powershell
+$api = 'http://127.0.0.1:8000/api'
+Invoke-RestMethod "$api/players?q=burrow&season=2026&team=CIN"
+Invoke-RestMethod "$api/players/00-0036442/stats?season=2026&phase=REG&category=passing"
+Invoke-RestMethod "$api/weekly?season=2026&week=15&category=passing&player_id=00-0036442"
+Invoke-RestMethod "$api/games?season=2025&phase=POST&week=22"
+Invoke-RestMethod "$api/teams/rankings?season=2026&metric=rush&page=1&page_size=10"
+Invoke-RestMethod "$api/teams/efficiency?season=2026&team=BUF&metric=epa"
+Invoke-RestMethod "$api/projections?season=2026&week=15&player_id=00-0036442&category=passing"
+Invoke-RestMethod "$api/seasons/2026"
+~~~
+
+- Collections return page, page_size, total and items. Pages start at 1, default to 25 records and allow up to 100. Empty or out-of-range pages return an empty items list. Player search accepts a literal case-insensitive name or ID fragment.
+- Season refers to the NFL year and is optional only for player search. Week selects one week (1-22), except for projections where it means through that regular-season week (1-18). Team accepts a two- or three-letter nflverse code such as LA, WAS or CIN. Games match either side. Player stats and logs use the team at game time.
+- Category is passing (default), rushing or receiving. Player totals and weekly logs include recorded zeroes. Phase is REG or POST. Omitting phase includes both for player search, stats, weekly logs and games.
+- Both team routes default to REG and compute league rank before filtering to a team. Metrics are yards (rankings default), pass, rush, epa (efficiency default) and success. Yardage is per game, with sack losses included in net passing. EPA is per eligible play. Success is the percentage of eligible plays with positive EPA. Run and pass plays with finite EPA count, excluding spikes and kneels.
+- Projections use PostgreSQL regular-season stats through the cutoff and the most recently recorded team. Later game results never enter the averages. Future opponents come from later game pairings in PostgreSQL and the remaining fixtures in frontend/seasons/{year}.json. The local snapshot must cover outstanding games. The 17-game models return actual, average, matchup and trend for yards and touchdowns, ordered by average-based yardage. Completed seasons return final totals. Refresh the local data and schedule with ingest.py and export_season.py when needed.
+- Invalid filters return 422. Missing player records or unimported projection periods return 404. Incomplete schedules or missing efficiency backfills return 409. Database connectivity or schema failures return 503. Check the JSON detail field for the reason.
+
+Run python -m pytest -q for offline tests. Set RUN_POSTGRES_TESTS=1 as described above to exercise the database endpoints in isolated schemas. Keep the JavaScript projection tests passing when changing model logic.

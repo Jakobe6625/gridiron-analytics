@@ -42,6 +42,8 @@ GAME = [
 PLAY = [
     "game_id",
     "play_id",
+    "qb_kneel",
+    "qb_spike",
     "qtr",
     "down",
     "ydstogo",
@@ -156,7 +158,15 @@ def prepare(folder, season):
         )
     )
     events = plays.rename({"desc": "description"}).select(PLAY)
-    integers = ["play_id", "down", "qtr", "ydstogo", "yards_gained"]
+    integers = [
+        "qb_kneel",
+        "qb_spike",
+        "play_id",
+        "down",
+        "qtr",
+        "ydstogo",
+        "yards_gained",
+    ]
     if events.filter(
         pl.any_horizontal([pl.col(k) != pl.col(k).floor() for k in integers])
     ).height:
@@ -166,7 +176,11 @@ def prepare(folder, season):
         ("teams", clubs, 1),
         ("players", people, 1),
         ("games", games, 1),
-        ("team_weekly_stats", teams.select("game_id", "team", *STATS), 2),
+        (
+            "team_weekly_stats",
+            teams.select("game_id", "team", "sack_yards_lost", *STATS),
+            2,
+        ),
         (
             "player_weekly_stats",
             players.select("game_id", "player_id", "team", "position", *STATS),

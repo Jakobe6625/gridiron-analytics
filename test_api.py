@@ -1,0 +1,144 @@
+import os
+
+import pytest
+from fastapi.testclient import TestClient
+
+import api
+import api_projections
+import database
+import ingest
+
+integration = pytest.mark.skipif(
+    os.getenv("RUN_POSTGRES_TESTS") != "1", reason="requires PostgreSQL"
+)
+
+
+def test_docs_and_missing_configuration(monkeypatch):
+    with TestClient(api.app) as client:
+        assert "SwaggerUIBundle" in client.get("/docs").text
+        spec = client.get("/openapi.json").json()
+        assert len(spec["paths"]) >= 8
+        monkeypatch.setattr(
+            database, "connect", lambda: (_ for _ in ()).throw(RuntimeError("secret"))
+        )
+        r = client.get("/api/players")
+        assert r.status_code == 503 and "secret" not in r.text
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "players?page=0",
+        "games?season=abc",
+        "weekly?season=2026&week=23",
+        "projections?season=2026&category=unknown",
+        "teams/rankings?season=2026&metric=invalid",
+        "players?page_size=101",
+        "players?unknown=1",
+        "games?season=2026&team=123",
+    ],
+)
+def test_invalid_inputs(path):
+    api.app.dependency_overrides[api.connection] = lambda: None
+    try:
+        with TestClient(api.app) as client:
+            assert client.get("/api/" + path).status_code == 422
+    finally:
+        api.app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def client(db, feeds, tmp_path):
+    database.migrate(db)
+    ingest.ingest(2026, tmp_path)
+    database.load_season(db, tmp_path / "2026", 2026)
+    api.app.dependency_overrides[api.connection] = lambda: db
+    try:
+        with TestClient(api.app) as c:
+            yield c
+    finally:
+        api.app.dependency_overrides.clear()
+
+
+@integration
+def test_player_search_stats_weekly_and_games(client):
+    players = client.get("/api/players?q=TEST&team=cin").json()
+    assert players["items"][0]["player_id"] == "p1"
+    assert client.get("/api/players?q=%25").json()["total"] == 0
+    empty = client.get("/api/players?page=2&page_size=1").json()
+    assert empty["items"] == [] and empty["total"] == 1
+    assert client.get("/api/players/p1/stats?season=2026").json()["yards"] == 200
+    assert client.get("/api/players/bad/stats?season=2026").status_code == 404
+    weekly = client.get(
+        "/api/weekly?season=2026&week=1&player_id=p1&category=rushing"
+    ).json()
+    assert weekly["items"][0]["opponent"] == "BUF" and weekly["items"][0]["yards"] == 0
+    assert client.get("/api/weekly?season=2026&week=2").json()["total"] == 0
+    assert (
+        client.get("/api/games?season=2026&team=BUF").json()["items"][0]["home_score"]
+        == 21
+    )
+    assert client.get("/api/games?season=2026&phase=POST").json()["total"] == 0
+
+
+@integration
+def test_rank_filter_and_efficiency(client, db):
+    db.execute("UPDATE team_weekly_stats SET passing_yards=400 WHERE team='BUF'")
+    db.execute("""INSERT INTO play_by_play(game_id,play_id,play_type,posteam,epa,qb_kneel,qb_spike)
+        SELECT game_id,2,'run','CIN',-5,1,0 FROM games""")
+    row = client.get("/api/teams/rankings?season=2026&team=CIN").json()["items"][0]
+    assert row["rank"] == 2 and row["yards"] == 190
+    off = client.get("/api/teams/efficiency?season=2026").json()["items"][0]
+    assert (
+        off["team"] == "CIN"
+        and off["epa"] == 1
+        and off["success"] == 100
+        and off["snaps"] == 1
+    )
+
+
+@integration
+def test_projection_models(client, monkeypatch):
+    games = [{"week": i, "opponent": "BUF"} for i in range(2, 18)]
+    monkeypatch.setattr(api_projections, "fixtures", lambda year: {"CIN": games})
+    url = "/api/projections?season=2026&week=1&player_id=p1"
+    p = client.get(url).json()["items"][0]
+    assert p["yards"] == {
+        "actual": 200,
+        "average": 3400,
+        "matchup": 3400,
+        "trend": 3400,
+    }
+    assert client.get(url + "&team=BUF").json()["total"] == 0
+    assert client.get(url.replace("week=1", "week=2")).status_code == 404
+    monkeypatch.setattr(api_projections, "fixtures", lambda year: {})
+    assert client.get(url).status_code == 409
+
+
+def test_rounding_and_form():
+    assert api_projections.estimate([306, 217, 257, 220], [1.0]).trend == 1241
+    assert api_projections.estimate([1, 0], [1.0]).average == 2
+
+
+@integration
+def test_cutoff_does_not_use_future_performance(client, db, monkeypatch):
+    db.execute("""INSERT INTO games
+        SELECT 'future',season,season_type,2,game_date+7,away_team,home_team,0,0 FROM games""")
+    db.execute("""INSERT INTO team_weekly_stats(game_id,team,passing_yards,passing_tds)
+        VALUES ('future','CIN',900,8),('future','BUF',10,0)""")
+    db.execute("""INSERT INTO player_weekly_stats(game_id,team,player_id,passing_yards,passing_tds)
+        VALUES ('future','CIN','p1',900,8)""")
+    monkeypatch.setattr(
+        api_projections,
+        "fixtures",
+        lambda _: {"CIN": [{"week": i, "opponent": "BUF"} for i in range(3, 18)]},
+    )
+    r = client.get("/api/projections?season=2026&week=1").json()["items"][0]
+    assert r["yards"]["trend"] == 3400
+    assert r["yards"]["actual"] == 200
+    assert (
+        client.get("/api/projections?season=2026").json()["items"][0]["yards"]["actual"]
+        == 1100
+    )
+    db.execute("UPDATE team_weekly_stats SET sack_yards_lost=NULL")
+    assert client.get("/api/teams/rankings?season=2026").status_code == 409
