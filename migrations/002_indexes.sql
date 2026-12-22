@@ -1,0 +1,11 @@
+CREATE INDEX games_season_phase_week ON games (season, season_type, week);
+CREATE INDEX games_home_date ON games (home_team, game_date);
+CREATE INDEX games_away_date ON games (away_team, game_date);
+CREATE INDEX team_game_history ON team_weekly_stats (team, game_id);
+CREATE INDEX player_game_history ON player_weekly_stats (player_id, game_id);
+CREATE INDEX game_roster ON player_weekly_stats (game_id, team);
+CREATE INDEX offense_plays ON play_by_play (posteam, game_id, play_type);
+CREATE INDEX defense_plays ON play_by_play (defteam, game_id, play_type);
+CREATE INDEX passer_plays ON play_by_play (passer_player_id, game_id) WHERE passer_player_id IS NOT NULL;
+CREATE INDEX rusher_plays ON play_by_play (rusher_player_id, game_id) WHERE rusher_player_id IS NOT NULL;
+CREATE INDEX receiver_plays ON play_by_play (receiver_player_id, game_id) WHERE receiver_player_id IS NOT NULL;

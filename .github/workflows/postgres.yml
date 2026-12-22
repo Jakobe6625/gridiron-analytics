@@ -1,0 +1,31 @@
+name: PostgreSQL integration
+on:
+  push:
+    paths: ["database.py", "migrations/**", "test_postgres.py", "ingest.py", "compose.yaml", "team_names.json", "requirements.txt", ".github/workflows/postgres.yml"]
+  pull_request:
+    paths: ["database.py", "migrations/**", "test_postgres.py", "ingest.py", "compose.yaml", "team_names.json", "requirements.txt", ".github/workflows/postgres.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      POSTGRES_PORT: "55487"
+      RUN_POSTGRES_TESTS: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Set a temporary test password
+        run: |
+          password=$(openssl rand -hex 32)
+          echo "::add-mask::$password"
+          echo "POSTGRES_PASSWORD=$password" >> "$GITHUB_ENV"
+      - run: docker compose up -d --wait db
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - if: always()
+        run: docker compose down

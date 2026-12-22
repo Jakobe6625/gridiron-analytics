@@ -4,6 +4,8 @@
 
 Compare weekly offensive production, rank teams and search player leaders across the regular season and playoffs. The published app uses season snapshots of [nflverse](https://github.com/nflverse/nflverse-data) data and runs entirely in the browser.
 
+[Set up optional local PostgreSQL](#local-postgresql-17)
+
 ## Local development
 
 Use Node 22. From the repository root run
@@ -22,7 +24,7 @@ With Python 3.13, from the repository root run
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 .\.venv\Scripts\python ingest.py 2026
-.\.venv\Scripts\python export_season.py
+.\.venv\Scripts\python export_season.py 2026
 .\.venv\Scripts\python -m pytest -q
 ~~~
 
@@ -49,3 +51,84 @@ The NFL headlines workflow checks ESPN every 15 minutes and commits changed head
 From the root run python accuracy.py 2026 and then node accuracy.mjs 2026 after ingest. Use node --test accuracy.test.mjs frontend/projection.test.mjs to verify the results. Historical years require their corresponding local player and team Parquet files.
 
 The tracker compares single-game yards and TDs for regular-season appearances after three prior recorded games. The current game never enters training. Each game uses the same compare function as the projections page. Historical tests use today's corrected source data and earlier weeks only. The upcoming week is frozen in the locks field of frontend/public/accuracy/2026.json after all earlier weeks are complete and before its first scheduled calendar date in UTC. Keep that file when refreshing to preserve pregame forecasts. Missing appearances and mismatched team or opponent records are excluded. Lower mean absolute error is better. The tracker is not a test of projected full-season totals.
+
+## Local PostgreSQL 17
+
+The database is optional. The published site, news, accuracy tracker, scheduled JSON refresh and FastAPI summary work without a database connection. No paid hosting is needed. The database holds a local copy of the games in your imports. The public refresh job does not connect to your computer.
+
+### First run
+
+Use Python 3.13 and Docker Compose v2 with Linux containers. Run these commands in PowerShell at the repository root. Skip environment creation if you have already installed the Python requirements.
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+~~~
+
+For a new local database, create a private .env file from the template with a randomly generated password. This command refuses to overwrite an existing file.
+
+~~~powershell
+.\.venv\Scripts\python -c "from pathlib import Path; import secrets; template=Path('.env.example').read_text(); Path('.env').open('x').write(template.replace('POSTGRES_PASSWORD=', 'POSTGRES_PASSWORD='+secrets.token_hex(32)))"
+docker compose up -d --wait db
+.\.venv\Scripts\python database.py
+.\.venv\Scripts\python ingest.py 2026 --postgres
+~~~
+
+Compose keeps the original gridiron volume, listens only on 127.0.0.1 and checks readiness with pg_isready. If another PostgreSQL service uses 5432, change POSTGRES_PORT in .env to an unused port such as 55487 before startup. Stop with docker compose stop db. Restart with docker compose up -d --wait db. Keep the volume for persistent data. Changing POSTGRES_PASSWORD in .env does not change the credentials of a previously initialized volume.
+
+An existing local PostgreSQL 17 instance works too. Skip Compose, select a dedicated database, and set POSTGRES_HOST, POSTGRES_PORT, POSTGRES_DB, POSTGRES_USER and POSTGRES_PASSWORD in the shell or .env. The role needs permission to connect, create tables in the target schema and use temporary tables. Process variables override .env. Only .env.example belongs in source control. Keep .env outside frontend and all public asset folders.
+
+### Imports and migrations
+
+~~~powershell
+# Use already downloaded data without contacting nflverse
+.\.venv\Scripts\python ingest.py 2026 --postgres --from-cache
+# Backfill another season, including the playoffs
+.\.venv\Scripts\python ingest.py 2025 --postgres
+# Run the original file-only import
+.\.venv\Scripts\python ingest.py 2026
+~~~
+
+The cache path reads data/<season>/{players,teams,plays}.parquet. A fresh --postgres run downloads all three feeds and validates their identities and coverage. Database errors leave existing cached files unchanged. The database commit and file replacements are separate operations. Rerun after a filesystem failure. A file-only import never connects to PostgreSQL.
+
+The migration runner applies numbered SQL files in order under a transaction lock and records their names and SHA-256 checksums in schema_migrations. The database import runs migrations automatically. To extend the schema, append a file such as migrations/003_new_metric.sql and rerun python database.py. Applied files must remain unchanged. Missing, modified or reordered versions stop the migration. A failed migration batch rolls back. Use a new forward migration for corrections.
+
+### Data model
+
+| Table | Primary key | Purpose |
+| --- | --- | --- |
+| teams | team | nflverse abbreviation and club name. Unknown historical codes use the code as a label. |
+| players | player_id | Stable source identifier with the latest recorded name, position and game date. |
+| games | game_id | Season, regular season or postseason, week, date, two teams and score. Derived from play data for played games. |
+| team_weekly_stats | game_id, team | One row per participating team and game. |
+| player_weekly_stats | game_id, player_id | Team and position at game time, preserving trades across weeks. |
+| play_by_play | game_id, play_id | Game events, possession, down, yardage, EPA, WPA and passer, rusher and receiver identifiers. Administrative events may lack teams or players. |
+
+Weekly tables join games for season and week. Foreign keys connect games to teams, players to their weekly records, and player and play rows to the teams in that game. Indexes cover season/week, team and player history, game rosters, offensive and defensive queries, and non-null play participants. The relational columns cover common analysis fields. Full source columns remain in Parquet.
+
+Each season load is one transaction. COPY streams into temporary tables, then keyed upserts insert new records and update changed values. Identical rows are skipped. Older imports cannot replace newer player metadata. A transaction lock serializes overlapping imports. Duplicate keys within a feed or conflicting game identities fail validation. The importer does not delete records absent from a later feed. Review explicit source removals separately.
+
+To inspect the database, run docker compose exec db psql -U gridiron -d gridiron with the default settings and try this query.
+
+~~~sql
+SELECT g.season, p.display_name, SUM(s.passing_yards) AS passing_yards
+FROM player_weekly_stats s
+JOIN games g USING (game_id)
+JOIN players p USING (player_id)
+WHERE g.season = 2026 AND g.season_type = 'REG'
+GROUP BY g.season, p.player_id, p.display_name
+ORDER BY passing_yards DESC NULLS LAST
+LIMIT 10;
+~~~
+
+### Database integration tests
+
+Use the isolated local database above or a dedicated test database. The test role also needs CREATE on that database. Each integration test creates a randomly named schema inside a transaction and rolls it back. No live downloads are required for test fixtures. The normal pytest run skips database tests unless explicitly enabled.
+
+~~~powershell
+$env:RUN_POSTGRES_TESTS = '1'
+.\.venv\Scripts\python -m pytest -q
+Remove-Item Env:RUN_POSTGRES_TESTS
+~~~
+
+The PostgreSQL integration workflow starts a disposable Compose database on GitHub-hosted runners for database changes. It generates a temporary password per run without using repository secrets.

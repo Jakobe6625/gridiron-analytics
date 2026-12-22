@@ -8,7 +8,7 @@ import nflreadpy as nfl
 DATA = Path(__file__).parent / "data"
 
 
-def ingest(season, root=DATA):
+def ingest(season, root=DATA, *, postgres=False):
     folder = root / str(season)
     folder.mkdir(parents=True, exist_ok=True)
     counts = {}
@@ -20,13 +20,20 @@ def ingest(season, root=DATA):
     with TemporaryDirectory(dir=folder) as tmp:
         for name, (fetch, key) in sources.items():
             frame = fetch([season])
-            if (frame.is_empty() or key not in frame.columns
-                    or frame[key].is_null().all()
-                    or frame["season"].unique().to_list() != [season]):
+            if (
+                frame.is_empty()
+                or key not in frame.columns
+                or frame[key].is_null().all()
+                or frame["season"].unique().to_list() != [season]
+            ):
                 raise ValueError(f"Invalid {name} for {season}")
             counts[name] = frame.height
             print(name, frame.height, flush=True)
             frame.write_parquet(Path(tmp) / f"{name}.parquet")
+        if postgres:
+            from database import publish
+
+            publish(Path(tmp), season)
         for file in Path(tmp).glob("*.parquet"):
             file.replace(folder / file.name)
         manifest = Path(tmp) / "summary.json"
@@ -38,4 +45,18 @@ def ingest(season, root=DATA):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("season", type=int)
-    ingest(parser.parse_args().season)
+    parser.add_argument(
+        "--postgres", action="store_true", help="Also load local PostgreSQL"
+    )
+    parser.add_argument(
+        "--from-cache", action="store_true", help="Use existing Parquet files"
+    )
+    args = parser.parse_args()
+    if args.from_cache:
+        if not args.postgres:
+            parser.error("--from-cache requires --postgres")
+        from database import publish
+
+        publish(DATA / str(args.season), args.season)
+    else:
+        ingest(args.season, postgres=args.postgres)
