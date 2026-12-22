@@ -48,9 +48,75 @@ The NFL headlines workflow checks ESPN every 15 minutes and commits changed head
 
 ## Projection accuracy
 
-From the root run python accuracy.py 2026 and then node accuracy.mjs 2026 after ingest. Use node --test accuracy.test.mjs frontend/projection.test.mjs to verify the results. Historical years require their corresponding local player and team Parquet files.
+Open **Accuracy** and select a season, forecast horizon, category and stat. Each model cell below shows **MAE / RMSE** in yards or touchdowns. MAE is the mean absolute miss. RMSE is the square root of the mean squared miss and gives extra weight to large errors. Lower wins on the same sample. Winner labels use unrounded scores, so small differences can disappear in the printed values. The figures are descriptive and do not establish statistical significance.
 
-The tracker compares single-game yards and TDs for regular-season appearances after three prior recorded games. The current game never enters training. Each game uses the same compare function as the projections page. Historical tests use today's corrected source data and earlier weeks only. The upcoming week is frozen in the locks field of frontend/public/accuracy/2026.json after all earlier weeks are complete and before its first scheduled calendar date in UTC. Keep that file when refreshing to preserve pregame forecasts. Missing appearances and mismatched team or opponent records are excluded. Lower mean absolute error is better. The tracker is not a test of projected full-season totals.
+**Single game.** N counts player-game-category records. From Week 4 onward, forecast one appearance using previous weeks only. Keep recorded zeroes, skip missing appearances and mismatched teams or opponents. Frozen pregame picks take precedence over reconstructed picks. The pending 800 Week 16 picks do not contribute to scores.
+
+**Full season.** N counts players in a category once per season. Before Week 10, use Weeks 1–9 to predict the final regular-season total, including yards or TDs already earned. This tests a midseason forecast, not a preseason forecast. Include players on bye, players who change teams and players who never appear again. Forecasts use the last known team and the original models' rounded season totals. Score only after all 272 games. The incomplete 2026 season has no final score.
+
+Both horizons require three prior recorded games and nonzero prior yardage or TDs in the category. The models share the same eligible observations. Forecast inputs use prior box scores and defensive rates plus opponent pairings. Future outcomes are excluded. Historical replays use the available corrected records and schedule, which may differ from what was published at the time. These are not archived live predictions. Player categories can overlap. Avoid pooling yard and TD errors or treating an appearance as an independent player.
+
+**Findings at the Week 15, 2026 snapshot.** The 18,388 game observations and 1,279 season observations show no consistent winner across all tasks. Trend had the lowest single-game passing-yard MAE and RMSE in all three seasons. In 2025 its MAE lead over Matchup was only 0.04 yards. Matchup led full-season receiving-yard MAE in both completed seasons. For 2025 season passing yards, Average minimized MAE while Trend minimized RMSE. The small passing samples (54 and 47 players for season totals) warrant caution.
+
+### Reproduction
+
+From the project root, after importing all three seasons, run the following. The Python step checks schedule boundaries and needs access to nflverse. Keep the existing frontend/public/accuracy JSON files so recorded pregame locks are preserved. The scheduled 2026 workflow runs only the first two steps and tests for the current season. README tables record the snapshot above.
+
+~~~powershell
+python accuracy.py 2024 2025 2026
+node accuracy.mjs 2024 2025 2026
+node --test accuracy.test.mjs frontend/projection.test.mjs
+node report.mjs
+~~~
+
+### Single-game forecasts
+
+| Season | Category | Stat | N | Average | Matchup | Trend | Best MAE | Best RMSE |
+|---|---|---|---:|---:|---:|---:|---|---|
+| 2024 | passing | yards | 561 | 55.94 / 79.42 | 56.50 / 79.60 | 55.43 / 78.15 | Trend | Trend |
+| 2024 | passing | tds | 561 | 0.7679 / 1.0844 | 0.7850 / 1.1008 | 0.7794 / 1.1005 | Average | Average |
+| 2024 | rushing | yards | 2388 | 13.29 / 21.61 | 13.25 / 21.51 | 13.20 / 21.47 | Trend | Trend |
+| 2024 | rushing | tds | 2388 | 0.2158 / 0.4185 | 0.2158 / 0.4201 | 0.2136 / 0.4217 | Trend | Average |
+| 2024 | receiving | yards | 3687 | 17.43 / 25.16 | 17.41 / 25.14 | 17.64 / 25.45 | Matchup | Matchup |
+| 2024 | receiving | tds | 3687 | 0.2469 / 0.4273 | 0.2467 / 0.4288 | 0.2489 / 0.4372 | Matchup | Average |
+| 2025 | passing | yards | 492 | 60.36 / 82.73 | 59.11 / 81.80 | 59.07 / 80.96 | Trend | Trend |
+| 2025 | passing | tds | 492 | 0.8937 / 1.1545 | 0.8851 / 1.1500 | 0.9027 / 1.1725 | Matchup | Matchup |
+| 2025 | rushing | yards | 2493 | 12.31 / 21.74 | 12.36 / 21.72 | 12.50 / 21.98 | Average | Matchup |
+| 2025 | rushing | tds | 2493 | 0.2237 / 0.4411 | 0.2229 / 0.4414 | 0.2274 / 0.4521 | Matchup | Average |
+| 2025 | receiving | yards | 3702 | 17.26 / 24.75 | 17.23 / 24.76 | 17.36 / 24.97 | Matchup | Average |
+| 2025 | receiving | tds | 3702 | 0.2564 / 0.4351 | 0.2563 / 0.4363 | 0.2547 / 0.4420 | Trend | Average |
+| 2026 | passing | yards | 375 | 60.84 / 80.13 | 61.26 / 80.97 | 60.28 / 79.89 | Trend | Trend |
+| 2026 | passing | tds | 375 | 0.8735 / 1.1413 | 0.8601 / 1.1421 | 0.8640 / 1.1430 | Matchup | Average |
+| 2026 | rushing | yards | 1818 | 12.54 / 21.25 | 12.45 / 21.13 | 12.51 / 21.14 | Matchup | Matchup |
+| 2026 | rushing | tds | 1818 | 0.2232 / 0.4418 | 0.2232 / 0.4418 | 0.2251 / 0.4472 | Average | Average |
+| 2026 | receiving | yards | 2872 | 17.87 / 25.85 | 17.88 / 25.84 | 18.24 / 26.36 | Average | Matchup |
+| 2026 | receiving | tds | 2872 | 0.2564 / 0.4341 | 0.2551 / 0.4338 | 0.2557 / 0.4408 | Matchup | Matchup |
+
+### Final season totals projected before Week 10
+
+| Season | Category | Stat | N | Average | Matchup | Trend | Best MAE | Best RMSE |
+|---|---|---|---:|---:|---:|---:|---|---|
+| 2024 | passing | yards | 54 | 534.31 / 746.36 | 530.72 / 744.05 | 511.52 / 722.01 | Trend | Trend |
+| 2024 | passing | tds | 54 | 3.5926 / 5.2175 | 3.6481 / 5.2898 | 3.4259 / 5.0607 | Trend | Trend |
+| 2024 | rushing | yards | 228 | 70.79 / 117.43 | 69.85 / 115.53 | 73.88 / 116.98 | Matchup | Matchup |
+| 2024 | rushing | tds | 228 | 0.9561 / 1.7967 | 0.9386 / 1.7770 | 0.9518 / 1.9229 | Matchup | Matchup |
+| 2024 | receiving | yards | 364 | 96.32 / 141.92 | 96.11 / 141.54 | 101.53 / 148.50 | Matchup | Matchup |
+| 2024 | receiving | tds | 364 | 1.0549 / 1.6690 | 1.0385 / 1.6458 | 1.1841 / 1.8450 | Matchup | Matchup |
+| 2025 | passing | yards | 47 | 670.96 / 901.57 | 672.15 / 904.07 | 675.53 / 900.34 | Average | Trend |
+| 2025 | passing | tds | 47 | 5.5532 / 6.9021 | 5.6596 / 7.0771 | 5.7872 / 7.4148 | Average | Average |
+| 2025 | rushing | yards | 230 | 74.33 / 117.75 | 73.99 / 117.11 | 73.82 / 117.67 | Trend | Matchup |
+| 2025 | rushing | tds | 230 | 0.9391 / 1.6524 | 0.9304 / 1.6498 | 0.9217 / 1.6863 | Trend | Matchup |
+| 2025 | receiving | yards | 356 | 102.83 / 149.59 | 102.62 / 149.59 | 107.99 / 156.90 | Matchup | Average |
+| 2025 | receiving | tds | 356 | 1.2556 / 1.9681 | 1.2163 / 1.9146 | 1.2725 / 1.9937 | Matchup | Matchup |
+
+## Hosting evaluation
+
+The current GitHub Pages deployment remains fully static. A local PostgreSQL 17 database with three seasons occupied about 100 MB including indexes. Provider measurements and future growth may differ. Check the linked plans before signup.
+
+- [Render Free web service](https://render.com/docs/free) plus [Neon Free PostgreSQL](https://neon.com/pricing) is the recommended pilot. Render supports [FastAPI](https://render.com/docs/deploy-fastapi) and sleeps after 15 idle minutes. Allow roughly a minute for a cold start. Neon lists 1 GB storage, 100 CU-hours and 5 GB network transfer per project per month. Monitor both compute and egress. Render's own free Postgres database expires after 30 days.
+- [Supabase Free](https://supabase.com/pricing) offers a 500 MB database with inactivity pausing. [Vercel FastAPI](https://vercel.com/docs/frameworks/backend/fastapi) is another backend candidate, subject to [Hobby plan terms](https://vercel.com/docs/plans/hobby) and testing of the Python deployment bundle.
+
+Before enabling a public API, provision a database and web service in nearby regions. Configure TLS, a restricted API read role, separate import credentials, and server-side secrets. Run migrations and backfill, then arrange recurring database imports separately from the existing static refresh. The current file-based summary and future schedule inputs also need a refresh plan. Limit browser origins to the Pages site, add request limits and verify cold starts and model parity. Keep JSON as a fallback during rollout. No hosted resources are provisioned by these instructions.
 
 ## Local PostgreSQL 17
 

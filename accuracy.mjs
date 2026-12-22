@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url";
 const categories = ["passing", "rushing", "receiving"];
 const stats = categories.flatMap((c) => [c + "_yards", c + "_tds"]);
 
-function forecasts(history, week) {
+function forecasts(history, week, season = false) {
   const list = [];
   const played = new Map(
     Object.entries(week.remaining).map(([team, games]) => [
@@ -17,7 +17,8 @@ function forecasts(history, week) {
     if (log.length < 3) continue;
     const last = log.at(-1);
     const team = last.team;
-    if (!week.remaining[team].some((g) => g.week === week.week)) continue;
+    if (!season && !week.remaining[team].some((g) => g.week === week.week))
+      continue;
     const player = {
       latestTeam: team,
       games: log.length,
@@ -28,12 +29,15 @@ function forecasts(history, week) {
       if (!player[cat + "_yards"] && !player[cat + "_tds"]) continue;
       const result = compare(player, cat, played, week);
       const g = result.schedule.find((g) => g.week === week.week);
-      const values = (k) => [result[k].average, g[k].value, g[k].trend];
+      const values = (k) =>
+        season
+          ? [result[k].total, result[k].adjusted, result[k].trend]
+          : [result[k].average, g[k].value, g[k].trend];
       list.push({
         id,
         name: last.player_display_name,
         team,
-        opp: g.opponent,
+        opp: g?.opponent,
         cat,
         week: week.week,
         yards: values("yards"),
@@ -47,10 +51,23 @@ function forecasts(history, week) {
 export function evaluate(weeks, locks = {}, now = new Date().toISOString()) {
   const history = new Map(),
     rows = [];
-  for (const w of weeks) {
+  let midpoint = [];
+  const cutoff = 10;
+  for (const [index, w] of weeks.entries()) {
+    if (w.week !== index + 1)
+      throw Error("Expected consecutive weeks starting at 1");
+    // Only the pre-week schedule and past defensive rates enter either model.
+    const context = {
+      week: w.week,
+      remaining: w.remaining,
+      defense: w.defense,
+    };
+    if (w.week === cutoff) midpoint = forecasts(history, context, true);
     if (w.week >= 4) {
       const locked = locks[w.week];
-      const predictions = locked?.predictions ?? forecasts(history, w);
+      if (locked && !(locked.saved.slice(0, 10) < w.firstDate))
+        throw Error("Invalid pregame lock");
+      const predictions = locked?.predictions ?? forecasts(history, context);
       // Only archive a full upcoming week with all prior games recorded.
       if (
         !locked &&
@@ -79,7 +96,18 @@ export function evaluate(weeks, locks = {}, now = new Date().toISOString()) {
       history.get(p.player_id).push(p);
     }
   }
-  return { rows, locks };
+  const complete = weeks.at(-1)?.week === 18 && weeks.at(-1).complete === true;
+  const seasonRows = complete
+    ? midpoint.map((p) => {
+        // Keep everyone eligible at the cutoff, even if they never play again.
+        const log = history.get(p.id);
+        const actual = ["yards", "tds"].map((k) =>
+          log.reduce((n, g) => n + g[p.cat + "_" + k], 0),
+        );
+        return { ...p, actual };
+      })
+    : [];
+  return { rows, locks, seasonRows, cutoff, complete };
 }
 
 if (
@@ -94,7 +122,11 @@ if (
       read("data/" + year + "/history.json"),
       previous.locks,
     );
-    if (!next.rows.length || next.rows.length < previous.rows.length)
+    if (
+      !next.rows.length ||
+      next.rows.length < previous.rows.length ||
+      (previous.complete && !next.complete)
+    )
       throw Error("Incomplete accuracy history");
     fs.mkdirSync("frontend/public/accuracy", { recursive: true });
     fs.writeFileSync(path, JSON.stringify(next));

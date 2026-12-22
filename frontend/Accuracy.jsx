@@ -2,6 +2,7 @@
 import { models, score } from "./scoring.mjs";
 
 export default function Accuracy({ year }) {
+  const [season, setSeason] = useState(false);
   const [data, load] = useState(null),
     [status, report] = useState("Loading results…");
   const [retry, refresh] = useState(0);
@@ -46,8 +47,19 @@ export default function Accuracy({ year }) {
         <div>
           <h1>Projection accuracy</h1>
           <div className="meta">
-            {year} NFL · Regular season · Single-game forecasts
+            {year} NFL · Regular season ·{" "}
+            {season
+              ? "Season totals forecast before Week 10"
+              : "Single-game forecasts"}
           </div>
+        </div>
+        <div className="switch" role="group" aria-label="Forecast horizon">
+          <button aria-pressed={!season} onClick={() => setSeason(false)}>
+            Single game
+          </button>
+          <button aria-pressed={season} onClick={() => setSeason(true)}>
+            Full season
+          </button>
         </div>
         {status && (
           <span role="status">
@@ -60,11 +72,25 @@ export default function Accuracy({ year }) {
           </span>
         )}
       </div>
-      {data && <Tracker data={data} />}
+      {data &&
+        (season && !data.complete ? (
+          <section>
+            <h3>Final totals pending</h3>
+            <p>
+              Full-season accuracy requires all 272 regular-season results.
+              Select a completed season or switch to single games.
+            </p>
+          </section>
+        ) : (
+          <Tracker key={String(season)} data={data} season={season} />
+        ))}
     </>
   );
 }
-function Tracker({ data: { rows, locks } }) {
+function Tracker({ data, season }) {
+  const rows = season ? data.seasonRows : data.rows;
+  const locks = season ? {} : data.locks;
+  const [metric, setMetric] = useState("mae");
   const [category, categorySet] = useState("passing"),
     [stat, statSet] = useState("yards"),
     [week, weekSet] = useState("all"),
@@ -73,7 +99,7 @@ function Tracker({ data: { rows, locks } }) {
     [page, jump] = useState(0);
   const yard = stat === "yards",
     idx = yard ? 0 : 1;
-  const fmt = (n) => n.toFixed(yard ? 2 : 3);
+  const fmt = (n) => n.toFixed(yard ? 2 : 4);
   const samples = rows.filter(
     (r) =>
       r.cat === category &&
@@ -91,7 +117,8 @@ function Tracker({ data: { rows, locks } }) {
     )
     .sort((a, b) => b.week - a.week || b.actual[idx] - a.actual[idx]);
   const scores = score(list, stat);
-  const best = Math.min(...scores.map((m) => m.mae));
+  const best = Math.min(...scores.map((m) => m[metric]));
+  const isBest = (m) => Math.abs(m[metric] - best) < 1e-10;
   const pending = Object.entries(locks).filter(
     ([w]) => !rows.some((r) => r.week === +w),
   );
@@ -125,23 +152,27 @@ function Tracker({ data: { rows, locks } }) {
             <option value="yards">Yards</option>
             <option value="tds">Touchdowns</option>
           </select>
-          <select
-            aria-label="Forecast source"
-            value={source}
-            onChange={update(sourceSet, true)}
-          >
-            <option value="all">All results</option>
-            <option value="historical">Historical tests</option>
-            <option value="saved">Saved pregame</option>
-          </select>
-          <select aria-label="Week" value={week} onChange={update(weekSet)}>
-            <option value="all">All weeks</option>
-            {weeks.map((w) => (
-              <option key={w} value={w}>
-                Week {w}
-              </option>
-            ))}
-          </select>
+          {!season && (
+            <>
+              <select
+                aria-label="Forecast source"
+                value={source}
+                onChange={update(sourceSet, true)}
+              >
+                <option value="all">All results</option>
+                <option value="historical">Historical tests</option>
+                <option value="saved">Saved pregame</option>
+              </select>
+              <select aria-label="Week" value={week} onChange={update(weekSet)}>
+                <option value="all">All weeks</option>
+                {weeks.map((w) => (
+                  <option key={w} value={w}>
+                    Week {w}
+                  </option>
+                ))}
+              </select>
+            </>
+          )}
           <input
             type="search"
             aria-label="Filter results by player or team"
@@ -151,36 +182,85 @@ function Tracker({ data: { rows, locks } }) {
           />
         </div>
         <div className="row">
-          <h3>Average absolute error</h3>
+          <h3>
+            {metric === "mae"
+              ? "Mean absolute error"
+              : "Root mean squared error"}
+          </h3>
+          <div className="switch" role="group" aria-label="Error metric">
+            {["mae", "rmse"].map((k) => (
+              <button
+                key={k}
+                aria-pressed={metric === k}
+                onClick={() => setMetric(k)}
+              >
+                {k.toUpperCase()}
+              </button>
+            ))}
+          </div>
           <small>
-            {list.length.toLocaleString()} player-games · Lower is better
+            {list.length.toLocaleString()}{" "}
+            {season ? "player-seasons" : "player-games"} · Lower is better
           </small>
         </div>
         {list.length > 0 ? (
-          <div className="modelScores">
-            {scores.map((m, i) => (
-              <div
-                key={m.name}
-                className={fmt(m.mae) === fmt(best) ? "leading" : ""}
-              >
-                <b>
-                  V{i + 1} · {m.name}
-                </b>
-                <div>
-                  <strong>{fmt(m.mae)}</strong> {yard ? "yd" : "TD"}
+          <>
+            <div className="modelScores">
+              {scores.map((m, i) => (
+                <div key={m.name} className={isBest(m) ? "leading" : ""}>
+                  <b>
+                    V{i + 1} · {m.name}
+                  </b>
+                  <div>
+                    <strong>{fmt(m[metric])}</strong> {yard ? "yd" : "TD"}
+                  </div>
+                  <small>
+                    {isBest(m)
+                      ? "Lowest error"
+                      : "+" + fmt(m[metric] - best) + " vs best"}
+                  </small>
+                  <small>
+                    Bias {Number(fmt(m.bias)) > 0 ? "+" : ""}
+                    {fmt(Number(fmt(m.bias)) || 0)}
+                  </small>
                 </div>
-                <small>
-                  {fmt(m.mae) === fmt(best)
-                    ? "Lowest error"
-                    : "+" + fmt(m.mae - best) + " vs best"}
-                </small>
-                <small>
-                  Bias {Number(fmt(m.bias)) > 0 ? "+" : ""}
-                  {fmt(Number(fmt(m.bias)) || 0)}
-                </small>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+            <div className="errorCharts">
+              {["mae", "rmse"].map((key) => {
+                const max = Math.max(...scores.map((m) => m[key])) || 1;
+                const lowest = Math.min(...scores.map((m) => m[key]));
+                return (
+                  <figure key={key}>
+                    <figcaption>
+                      {key.toUpperCase()} · {yard ? "Yards" : "Touchdowns"}
+                    </figcaption>
+                    {scores.map((m) => (
+                      <div className="errorBar" key={m.name}>
+                        <span>{m.name}</span>
+                        <span className="track">
+                          <i
+                            style={{
+                              width: (100 * m[key]) / max + "%",
+                              background:
+                                Math.abs(m[key] - lowest) < 1e-10
+                                  ? "var(--series1)"
+                                  : "var(--series2)",
+                            }}
+                          />
+                        </span>
+                        <b>{fmt(m[key])}</b>
+                      </div>
+                    ))}
+                  </figure>
+                );
+              })}
+            </div>
+            <small>
+              Shorter is better. Each chart runs from zero to its largest error.
+              Rankings use unrounded errors.
+            </small>
+          </>
         ) : (
           <p role="status">
             {source === "saved" && !samples.length
@@ -198,25 +278,31 @@ function Tracker({ data: { rows, locks } }) {
         <details>
           <summary>How accuracy is measured</summary>
           <p>
-            For each player and game we compare the actual{" "}
-            {yard ? "yards" : "touchdowns"} with each model’s forecast. The
-            score is the mean absolute error across the same games. Bias is the
-            signed average error. A positive bias means overprediction. Scores
-            use unrounded estimates, with ties shown at display precision.
+            MAE averages absolute misses. RMSE squares misses before averaging
+            and taking the square root, so large misses matter more. Positive
+            bias means overprediction. Each observation counts equally. Small
+            differences may be noise.
           </p>
           <p>
-            Historical tests replay the season from Week 4 using only earlier
-            weeks for player averages, recent form and defensive rates. Saved
-            pregame forecasts are frozen before the week begins and scored as
-            results arrive. Revised box scores may change historical tests.
+            Each model sees the same players with three or more prior recorded
+            games and nonzero yards or touchdowns in this category. Opponent
+            rates use earlier weeks only.
           </p>
-          <p>
-            Players need three prior recorded games and nonzero prior yards or
-            touchdowns in this category. We count recorded zeroes but skip
-            missing player records and team or opponent changes. Each
-            player-game counts equally. Small samples and small differences are
-            inconclusive.
-          </p>
+          {season ? (
+            <p>
+              We replay the start of Week 10 using Weeks 1–9, then compare each
+              rounded forecast with the final regular-season total across all
+              teams. Players remain eligible even if they miss the rest of the
+              season.
+            </p>
+          ) : (
+            <p>
+              Historical forecasts use earlier weeks only, starting in Week 4.
+              Saved forecasts were frozen before kickoff. We include recorded
+              zeroes and skip missing records and changes of team or opponent.
+              Errors use unrounded game forecasts.
+            </p>
+          )}
         </details>
       </section>
       {list.length > 0 && (
@@ -228,7 +314,7 @@ function Tracker({ data: { rows, locks } }) {
             </small>
           </div>
           <div className="resultLine headings">
-            <span>Player / game</span>
+            <span>{season ? "Player / team" : "Player / game"}</span>
             <span>Actual</span>
             {models.map((m) => (
               <span key={m}>{m}</span>
@@ -242,8 +328,16 @@ function Tracker({ data: { rows, locks } }) {
                 <span>
                   <b>{r.name}</b>
                   <small>
-                    W{r.week} · {r.team} vs {r.opp} ·{" "}
-                    {locks[r.week] ? "Saved" : "Historical"}
+                    {season
+                      ? r.team + " · Week 10 forecast"
+                      : "W" +
+                        r.week +
+                        " · " +
+                        r.team +
+                        " vs " +
+                        r.opp +
+                        " · " +
+                        (locks[r.week] ? "Saved" : "Historical")}
                   </small>
                 </span>
                 <b>{actual}</b>
@@ -251,7 +345,7 @@ function Tracker({ data: { rows, locks } }) {
                   <span
                     key={i}
                     className={
-                      fmt(errors[i]) === fmt(Math.min(...errors))
+                      Math.abs(errors[i] - Math.min(...errors)) < 1e-10
                         ? "accent"
                         : ""
                     }

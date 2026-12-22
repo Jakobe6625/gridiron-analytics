@@ -79,3 +79,51 @@ test("all forecasts have matching actuals and finite predictions", () => {
     }
   }
 });
+test("RMSE weights large misses and reports sample size", () => {
+  const [m] = score(
+    [
+      { yards: [0, 0, 0], actual: [0] },
+      { yards: [4, 4, 4], actual: [0] },
+    ],
+    "yards",
+  );
+  assert.equal(m.n, 2);
+  assert.equal(m.mae, 2);
+  assert.equal(m.rmse, Math.sqrt(8));
+  assert.equal(score([], "yards")[0].rmse, null);
+});
+
+test("season forecast is fixed before week 10, includes byes and keeps absent players", () => {
+  function replay(later, complete = true) {
+    const weeks = Array.from({ length: 18 }, (_, i) => ({
+      ...next,
+      week: i + 1,
+      firstDate: "2020-01-01",
+      remaining: {
+        A: Array.from({ length: 18 - i }, (_, j) => ({
+          week: i + j + 1,
+          opponent: "B",
+        })).filter((g) => g.week !== 10),
+      },
+      actual:
+        i < 9
+          ? [player]
+          : i === 12 && later
+            ? [{ ...player, passing_yards: later }]
+            : [],
+      complete,
+    }));
+    return evaluate(weeks).seasonRows;
+  }
+  assert.deepEqual(replay(0)[0].yards, [2040, 2040, 2040]);
+  assert.deepEqual(replay(900)[0].yards, replay(0)[0].yards);
+  assert.equal(replay(900)[0].actual[0] - replay(0)[0].actual[0], 900);
+  assert.deepEqual(replay(0, false), []);
+  assert.throws(() => evaluate([prior[1], prior[0]]));
+});
+
+test("reject a lock saved after kickoff", () => {
+  assert.throws(() =>
+    evaluate([...prior, next], { 4: { saved: "2026-10-02", predictions: [] } }),
+  );
+});

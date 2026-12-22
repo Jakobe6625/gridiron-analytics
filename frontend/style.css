@@ -1425,3 +1425,49 @@ a.story,
     font-size: 10px;
   }
 }
+.errorCharts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 18px;
+}
+.errorCharts figure {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--edge, #dce5ef);
+  border-radius: 12px;
+}
+.errorCharts figcaption {
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.errorBar {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 64px 1fr 68px;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.errorBar b {
+  text-align: right;
+}
+.track {
+  height: 10px;
+  border-radius: 5px;
+  background: #8095b71a;
+}
+.track i {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+}
+@media (max-width: 800px) {
+  .errorCharts {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .errorCharts figure {
+    padding: 12px;
+  }
+}
