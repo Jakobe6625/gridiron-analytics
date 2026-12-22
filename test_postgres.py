@@ -15,11 +15,11 @@ pytestmark = pytest.mark.skipif(
 
 
 def test_migrations_and_drift(db, tmp_path):
-    assert database.migrate(db) == 3
+    assert database.migrate(db) == 4
     assert database.migrate(db) == 0
     for f in (database.ROOT / "migrations").glob("*.sql"):
         (tmp_path / f.name).write_text(f.read_text())
-    (tmp_path / "004_failure.sql").write_text("CREATE TABLE attempt(i int); SELECT 1/0")
+    (tmp_path / "005_failure.sql").write_text("CREATE TABLE attempt(i int); SELECT 1/0")
     with pytest.raises(psycopg.errors.DivisionByZero):
         database.migrate(db, tmp_path)
     assert db.execute("SELECT to_regclass('attempt')").fetchone() == (None,)

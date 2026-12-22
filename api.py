@@ -1,4 +1,4 @@
-"""Read-only local API. The static dashboard has no runtime dependency on it."""
+"""Read-only API with optional static dashboard integration."""
 
 import json
 from datetime import date
@@ -6,7 +6,9 @@ from typing import Annotated, Generic, Literal, TypeVar
 
 import psycopg
 from fastapi import Depends, FastAPI, HTTPException, Path, Query
-from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import JSONResponse, Response
 from psycopg.rows import dict_row
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -17,12 +19,26 @@ from ingest import DATA
 app = FastAPI(
     title="Gridiron Analytics",
     version="2.0",
-    description="Local NFL statistics. Season is the NFL season year. Use nflverse team codes and player IDs.",
+    description="NFL statistics. Season is the NFL season year. Use nflverse team codes and player IDs.",
     responses={
         503: {"description": "Database unavailable or schema missing"},
         404: {"description": "Unknown resource"},
     },
 )
+
+
+app.add_middleware(GZipMiddleware, minimum_size=1500)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://jakobe6625.github.io"],
+    allow_methods=["GET"],
+)
+
+
+@app.get("/healthz", include_in_schema=False)
+def health():
+    # Provider probes must not keep a sleeping database awake.
+    return {"status": "ok"}
 
 
 @app.get("/api/seasons/{season}", tags=["Imports"])
@@ -42,6 +58,7 @@ def connection():
         ) from None
     with conn, conn.transaction():
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        conn.execute("SET LOCAL statement_timeout = '6s'")
         yield conn
 
 
@@ -54,6 +71,23 @@ async def db_error(request, exc):
 
 
 DB = Annotated[psycopg.Connection, Depends(connection)]
+
+
+@app.get("/api/dashboard/{season}", tags=["Dashboard"])
+def dashboard(season: Annotated[int, Path(ge=2024, le=2026)], db: DB):
+    """Serve a complete, committed season from PostgreSQL."""
+    row = db.execute(
+        "SELECT payload::text FROM dashboard_snapshots WHERE season=%s", (season,)
+    ).fetchone()
+    if not row:
+        raise HTTPException(404, "Snapshot not imported")
+    return Response(
+        row[0],
+        media_type="application/json",
+        headers={"Cache-Control": "public, max-age=300"},
+    )
+
+
 Category = Literal["passing", "rushing", "receiving"]
 Metric = Literal["yards", "pass", "rush", "epa", "success"]
 PlayerKey = Annotated[

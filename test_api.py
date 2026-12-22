@@ -142,3 +142,24 @@ def test_cutoff_does_not_use_future_performance(client, db, monkeypatch):
     )
     db.execute("UPDATE team_weekly_stats SET sack_yards_lost=NULL")
     assert client.get("/api/teams/rankings?season=2026").status_code == 409
+
+
+@integration
+def test_dashboard_feed(client, db):
+    assert client.get("/api/dashboard/2026").status_code == 404
+    db.execute(
+        "INSERT INTO dashboard_snapshots(season,payload) VALUES (2026,%s)",
+        ('{"REG":{"teams":[]}}',),
+    )
+    r = client.get(
+        "/api/dashboard/2026", headers={"Origin": "https://jakobe6625.github.io"}
+    )
+    assert r.json() == {"REG": {"teams": []}}
+    assert r.headers["access-control-allow-origin"] == "https://jakobe6625.github.io"
+    assert (
+        "access-control-allow-origin"
+        not in client.get(
+            "/api/dashboard/2026", headers={"Origin": "https://example.org"}
+        ).headers
+    )
+    assert client.get("/healthz").status_code == 200

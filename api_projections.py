@@ -86,7 +86,12 @@ def forecast(db, args):
             allowed[game["opponent"]].append(game)
         else:
             remaining[team][game["week"]] = game["opponent"]
-    for team, games in fixtures(args["season"]).items():
+    stored = db.execute(
+        "SELECT payload->'REG'->'remaining' FROM dashboard_snapshots WHERE season=%s",
+        (args["season"],),
+    ).fetchone()
+    schedule = stored[0] if stored and stored[0] else fixtures(args["season"])
+    for team, games in schedule.items():
         for g in games:
             if g["week"] > week and (team, g["week"]) not in known:
                 remaining[team][g["week"]] = g["opponent"]

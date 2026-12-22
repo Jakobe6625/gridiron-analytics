@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "23 5,11,17,23 * * *"
   workflow_dispatch:
+    inputs:
+      seed:
+        type: boolean
+        description: Also load 2024 and 2025 into the configured Neon database
+        default: false
   push:
     branches: [main]
     paths: [".github/workflows/refresh.yml", "accuracy.py", "accuracy.mjs", "frontend/projection.mjs", "matchups.py", "export_season.py", "ingest.py"]
@@ -42,3 +47,22 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh 2026 NFL data"
           git push origin HEAD:main
+
+      - name: Sync Neon after static publication
+        if: github.ref == 'refs/heads/main'
+        env:
+          GRIDIRON_DATABASE_URL: ${{ secrets.NEON_IMPORT_URL }}
+          SEED: ${{ inputs.seed }}
+        run: |
+          if [ -z "$GRIDIRON_DATABASE_URL" ]; then
+            if [ "$SEED" = true ]; then exit 1; fi
+            echo "Neon is not configured. Static refresh complete."
+            exit 0
+          fi
+          python -m pip install "psycopg[binary]==3.3.10" python-dotenv
+          if [ "$SEED" = true ]; then
+            python ingest.py 2024
+            python ingest.py 2025
+            python sync_hosted.py 2024 2025
+          fi
+          python sync_hosted.py 2026

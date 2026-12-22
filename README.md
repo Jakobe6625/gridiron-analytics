@@ -238,3 +238,11 @@ Invoke-RestMethod "$api/seasons/2026"
 - Invalid filters return 422. Missing player records or unimported projection periods return 404. Incomplete schedules or missing efficiency backfills return 409. Database connectivity or schema failures return 503. Check the JSON detail field for the reason.
 
 Run python -m pytest -q for offline tests. Set RUN_POSTGRES_TESTS=1 as described above to exercise the database endpoints in isolated schemas. Keep the JavaScript projection tests passing when changing model logic.
+
+## Optional hosted dashboard feed
+
+The Render Blueprint in render.yaml uses a free Ohio web service and /healthz for probes. Supply GRIDIRON_DATABASE_URL only in the server environment with a Neon read-only login. TLS certificate and host verification are enforced. Never expose a database URL as a Vite variable. The API returns the latest transactionally committed season from /api/dashboard/{year}. CORS allows the existing GitHub Pages origin.
+
+For automated updates, configure NEON_IMPORT_URL as a GitHub Actions repository secret using a separate migration-capable direct connection. The scheduled refresh writes 2026 to PostgreSQL after static publication. The manual seed option also imports 2024 and 2025. With no secret, the static job still works. Run python sync_hosted.py 2024 2025 2026 locally with GRIDIRON_DATABASE_URL set to the importer connection and cached Parquet files to seed manually.
+
+Only after verifying the service, build the frontend with VITE_API_ORIGIN set to the public HTTPS origin without a trailing slash. The app shows bundled data while the API responds and falls back to the current-season JSON feed if unavailable. News and accuracy continue to use their existing feeds. Rebuilding without the variable restores JSON-only mode.

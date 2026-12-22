@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 
+import certifi
 import polars as pl
 import psycopg
 from dotenv import load_dotenv
@@ -62,6 +63,15 @@ PLAY = [
 
 def connect():
     load_dotenv(ROOT / ".env", interpolate=False)
+    url = os.getenv("GRIDIRON_DATABASE_URL")
+    if url:
+        return psycopg.connect(
+            url,
+            sslmode="verify-full",
+            sslrootcert=certifi.where(),
+            connect_timeout=10,
+            autocommit=True,
+        )
     if not os.getenv("POSTGRES_PASSWORD"):
         raise RuntimeError("Set POSTGRES_PASSWORD in the environment or local .env")
     return psycopg.connect(

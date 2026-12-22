@@ -329,34 +329,78 @@ function App() {
   const [metric, change] = useState("yards");
   const [cat, choose] = useState("passing");
   const [year, setYear] = useState("2026");
-  const [latest, setLatest] = useState(y2026);
-  const season = { 2024: y2024, 2025: y2025, 2026: latest }[year];
+  const [seasons, setSeasons] = useState({
+    2024: y2024,
+    2025: y2025,
+    2026: y2026,
+  });
+  const season = seasons[year];
   React.useEffect(() => {
-    fetch(feed, { cache: "no-store", signal: AbortSignal.timeout(12000) })
-      .then((response) => {
-        if (!response.ok) throw Error("Snapshot unavailable");
-        return response.json();
-      })
-      .then((next) => {
-        if (
-          next.REG.players.every(
-            (p) => p.recent?.length === Math.min(3, p.games),
-          ) &&
-          next.REG.defense &&
-          next.REG.remaining &&
-          next.REG.teams.length >= y2026.REG.teams.length &&
-          next.REG.players.every((p) => p.games > 0 && p.latestTeam) &&
-          Object.values(next).every(
-            (part) => part.players?.length && part.teams?.length >= 2,
-          ) &&
-          (!y2026.POST || next.POST)
-        ) {
-          setLatest(next);
-          report("Latest snapshot loaded");
-        } else throw Error("Incomplete season");
-      })
-      .catch(() => report("Update unavailable · Saved stats shown"));
-  }, []);
+    let active = true;
+    const controller = new AbortController();
+    const current = year === "2026";
+    const initial = { 2024: y2024, 2025: y2025, 2026: y2026 }[year];
+    const api = import.meta.env.VITE_API_ORIGIN;
+    const read = async (url, ms) => {
+      const response = await fetch(url, {
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(ms)]),
+      });
+      if (!response.ok) throw Error("Feed unavailable");
+      const next = await response.json();
+      if (
+        !Object.keys(initial).every(
+          (k) => next[k]?.teams?.length >= initial[k].teams.length,
+        ) ||
+        !Object.values(next).every(
+          (part) => part.players?.length && part.teams?.length >= 2,
+        ) ||
+        (current &&
+          !(
+            next.REG.defense &&
+            next.REG.remaining &&
+            next.REG.players.every(
+              (p) =>
+                p.games > 0 &&
+                p.latestTeam &&
+                p.recent?.length === Math.min(3, p.games),
+            )
+          ))
+      )
+        throw Error("Incomplete season");
+      return next;
+    };
+    async function update() {
+      report("Checking for updates");
+      let next, source;
+      if (api) {
+        try {
+          next = await read(api + "/api/dashboard/" + year, 75000);
+          source = "Live API · PostgreSQL";
+        } catch {}
+      }
+      if (!next && active && current) {
+        try {
+          next = await read(feed, 12000);
+          source = api
+            ? "API unavailable · Latest snapshot loaded"
+            : "Latest snapshot loaded";
+        } catch {}
+      }
+      if (!active) return;
+      if (next) setSeasons((prev) => ({ ...prev, [year]: next }));
+      report(
+        source ||
+          (current || api
+            ? "Update unavailable · Saved stats shown"
+            : "Archived season"),
+      );
+    }
+    update();
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [year]);
   const [page, setPage] = useState("Overview"),
     [phase, setPhase] = useState("REG");
   const games = season[phase].teams;
@@ -491,7 +535,7 @@ function App() {
                 role="status"
                 className={status.includes("unavailable") ? "warn" : "health"}
               >
-                {year === "2026" ? status : "Archived season"}
+                {status}
               </span>
             )}
             <div className="links">
