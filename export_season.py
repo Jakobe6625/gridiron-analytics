@@ -41,6 +41,8 @@ def build(year):
                                 "epa", "snaps", "wins").sort("week", "team")
         totals = (players.filter(segment).sort("week").group_by("player_id")
                   .agg(pl.col("player_display_name").last().alias("name"),
+                       pl.col("game_id").n_unique().alias("games"),
+                       pl.col("team").last().alias("latestTeam"),
                        pl.col("team").unique(maintain_order=True).str.join("/"),
                        *[pl.col(k).sum() for k in stats])
                   .filter(pl.any_horizontal([pl.col(k) != 0 for k in stats]))

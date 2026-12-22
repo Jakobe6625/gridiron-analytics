@@ -778,3 +778,59 @@ input:focus-visible,
     transition: none;
   }
 }
+.paceInfo {
+  margin-top: 22px;
+  padding: 18px;
+  background: #eef7f5;
+  border-radius: 12px;
+}
+.paceInfo h3 {
+  font-size: 18px;
+}
+.paceInfo p,
+.paceInfo details {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #405769;
+}
+.paceInfo summary,
+.pace td b {
+  color: #00765f;
+}
+.pace td b {
+  font-size: 18px;
+}
+.pace td small {
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+.pace td:nth-last-child(-n + 2) {
+  width: 17%;
+}
+.paceToggle button {
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .pace td small {
+    font-size: 10px;
+  }
+  .pace td b {
+    font-size: 15px;
+  }
+  .pace td:nth-last-child(-n + 2) {
+    width: 21%;
+  }
+  .pace td:nth-child(2) {
+    overflow-wrap: anywhere;
+  }
+  .paceInfo {
+    padding: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .pace .badge {
+    display: none;
+  }
+}

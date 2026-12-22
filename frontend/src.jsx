@@ -1,3 +1,4 @@
+import { project } from "./projection.mjs";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import y2024 from "./seasons/2024.json";
@@ -279,6 +280,7 @@ function App() {
       .then((next) => {
         if (
           next.REG.teams.length >= y2026.REG.teams.length &&
+          next.REG.players.every((p) => p.games > 0 && p.latestTeam) &&
           Object.values(next).every(
             (part) => part.players?.length && part.teams?.length >= 2,
           ) &&
@@ -434,6 +436,7 @@ function App() {
 }
 function Dashboard({ metric, change, cat, choose, season, phase, page, go }) {
   const { teams, players } = season[phase];
+  const [showPace, setPace] = useState(false);
   const [query, search] = useState("");
   const ranked = summarize(teams).sort((a, b) => b[metric] - a[metric]);
   const [ids, select] = useState(ranked.slice(0, 3).map((t) => t.team));
@@ -469,12 +472,37 @@ function Dashboard({ metric, change, cat, choose, season, phase, page, go }) {
   const match = (s) => s.toLowerCase().includes(query.toLowerCase().trim());
   if (page !== "Overview") {
     const isTeam = page === "Teams";
-    const list = (isTeam ? ranked : order(cat))
+    const played = new Map(ranked.map((t) => [t.team, t.games.length]));
+    const available =
+      !isTeam && phase === "REG" && ranked.some((t) => t.games.length < 17);
+    const pace = available && showPace;
+    const rows = pace
+      ? order(cat)
+          .map((p) => ({ ...p, ...project(p, cat, played) }))
+          .sort((a, b) => b.yards.total - a.yards.total)
+      : isTeam
+        ? ranked
+        : order(cat);
+    const list = rows
       .map((r, i) => ({ ...r, rank: i + 1 }))
       .filter((r) => match([r.team, r.name, names[r.team]].join(" ")));
     return (
       <section>
         <div className="row tools">
+          {available && (
+            <div
+              className="switch paceToggle"
+              role="group"
+              aria-label="Player statistics"
+            >
+              <button aria-pressed={!pace} onClick={() => setPace(false)}>
+                Actual
+              </button>
+              <button aria-pressed={pace} onClick={() => setPace(true)}>
+                Projections
+              </button>
+            </div>
+          )}
           {filter}
           {isTeam ? (
             dropdown
@@ -492,13 +520,42 @@ function Dashboard({ metric, change, cat, choose, season, phase, page, go }) {
             </select>
           )}
         </div>
+        {pace && (
+          <div className="paceInfo">
+            <h3>Projected season totals</h3>
+            <p>
+              Ranked by projected {cat} yards. Each column shows the forecast,
+              current total and per-game average.
+            </p>
+            <details>
+              <summary>How projections work</summary>
+              <p>
+                Current total + (average per recorded game × team games left).
+                Games left equals 17 minus games played by the player’s most
+                recently recorded team. Averages include all games with a player
+                stat row, including zeroes in this category. Traded players keep
+                stats from both teams.
+              </p>
+              <p>
+                This assumes the player appears in every remaining game at the
+                same pace. Small samples and inactive players can give
+                misleading results. Injuries, opponents and defensive rankings
+                are not included. Totals are rounded only after calculation.
+              </p>
+            </details>
+          </div>
+        )}
         <div className="scroll">
-          <table className={isTeam ? "teams" : "players"}>
+          <table
+            className={isTeam ? "teams" : pace ? "players pace" : "players"}
+          >
             <thead>
               <tr>
                 {(isTeam
                   ? ["#", "Team", "GP", ...Object.values(metrics)]
-                  : ["#", "Player", "Team", "Yards", "TD"]
+                  : pace
+                    ? ["#", "Player", "Team", "Proj. yards", "Proj. TD"]
+                    : ["#", "Player", "Team", "Yards", "TD"]
                 ).map((h) => (
                   <th
                     key={h}
@@ -518,6 +575,11 @@ function Dashboard({ metric, change, cat, choose, season, phase, page, go }) {
                       <Logo team={r.team.split("/").at(-1)} />
                       <span>
                         {isTeam ? names[r.team] : r.name}
+                        {pace && (
+                          <small className="sample">
+                            {r.games} played · {r.left} left
+                          </small>
+                        )}
                         {!isTeam && (
                           <small className="mobileTeam">{r.team}</small>
                         )}
@@ -536,8 +598,24 @@ function Dashboard({ metric, change, cat, choose, season, phase, page, go }) {
                   ) : (
                     <>
                       <td>{r.team}</td>
-                      <td>{r[cat + "_yards"].toLocaleString("en-US")}</td>
-                      <td>{r[cat + "_tds"]}</td>
+                      {pace ? (
+                        ["yards", "tds"].map((k) => (
+                          <td key={k}>
+                            <b>{r[k].total.toLocaleString("en-US")}</b>
+                            <small>
+                              {r[k].actual.toLocaleString("en-US")} now
+                            </small>
+                            <small>
+                              {r[k].average.toFixed(k === "yards" ? 1 : 2)}/g
+                            </small>
+                          </td>
+                        ))
+                      ) : (
+                        <>
+                          <td>{r[cat + "_yards"].toLocaleString("en-US")}</td>
+                          <td>{r[cat + "_tds"]}</td>
+                        </>
+                      )}
                     </>
                   )}
                 </tr>
