@@ -30,8 +30,10 @@ The importer saves weekly and play-level Parquet files locally. Only aggregate d
 
 ## Publish
 
-Run npm --prefix frontend run build after installing the frontend dependencies. Copy frontend/dist/index.html and frontend/dist/assets to the repository root, replacing the previous build. Commit the source and built files to main. GitHub Pages serves the root of main.
+Run npm --prefix frontend run build after installing the frontend dependencies. Copy all files from frontend/dist (including 404.html, favicon and font licenses) to the repository root, replacing the previous build. Commit the source and built files to main. GitHub Pages serves the root of main.
 
 ## Automatic refresh
 
 The Refresh NFL data workflow runs at 05:23, 11:23, 17:23 and 23:23 UTC, or manually from Actions. It checks 2026 only and commits changed summaries when game coverage matches and previous games are retained. The browser loads the latest 2026 summary from main on page load, falling back to the bundled data on failure. The 2024 and 2025 seasons are archived. To add a future year, update the workflow and frontend season list and rebuild.
+
+Team logos load from the ESPN image CDN with an abbreviation fallback. Inter and Barlow Condensed are served locally under the included font licenses.

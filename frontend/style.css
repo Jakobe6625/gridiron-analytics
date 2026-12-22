@@ -145,13 +145,6 @@ small {
   font-size: 13px;
   margin-top: 5px;
 }
-.helmet {
-  position: absolute;
-  width: 40%;
-  right: 4%;
-  top: 50%;
-  transform: translateY(-46%);
-}
 .columns {
   grid-template-columns: 1.86fr 1fr;
 }
@@ -243,7 +236,7 @@ footer {
   margin: 24px 0;
 }
 .scroll {
-  overflow: auto;
+  overflow: visible;
 }
 table {
   border-collapse: collapse;
@@ -275,10 +268,6 @@ tr:hover {
   .columns {
     grid-template-columns: 1fr;
   }
-  .helmet {
-    width: 32%;
-    top: 36%;
-  }
   .cards {
     gap: 10px;
   }
@@ -305,10 +294,6 @@ tr:hover {
   }
   .cards {
     grid-template-columns: 1fr;
-  }
-  .helmet {
-    width: 105px;
-    top: 48%;
   }
   .card {
     padding: 15px 18px;
@@ -369,4 +354,427 @@ select.year {
 .switch button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+@font-face {
+  font-family: Inter;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url("@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+body,
+button,
+input,
+select {
+  font-family: Inter, Arial, sans-serif;
+}
+body {
+  background: #f2f5f8;
+}
+header {
+  background: #0c1b2e;
+  box-shadow: 0 2px 5px #13223813;
+}
+.brand {
+  padding: 0;
+}
+.menu,
+.mobileTeam {
+  display: none;
+}
+.meta {
+  color: #5a6e84;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.title {
+  margin: 28px 0 22px;
+}
+section,
+.card {
+  border-radius: 14px;
+  box-shadow: 0 2px 5px #13223806;
+}
+.card {
+  min-width: 0;
+  text-align: left;
+  border: 1px solid #dae2eb;
+  padding: 20px 22px;
+  background: linear-gradient(
+    110deg,
+    white 48%,
+    color-mix(in srgb, var(--club) 10%, white)
+  );
+  isolation: isolate;
+  transition:
+    transform 0.18s,
+    border-color 0.18s;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 7px,
+    color-mix(in srgb, var(--club) 8%, transparent) 7px 9px
+  );
+  mask-image: linear-gradient(90deg, transparent 50%, black);
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--club);
+}
+.card label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 1.3px;
+}
+.card label:before {
+  content: "";
+  background: var(--club);
+  width: 4px;
+  height: 13px;
+  transform: skew(-15deg);
+}
+.card h2 {
+  font:
+    700 58px/0.98 Barlow,
+    sans-serif;
+  letter-spacing: -1px;
+  margin: 7px 0 13px;
+}
+.card b {
+  letter-spacing: -0.4px;
+}
+.card small {
+  font-weight: 500;
+}
+.crest {
+  position: absolute;
+  right: 4%;
+  width: 36%;
+  height: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  object-fit: contain;
+  filter: drop-shadow(0 5px 4px #11223616);
+  z-index: -1;
+  text-align: center;
+}
+.badge {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.rank .badge {
+  margin-right: 10px;
+}
+.rank {
+  height: 47px;
+}
+.rank b {
+  font-weight: 600;
+  letter-spacing: -0.35px;
+}
+.entity,
+.links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.legend {
+  gap: 12px;
+}
+.legend div {
+  border: 1px solid #dae2ea;
+  border-radius: 9px;
+  padding: 2px 6px;
+  gap: 4px;
+}
+.legend i {
+  height: 20px;
+  width: 4px;
+}
+.legend select {
+  cursor: pointer;
+}
+footer {
+  border-top: 1px solid #d6dee7;
+  padding: 20px 0;
+}
+footer small {
+  font-size: 11px;
+  margin-top: 14px;
+}
+.links {
+  gap: 18px;
+}
+.links a {
+  text-decoration: none;
+}
+.links a:hover,
+.link:hover {
+  text-decoration: underline;
+}
+.health,
+.warn {
+  font-size: 12px;
+}
+.health:before,
+.warn:before {
+  content: "";
+  display: inline-block;
+  background: #008665;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+}
+.warn:before {
+  background: #e48600;
+}
+td {
+  padding-block: 10px;
+}
+.scroll {
+  overflow: visible;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+.plot:focus-visible {
+  outline: 3px solid #3098e9;
+  outline-offset: 2px;
+}
+@media (max-width: 1150px) {
+  .teams th:nth-child(n + 4):not(.current),
+  .teams td:nth-child(n + 4):not(.accent) {
+    display: none;
+  }
+  .columns {
+    grid-template-columns: 1.55fr 1fr;
+  }
+  .rank {
+    font-size: 13px;
+  }
+}
+@media (max-width: 960px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 16px;
+  }
+  .crest {
+    top: 38%;
+    width: 32%;
+  }
+  nav {
+    margin-left: 0;
+    gap: 10px;
+  }
+}
+@media (max-width: 720px) {
+  header .row {
+    padding: 13px 0;
+    gap: 6px;
+  }
+  nav {
+    display: none;
+  }
+  nav.open {
+    display: flex;
+    order: 5;
+  }
+  .menu {
+    display: block;
+    order: 4;
+    font-size: 22px;
+    width: 35px;
+    height: 38px;
+    padding: 0;
+  }
+  .year {
+    margin-left: auto;
+    padding: 8px 4px;
+  }
+  .brand strong {
+    font-size: 16px;
+  }
+  strong svg {
+    width: 27px;
+    margin-right: 6px;
+  }
+  .card {
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: 86px 1fr;
+    align-items: center;
+  }
+  .card label {
+    grid-column: 1/-1;
+    font-size: 10px;
+  }
+  .card h2 {
+    grid-row: 2/4;
+    margin: 4px 0 0;
+    font-size: 38px;
+  }
+  .card small {
+    margin: 0;
+  }
+  .card b {
+    align-self: end;
+    font-size: 14px;
+  }
+  .crest {
+    width: 20%;
+    top: 50%;
+    max-width: 92px;
+  }
+  .legend {
+    gap: 5px;
+    justify-content: space-between;
+  }
+  .legend div {
+    padding: 2px;
+    gap: 1px;
+  }
+  .legend .badge {
+    width: 21px;
+    height: 21px;
+  }
+  .legend select {
+    font-size: 12px;
+    padding: 8px 0;
+  }
+  .legend i {
+    width: 3px;
+    margin: 0;
+  }
+  table {
+    white-space: normal;
+    font-size: 12px;
+  }
+  td,
+  th {
+    padding: 10px 4px;
+  }
+  th {
+    font-size: 11px;
+  }
+  .entity {
+    gap: 5px;
+  }
+  .entity .badge {
+    width: 24px;
+  }
+  .mobileTeam {
+    display: block;
+    font-size: 10px;
+  }
+  .players :is(td, th):nth-child(3) {
+    display: none;
+  }
+  .tools input,
+  .tools select {
+    width: 100%;
+    font-size: 16px;
+  }
+  .links {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .switch {
+    display: flex;
+    width: 100%;
+    margin-top: 6px;
+  }
+  .switch button {
+    flex: 1;
+  }
+  .title {
+    margin: 18px 0;
+  }
+  .rank small {
+    width: 19px;
+  }
+  .rank .badge {
+    margin-right: 6px;
+  }
+  .rank span {
+    padding-left: 6px;
+  }
+}
+@media (max-width: 420px) {
+  .card {
+    padding: 13px 11px;
+    grid-template-columns: 70px 1fr;
+  }
+  .card h2 {
+    font-size: 32px;
+  }
+  .card b {
+    font-size: 13px;
+  }
+  .card small {
+    font-size: 10px;
+  }
+  .crest {
+    width: 18%;
+    right: 3%;
+  }
+  section {
+    padding: 14px 10px;
+  }
+  .legend .badge {
+    width: 17px;
+  }
+  .legend select {
+    font-size: 11px;
+  }
+  .brand strong {
+    font-size: 15px;
+  }
+  .rank {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 960px) {
+  .crest {
+    top: 35%;
+    width: 29%;
+  }
+  .card label {
+    font-size: 10px;
+  }
+  .card h2 {
+    font-size: 50px;
+  }
+}
+@media (max-width: 720px) {
+  .card b,
+  .card small {
+    padding-right: 26%;
+  }
+  .plot svg text[text-anchor="end"] {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
 }

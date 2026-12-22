@@ -79,63 +79,68 @@ function summarize(rows) {
     };
   });
 }
-function Helmet({ team }) {
-  const gradient = React.useId();
-  const [base, stripe] = {
-    CIN: ["#fc6815", "#201d1b"],
-    PHI: ["#006266", "#c7dcdf"],
-    KC: ["#c6193d", "#ffcf53"],
-    WAS: ["#851c39", "#ffc239"],
-    BAL: ["#35206e", "#eac25b"],
-  }[team] || ["#133b64", "#8ee9d3"];
+
+const teamColors = {
+  ARI: "#a40227",
+  ATL: "#a71930",
+  BAL: "#29126f",
+  BUF: "#00338d",
+  CAR: "#0085ca",
+  CHI: "#0b1c3a",
+  CIN: "#fb4f14",
+  CLE: "#472a08",
+  DAL: "#002a5c",
+  DEN: "#0a2343",
+  DET: "#0076b6",
+  GB: "#204e32",
+  HOU: "#021018",
+  IND: "#003b75",
+  JAX: "#007487",
+  KC: "#e31837",
+  LV: "#000000",
+  LAC: "#0080c6",
+  LA: "#003594",
+  MIA: "#008e97",
+  MIN: "#4f2683",
+  NE: "#002a5c",
+  NO: "#d3bc8d",
+  NYG: "#003c7f",
+  NYJ: "#115740",
+  PHI: "#06424d",
+  PIT: "#000000",
+  SF: "#aa0000",
+  SEA: "#002a5c",
+  TB: "#bd1c36",
+  TEN: "#4495d2",
+  WAS: "#5a1414",
+};
+function Logo({ team, large = false }) {
+  const [failed, setFailed] = useState(false);
+  const code = ({ LA: "LAR", WAS: "WSH" }[team] || team).toLowerCase();
+  const path = "/i/teamlogos/nfl/500/" + code + ".png";
+  if (failed || !teamColors[team])
+    return <span className={large ? "crest" : "badge"}>{team}</span>;
   return (
-    <svg className="helmet" viewBox="0 0 150 126" aria-hidden="true">
-      <defs>
-        <linearGradient id={gradient} x2=".25" y2="1">
-          <stop stopColor="#fff" stopOpacity=".44" />
-          <stop offset=".45" stopColor="#fff" stopOpacity="0" />
-          <stop offset="1" stopOpacity=".34" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="76" cy="115" rx="59" ry="5" fill="#132538" opacity=".09" />
-      <path fill="#283544" d="M35 53H117L96 95L58 106Z" />
-      <path fill={base} d="M18 90C-8 -14 121 -14 128 58L90 62L84 101L61 110Z" />
-      <path
-        fill={stripe}
-        d="M54 10Q96 6 111 60L99 61Q95 25 54 10M17 63L42 88L16 74Z"
-      />
-      <path
-        fill={`url(#${gradient})`}
-        d="M18 90C-8 -14 121 -14 128 58L90 62L84 101L61 110Z"
-      />
-      <text
-        x="51"
-        y="66"
-        fontSize="23"
-        fontStyle="italic"
-        fill="white"
-        fontWeight="950"
-        textAnchor="middle"
-      >
-        {team}
-      </text>
-      <path
-        d="M92 62L129 58M76 85L139 80L136 105L119 113L84 90M119 112L122 83M138 94L103 96M93 63L107 82"
-        fill="none"
-        stroke="#465567"
-        strokeWidth="5"
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      />
-      <circle
-        cx="74"
-        cy="85"
-        r="7"
-        fill="#dce3eb"
-        stroke="#48525a"
-        strokeWidth="3"
-      />
-    </svg>
+    <img
+      className={large ? "crest" : "badge"}
+      alt=""
+      width={large ? 132 : 30}
+      height={large ? 132 : 30}
+      decoding="async"
+      src={
+        "https://a.espncdn.com/combiner/i?img=" +
+        path +
+        "&w=" +
+        (large ? 288 : 72) +
+        "&h=" +
+        (large ? 288 : 72)
+      }
+      onError={(e) => {
+        if (e.currentTarget.src.includes("combiner"))
+          e.currentTarget.src = "https://a.espncdn.com" + path;
+        else setFailed(true);
+      }}
+    />
   );
 }
 function Chart({ selected, metric, post }) {
@@ -152,7 +157,28 @@ function Chart({ selected, metric, post }) {
   const x = (w) => 54 + ((w - weeks[0]) * 584) / (weeks.length - 1);
   const y = (v) => 230 - ((v - low) * 51) / step;
   return (
-    <div className="plot" onMouseLeave={() => setHover(null)}>
+    <div
+      className="plot"
+      tabIndex={0}
+      aria-label="Use left and right arrows to inspect weekly values"
+      onBlur={() => setHover(null)}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setHover(null);
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          setHover(
+            Math.min(
+              weeks.at(-1),
+              Math.max(
+                weeks[0],
+                (hover ?? weeks[0] - 1) + (e.key === "ArrowRight" ? 1 : -1),
+              ),
+            ),
+          );
+        }
+      }}
+      onMouseLeave={() => setHover(null)}
+    >
       <svg
         viewBox="0 0 660 270"
         role="img"
@@ -215,7 +241,10 @@ function Chart({ selected, metric, post }) {
         ))}
       </svg>
       {hover && (
-        <aside style={{ left: Math.min(58, x(hover) / 6.6) + "%" }}>
+        <aside
+          aria-live="polite"
+          style={{ left: Math.min(58, x(hover) / 6.6) + "%" }}
+        >
           Week {hover}
           {selected.map((t) => {
             const g = t.games.find((g) => g.week === hover);
@@ -234,11 +263,15 @@ function Chart({ selected, metric, post }) {
   );
 }
 function App() {
+  const [menu, toggle] = useState(false);
+  const [status, report] = useState("Checking for updates");
+  const [metric, change] = useState("yards");
+  const [cat, choose] = useState("passing");
   const [year, setYear] = useState("2026");
   const [latest, setLatest] = useState(y2026);
   const season = { 2024: y2024, 2025: y2025, 2026: latest }[year];
   React.useEffect(() => {
-    fetch(feed, { cache: "no-store" })
+    fetch(feed, { cache: "no-store", signal: AbortSignal.timeout(12000) })
       .then((response) => {
         if (!response.ok) throw Error("Snapshot unavailable");
         return response.json();
@@ -250,30 +283,61 @@ function App() {
             (part) => part.players?.length && part.teams?.length >= 2,
           ) &&
           (!y2026.POST || next.POST)
-        )
+        ) {
           setLatest(next);
+          report("Latest snapshot loaded");
+        } else throw Error("Incomplete season");
       })
-      .catch(() => console.warn("Using bundled NFL stats"));
+      .catch(() => report("Update unavailable · Saved stats shown"));
   }, []);
-  const [page, go] = useState("Overview"),
-    [phase, setPhase] = useState("REG"); const games = season[phase].teams;
+  const [page, setPage] = useState("Overview"),
+    [phase, setPhase] = useState("REG");
+  const games = season[phase].teams;
+  function go(next) {
+    setPage(next);
+    toggle(false);
+    window.scrollTo(0, 0);
+  }
+  React.useEffect(() => {
+    document.title = page + " | NFL " + year + " | Gridiron Analytics";
+  }, [page, year]);
   return (
     <>
-      <header>
+      <header
+        onKeyDown={(e) => {
+          if (e.key === "Escape") toggle(false);
+        }}
+      >
         <div className="wrap row">
-          <strong>
-            <svg width="35" height="35" viewBox="0 0 36 36">
-              <path
-                fill="#52e0b3"
-                d="M10 3H35L31 10H14L8 26H20L22 21H15L18 15H32L25 33H0Z"
-              />
-            </svg>
-            Gridiron <span>Analytics</span>
-          </strong>
-          <nav>
+          <button
+            className="brand"
+            aria-label="Gridiron Analytics home"
+            onClick={() => go("Overview")}
+          >
+            <strong>
+              <svg width="35" height="35" viewBox="0 0 36 36">
+                <path
+                  fill="#52e0b3"
+                  d="M10 3H35L31 10H14L8 26H20L22 21H15L18 15H32L25 33H0Z"
+                />
+              </svg>
+              Gridiron <span>Analytics</span>
+            </strong>
+          </button>
+          <button
+            className="menu"
+            aria-label="Menu"
+            aria-controls="navigation"
+            aria-expanded={menu}
+            onClick={() => toggle(!menu)}
+          >
+            {menu ? "×" : "☰"}
+          </button>
+          <nav id="navigation" className={menu ? "open" : ""}>
             {["Overview", "Teams", "Players"].map((p) => (
               <button
                 key={p}
+                aria-current={page === p ? "page" : undefined}
                 className={page === p ? "active" : ""}
                 onClick={() => go(p)}
               >
@@ -300,13 +364,19 @@ function App() {
       </header>
       <main className="wrap">
         <div className="row title">
-          <h1>
-            {page === "Overview"
-              ? "League overview"
-              : page === "Players"
-                ? "Player leaders"
-                : "Team rankings"}
-          </h1>
+          <div>
+            <h1>
+              {page === "Overview"
+                ? "League overview"
+                : page === "Players"
+                  ? "Player leaders"
+                  : "Team rankings"}
+            </h1>
+            <div className="meta">
+              {year} NFL · {games.length / 2} games · Through week{" "}
+              {Math.max(...games.map((g) => g.week))}
+            </div>
+          </div>
           <div className="switch">
             {["REG", "POST"].map((p) => (
               <button
@@ -323,26 +393,48 @@ function App() {
         </div>
         <Dashboard
           season={season}
+          metric={metric}
+          change={change}
+          cat={cat}
+          choose={choose}
           key={year + phase + page + games.length}
           page={page}
           phase={phase}
           go={go}
         />
         <footer>
-          {year} NFL season · {games.length / 2} games · Through week{" "}
-          {Math.max(...games.map((g) => g.week))} &nbsp; / &nbsp; Data from{" "}
-          <a href="https://github.com/nflverse/nflverse-data">nflverse</a> via
-          nflreadpy &nbsp; · &nbsp; Independent analytics project
+          <div className="row">
+            <b>© {new Date().getFullYear()} Gridiron Analytics</b>
+            <span
+              role="status"
+              className={status.includes("unavailable") ? "warn" : "health"}
+            >
+              {year === "2026" ? status : "Archived season"}
+            </span>
+            <div className="links">
+              <a href="https://github.com/nflverse/nflverse-data">
+                Data source ↗
+              </a>
+              <a href="https://github.com/Jakobe6625/gridiron-analytics">
+                GitHub ↗
+              </a>
+              <a href="https://github.com/Jakobe6625/gridiron-analytics/issues">
+                Report an issue ↗
+              </a>
+            </div>
+          </div>
+          <small>
+            Independent project. Team marks belong to their respective owners.
+            Logos via ESPN.
+          </small>
         </footer>
       </main>
     </>
   );
 }
-function Dashboard({ season, phase, page, go }) {
+function Dashboard({ metric, change, cat, choose, season, phase, page, go }) {
   const { teams, players } = season[phase];
-  const [metric, change] = useState("yards"),
-    [cat, choose] = useState("passing"),
-    [query, search] = useState("");
+  const [query, search] = useState("");
   const ranked = summarize(teams).sort((a, b) => b[metric] - a[metric]);
   const [ids, select] = useState(ranked.slice(0, 3).map((t) => t.team));
   const selected = ids.map((id) => ranked.find((t) => t.team === id));
@@ -366,7 +458,10 @@ function Dashboard({ season, phase, page, go }) {
   const filter = (
     <input
       aria-label="Search"
-      placeholder="Search by name or team"
+      placeholder={
+        page === "Teams" ? "Search teams" : "Search players or teams"
+      }
+      type="search"
       value={query}
       onChange={(e) => search(e.target.value)}
     />
@@ -398,14 +493,19 @@ function Dashboard({ season, phase, page, go }) {
           )}
         </div>
         <div className="scroll">
-          <table>
+          <table className={isTeam ? "teams" : "players"}>
             <thead>
               <tr>
                 {(isTeam
                   ? ["#", "Team", "GP", ...Object.values(metrics)]
                   : ["#", "Player", "Team", "Yards", "TD"]
                 ).map((h) => (
-                  <th key={h}>{h}</th>
+                  <th
+                    key={h}
+                    className={h === metrics[metric] ? "current" : ""}
+                  >
+                    {h}
+                  </th>
                 ))}
               </tr>
             </thead>
@@ -413,7 +513,17 @@ function Dashboard({ season, phase, page, go }) {
               {list.map((r) => (
                 <tr key={r.rank}>
                   <td>{r.rank}</td>
-                  <td>{isTeam ? names[r.team] : r.name}</td>
+                  <td>
+                    <div className="entity">
+                      <Logo team={r.team.split("/").at(-1)} />
+                      <span>
+                        {isTeam ? names[r.team] : r.name}
+                        {!isTeam && (
+                          <small className="mobileTeam">{r.team}</small>
+                        )}
+                      </span>
+                    </div>
+                  </td>
                   {isTeam ? (
                     <>
                       <td>{r.games.length}</td>
@@ -445,13 +555,21 @@ function Dashboard({ season, phase, page, go }) {
         {categories.map((k) => {
           const p = order(k)[0];
           return (
-            <section key={k} className="card">
+            <button
+              key={k}
+              className="card"
+              style={{ "--club": teamColors[p.team] }}
+              onClick={() => {
+                choose(k);
+                go("Players");
+              }}
+            >
               <label>{k} yards</label>
               <h2>{p[k + "_yards"].toLocaleString("en-US")}</h2>
               <b>{p.name}</b>
               <small>{names[p.team] || p.team}</small>
-              <Helmet team={p.team} />
-            </section>
+              <Logo large team={p.team} />
+            </button>
           );
         })}
       </div>
@@ -465,6 +583,7 @@ function Dashboard({ season, phase, page, go }) {
             {selected.map((t, i) => (
               <div key={i}>
                 <i style={{ background: colors[i] }} />
+                <Logo key={t.team} team={t.team} />
                 <select
                   aria-label={"Compare team " + (i + 1)}
                   value={t.team}
@@ -496,7 +615,7 @@ function Dashboard({ season, phase, page, go }) {
           <div className="row">
             <h3>Top offenses</h3>
             <button className="link" onClick={() => go("Teams")}>
-              All teams →
+              Rankings →
             </button>
           </div>
           <div className="row caption">
@@ -506,6 +625,7 @@ function Dashboard({ season, phase, page, go }) {
           {ranked.slice(0, 7).map((r, i) => (
             <div className="rank" key={r.team}>
               <small>{i + 1}</small>
+              <Logo key={r.team} team={r.team} />
               <b>{names[r.team]}</b>
               <span>{fmt(r[metric], metric)}</span>
             </div>
