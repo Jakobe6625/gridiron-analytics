@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 
 import polars as pl
+import nflreadpy as nfl
+from matchups import matchups
 
 root = Path(__file__).parent
 
@@ -50,6 +52,8 @@ def build(year):
         if totals.is_empty() or totals["passing_yards"].sum() != weekly["passing_yards"].sum():
             raise ValueError("Player and team passing yards disagree")
         snapshot[phase] = dict(teams=team_rows.to_dicts(), players=totals.to_dicts())
+        if phase == "REG" and year == 2026:
+            snapshot[phase].update(matchups(weekly, nfl.load_schedules([year]), stats))
         print(phase, rows.height, totals.height, totals.sort("passing_yards").tail(1).to_dicts())
     return snapshot
 

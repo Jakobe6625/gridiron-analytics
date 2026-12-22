@@ -1,4 +1,5 @@
-import { project } from "./projection.mjs";
+import Comparison from "./Comparison.jsx";
+import { compare } from "./projection.mjs";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import y2024 from "./seasons/2024.json";
@@ -279,6 +280,8 @@ function App() {
       })
       .then((next) => {
         if (
+          next.REG.defense &&
+          next.REG.remaining &&
           next.REG.teams.length >= y2026.REG.teams.length &&
           next.REG.players.every((p) => p.games > 0 && p.latestTeam) &&
           Object.values(next).every(
@@ -420,7 +423,7 @@ function App() {
               <a href="https://github.com/Jakobe6625/gridiron-analytics">
                 GitHub ↗
               </a>
-              <a href="https://github.com/Jakobe6625/gridiron-analytics/issues">
+              <a href="mailto:humphreyjakobe25@gmail.com?subject=Gridiron%20Analytics%20issue">
                 Report an issue ↗
               </a>
             </div>
@@ -437,6 +440,7 @@ function App() {
 function Dashboard({ metric, change, cat, choose, season, phase, page, go }) {
   const { teams, players } = season[phase];
   const [showPace, setPace] = useState(false);
+  const [sort, setSort] = useState("total");
   const [query, search] = useState("");
   const ranked = summarize(teams).sort((a, b) => b[metric] - a[metric]);
   const [ids, select] = useState(ranked.slice(0, 3).map((t) => t.team));
@@ -478,8 +482,8 @@ function Dashboard({ metric, change, cat, choose, season, phase, page, go }) {
     const pace = available && showPace;
     const rows = pace
       ? order(cat)
-          .map((p) => ({ ...p, ...project(p, cat, played) }))
-          .sort((a, b) => b.yards.total - a.yards.total)
+          .map((p) => compare(p, cat, played, season[phase]))
+          .sort((a, b) => b.yards[sort] - a.yards[sort])
       : isTeam
         ? ranked
         : order(cat);
@@ -520,110 +524,64 @@ function Dashboard({ metric, change, cat, choose, season, phase, page, go }) {
             </select>
           )}
         </div>
-        {pace && (
-          <div className="paceInfo">
-            <h3>Projected season totals</h3>
-            <p>
-              Ranked by projected {cat} yards. Each column shows the forecast,
-              current total and per-game average.
-            </p>
-            <details>
-              <summary>How projections work</summary>
-              <p>
-                Current total + (average per recorded game × team games left).
-                Games left equals 17 minus games played by the player’s most
-                recently recorded team. Averages include all games with a player
-                stat row, including zeroes in this category. Traded players keep
-                stats from both teams.
-              </p>
-              <p>
-                This assumes the player appears in every remaining game at the
-                same pace. Small samples and inactive players can give
-                misleading results. Injuries, opponents and defensive rankings
-                are not included. Totals are rounded only after calculation.
-              </p>
-            </details>
+        {pace ? (
+          <Comparison {...{ list, cat, names, Logo, sort, setSort }} />
+        ) : (
+          <div className="scroll">
+            <table className={isTeam ? "teams" : "players"}>
+              <thead>
+                <tr>
+                  {(isTeam
+                    ? ["#", "Team", "GP", ...Object.values(metrics)]
+                    : ["#", "Player", "Team", "Yards", "TD"]
+                  ).map((h) => (
+                    <th
+                      key={h}
+                      className={h === metrics[metric] ? "current" : ""}
+                    >
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {list.map((r) => (
+                  <tr key={r.rank}>
+                    <td>{r.rank}</td>
+                    <td>
+                      <div className="entity">
+                        <Logo team={r.team.split("/").at(-1)} />
+                        <span>
+                          {isTeam ? names[r.team] : r.name}
+                          {!isTeam && (
+                            <small className="mobileTeam">{r.team}</small>
+                          )}
+                        </span>
+                      </div>
+                    </td>
+                    {isTeam ? (
+                      <>
+                        <td>{r.games.length}</td>
+                        {Object.keys(metrics).map((k) => (
+                          <td key={k} className={metric === k ? "accent" : ""}>
+                            {fmt(r[k], k)}
+                          </td>
+                        ))}
+                      </>
+                    ) : (
+                      <>
+                        <td>{r.team}</td>
+                        <td>{r[cat + "_yards"].toLocaleString("en-US")}</td>
+                        <td>{r[cat + "_tds"]}</td>
+                      </>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {!list.length && <p>No results. Try another search.</p>}
           </div>
         )}
-        <div className="scroll">
-          <table
-            className={isTeam ? "teams" : pace ? "players pace" : "players"}
-          >
-            <thead>
-              <tr>
-                {(isTeam
-                  ? ["#", "Team", "GP", ...Object.values(metrics)]
-                  : pace
-                    ? ["#", "Player", "Team", "Proj. yards", "Proj. TD"]
-                    : ["#", "Player", "Team", "Yards", "TD"]
-                ).map((h) => (
-                  <th
-                    key={h}
-                    className={h === metrics[metric] ? "current" : ""}
-                  >
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {list.map((r) => (
-                <tr key={r.rank}>
-                  <td>{r.rank}</td>
-                  <td>
-                    <div className="entity">
-                      <Logo team={r.team.split("/").at(-1)} />
-                      <span>
-                        {isTeam ? names[r.team] : r.name}
-                        {pace && (
-                          <small className="sample">
-                            {r.games} played · {r.left} left
-                          </small>
-                        )}
-                        {!isTeam && (
-                          <small className="mobileTeam">{r.team}</small>
-                        )}
-                      </span>
-                    </div>
-                  </td>
-                  {isTeam ? (
-                    <>
-                      <td>{r.games.length}</td>
-                      {Object.keys(metrics).map((k) => (
-                        <td key={k} className={metric === k ? "accent" : ""}>
-                          {fmt(r[k], k)}
-                        </td>
-                      ))}
-                    </>
-                  ) : (
-                    <>
-                      <td>{r.team}</td>
-                      {pace ? (
-                        ["yards", "tds"].map((k) => (
-                          <td key={k}>
-                            <b>{r[k].total.toLocaleString("en-US")}</b>
-                            <small>
-                              {r[k].actual.toLocaleString("en-US")} now
-                            </small>
-                            <small>
-                              {r[k].average.toFixed(k === "yards" ? 1 : 2)}/g
-                            </small>
-                          </td>
-                        ))
-                      ) : (
-                        <>
-                          <td>{r[cat + "_yards"].toLocaleString("en-US")}</td>
-                          <td>{r[cat + "_tds"]}</td>
-                        </>
-                      )}
-                    </>
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {!list.length && <p>No results. Try another search.</p>}
-        </div>
       </section>
     );
   }

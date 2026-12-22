@@ -834,3 +834,106 @@ input:focus-visible,
     display: none;
   }
 }
+.comparison {
+  margin-top: 20px;
+}
+.comparison details {
+  margin: 0;
+}
+.line,
+.game {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 10px;
+  text-align: right;
+  grid-template-columns: 32px 1fr 18% 18% 24px;
+}
+.line > :nth-child(2),
+.game > :first-child {
+  text-align: left;
+}
+.headings {
+  background: #f4f7fa;
+  font-size: 12px;
+  font-weight: 650;
+  color: #526175;
+}
+.forecast {
+  border-bottom: 1px solid #e2e9ef;
+}
+.forecast summary {
+  list-style: none;
+  color: #14253b;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.forecast summary::-webkit-details-marker {
+  display: none;
+}
+.forecast summary:hover,
+.forecast[open] summary {
+  background: #f3faf8;
+}
+.forecast small {
+  font-size: 12px;
+  font-weight: 450;
+  margin-top: 3px;
+}
+.forecast .line b {
+  font-size: 18px;
+}
+.forecast .chosen {
+  color: #00765f;
+}
+.arrow {
+  font-size: 20px;
+  text-align: center;
+  color: #087f70;
+}
+.forecast[open] .arrow {
+  transform: rotate(180deg);
+}
+.breakdown {
+  padding: 4px 16px 16px;
+}
+.breakdown b {
+  color: #182e42;
+}
+.game {
+  grid-template-columns: 1fr 21% 21% 19%;
+  border-bottom: 1px solid #edf1f7;
+}
+@media (max-width: 720px) {
+  .line,
+  .game {
+    padding: 12px 3px;
+    gap: 4px;
+    grid-template-columns: 18px 1fr 21% 22% 12px;
+  }
+  .forecast summary,
+  .forecast .line b,
+  .breakdown {
+    font-size: 12px;
+  }
+  .forecast small,
+  .headings {
+    font-size: 10px;
+  }
+  .line .entity,
+  .game .entity {
+    overflow-wrap: anywhere;
+  }
+  .forecast .entity .badge {
+    display: none;
+  }
+  .game {
+    grid-template-columns: 26% 22% 22% 1fr;
+  }
+  .breakdown {
+    padding: 3px;
+  }
+  .paceInfo select {
+    max-width: 100%;
+  }
+}

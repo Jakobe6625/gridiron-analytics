@@ -47,3 +47,54 @@ test("every current projection has a valid average and remaining game count", ()
         );
     }
 });
+
+import { compare, factor } from "./projection.mjs";
+test("defensive adjustment is bounded and only affects remaining games", () => {
+  assert.equal(factor(0), 0.75);
+  assert.equal(factor(3), 1.25);
+  assert.equal(factor(1), 1);
+  const player = {
+    latestTeam: "A",
+    games: 10,
+    passing_yards: 2000,
+    passing_tds: 20,
+  };
+  const p = compare(player, "passing", new Map([["A", 16]]), {
+    remaining: { A: [{ opponent: "B" }] },
+    defense: {
+      B: { passing_yards: { ratio: 1.2 }, passing_tds: { ratio: 0.5 } },
+    },
+  });
+  assert.equal(p.yards.total, 2200);
+  assert.equal(p.yards.adjusted, 2220);
+  assert.equal(p.schedule[0].tds.value, 1.5);
+});
+
+test("all matchups are reciprocal and all three forecast categories preserve V1", () => {
+  const data = JSON.parse(
+    readFileSync(new URL("./seasons/2026.json", import.meta.url)),
+  ).REG;
+  const played = new Map();
+  for (const { team } of data.teams)
+    played.set(team, (played.get(team) || 0) + 1);
+  for (const [team, games] of Object.entries(data.remaining)) {
+    assert.equal(games.length + played.get(team), 17);
+    for (const g of games)
+      assert.ok(
+        data.remaining[g.opponent].some(
+          (o) => o.week === g.week && o.home !== g.home && o.opponent === team,
+        ),
+      );
+  }
+  for (const p of data.players)
+    for (const cat of ["passing", "rushing", "receiving"]) {
+      const base = project(p, cat, played);
+      const result = compare(p, cat, played, data);
+      for (const k of ["yards", "tds"]) {
+        assert.equal(result[k].total, base[k].total);
+        assert.ok(Number.isFinite(result[k].adjusted));
+        for (const g of result.schedule)
+          assert.ok(g[k].rank >= 1 && g[k].rank <= 32);
+      }
+    }
+});

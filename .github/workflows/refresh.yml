@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/refresh.yml", "export_season.py", "ingest.py"]
+    paths: [".github/workflows/refresh.yml", "matchups.py", "export_season.py", "ingest.py"]
 
 permissions:
   contents: write

@@ -10,3 +10,28 @@ export function project(player, category, played) {
   }
   return { left, yards: estimate("yards"), tds: estimate("tds") };
 }
+
+// Shrink each opponent's rate halfway toward average and limit extreme effects.
+export function factor(ratio) {
+  return Math.min(1.25, Math.max(0.75, 1 + (ratio - 1) / 2));
+}
+
+export function compare(player, category, played, { remaining, defense }) {
+  const base = project(player, category, played);
+  const games = remaining[player.latestTeam];
+  if (games.length !== base.left) throw Error("Incomplete schedule");
+  const schedule = games.map((game) => {
+    const opponent = defense[game.opponent];
+    function forecast(k) {
+      const rate = opponent[category + "_" + k];
+      return { ...rate, value: base[k].average * factor(rate.ratio) };
+    }
+    return { ...game, yards: forecast("yards"), tds: forecast("tds") };
+  });
+  for (const k of ["yards", "tds"]) {
+    base[k].adjusted = Math.round(
+      base[k].actual + schedule.reduce((sum, g) => sum + g[k].value, 0),
+    );
+  }
+  return { ...player, ...base, schedule };
+}
