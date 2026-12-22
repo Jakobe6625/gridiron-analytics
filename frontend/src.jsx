@@ -1,4 +1,4 @@
-import Comparison from "./Comparison.jsx";
+﻿import Comparison from "./Comparison.jsx";
 import { compare } from "./projection.mjs";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -7,7 +7,7 @@ import y2025 from "./seasons/2025.json";
 import y2026 from "./seasons/2026.json";
 
 const feed =
-  "https://raw.githubusercontent.com/Jakobe6625/gridiron-analytics/main/frontend/seasons/2026.json";
+  "https://raw.githubusercontent.com/Jakobe6625/gridiron-analytics/refs/heads/main/frontend/seasons/2026.json";
 
 import "./style.css";
 
