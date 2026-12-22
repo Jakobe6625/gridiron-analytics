@@ -360,3 +360,13 @@ tr:hover {
     font-size: 18px;
   }
 }
+select.year {
+  background: #1c304a;
+  color: #fff;
+  border-color: #45566b;
+  letter-spacing: 0;
+}
+.switch button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

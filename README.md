@@ -1,8 +1,8 @@
 # Gridiron Analytics
 
-[Open the 2024 NFL dashboard](https://jakobe6625.github.io/gridiron-analytics/)
+[Open the 2024-2026 NFL dashboard](https://jakobe6625.github.io/gridiron-analytics/)
 
-Compare weekly offensive production, rank teams and search player leaders across the regular season and playoffs. The published app uses a fixed snapshot of [nflverse](https://github.com/nflverse/nflverse-data) data and runs entirely in the browser.
+Compare weekly offensive production, rank teams and search player leaders across the regular season and playoffs. The published app uses season snapshots of [nflverse](https://github.com/nflverse/nflverse-data) data and runs entirely in the browser.
 
 ## Local development
 
@@ -14,20 +14,24 @@ npm ci
 npm run dev
 ~~~
 
-## Refresh the 2024 snapshot
+## Refresh a snapshot
 
 With Python 3.13, from the repository root run
 
 ~~~powershell
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
-.\.venv\Scripts\python ingest.py 2024
+.\.venv\Scripts\python ingest.py 2026
 .\.venv\Scripts\python export_season.py
 .\.venv\Scripts\python -m pytest -q
 ~~~
 
-The importer saves weekly and play-level Parquet files locally. Only aggregate data goes into frontend/season.json. The optional FastAPI import summary is available at /api/seasons/2024 with uvicorn api:app. The dashboard runs independently of that service and PostgreSQL.
+The importer saves weekly and play-level Parquet files locally. Only aggregate data goes into frontend/seasons/<year>.json. The optional FastAPI import summary is available at /api/seasons/2026 with uvicorn api:app. The dashboard runs independently of that service and PostgreSQL.
 
 ## Publish
 
 Run npm --prefix frontend run build after installing the frontend dependencies. Copy frontend/dist/index.html and frontend/dist/assets to the repository root, replacing the previous build. Commit the source and built files to main. GitHub Pages serves the root of main.
+
+## Automatic refresh
+
+The Refresh NFL data workflow runs at 05:23, 11:23, 17:23 and 23:23 UTC, or manually from Actions. It checks 2026 only and commits changed summaries when game coverage matches and previous games are retained. The browser loads the latest 2026 summary from main on page load, falling back to the bundled data on failure. The 2024 and 2025 seasons are archived. To add a future year, update the workflow and frontend season list and rebuild.

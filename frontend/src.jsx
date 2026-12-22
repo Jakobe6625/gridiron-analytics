@@ -1,6 +1,12 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
-import season from "./season.json";
+import y2024 from "./seasons/2024.json";
+import y2025 from "./seasons/2025.json";
+import y2026 from "./seasons/2026.json";
+
+const feed =
+  "https://raw.githubusercontent.com/Jakobe6625/gridiron-analytics/main/frontend/seasons/2026.json";
+
 import "./style.css";
 
 const names = Object.fromEntries(
@@ -228,8 +234,29 @@ function Chart({ selected, metric, post }) {
   );
 }
 function App() {
+  const [year, setYear] = useState("2026");
+  const [latest, setLatest] = useState(y2026);
+  const season = { 2024: y2024, 2025: y2025, 2026: latest }[year];
+  React.useEffect(() => {
+    fetch(feed, { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw Error("Snapshot unavailable");
+        return response.json();
+      })
+      .then((next) => {
+        if (
+          next.REG.teams.length >= y2026.REG.teams.length &&
+          Object.values(next).every(
+            (part) => part.players?.length && part.teams?.length >= 2,
+          ) &&
+          (!y2026.POST || next.POST)
+        )
+          setLatest(next);
+      })
+      .catch(() => console.warn("Using bundled NFL stats"));
+  }, []);
   const [page, go] = useState("Overview"),
-    [phase, setPhase] = useState("REG");
+    [phase, setPhase] = useState("REG"); const games = season[phase].teams;
   return (
     <>
       <header>
@@ -254,7 +281,21 @@ function App() {
               </button>
             ))}
           </nav>
-          <b className="year">NFL &nbsp; / &nbsp; 2024</b>
+          <select
+            className="year"
+            aria-label="NFL season"
+            value={year}
+            onChange={(e) => {
+              setYear(e.target.value);
+              setPhase("REG");
+            }}
+          >
+            {["2026", "2025", "2024"].map((y) => (
+              <option key={y} value={y}>
+                NFL {y}
+              </option>
+            ))}
+          </select>
         </div>
       </header>
       <main className="wrap">
@@ -270,6 +311,8 @@ function App() {
             {["REG", "POST"].map((p) => (
               <button
                 key={p}
+                disabled={!season[p]}
+                title={season[p] ? undefined : "No playoff games available yet"}
                 aria-pressed={phase === p}
                 onClick={() => setPhase(p)}
               >
@@ -278,9 +321,16 @@ function App() {
             ))}
           </div>
         </div>
-        <Dashboard key={phase + page} page={page} phase={phase} go={go} />
+        <Dashboard
+          season={season}
+          key={year + phase + page + games.length}
+          page={page}
+          phase={phase}
+          go={go}
+        />
         <footer>
-          2024 NFL season &nbsp; / &nbsp; Data from{" "}
+          {year} NFL season · {games.length / 2} games · Through week{" "}
+          {Math.max(...games.map((g) => g.week))} &nbsp; / &nbsp; Data from{" "}
           <a href="https://github.com/nflverse/nflverse-data">nflverse</a> via
           nflreadpy &nbsp; · &nbsp; Independent analytics project
         </footer>
@@ -288,7 +338,7 @@ function App() {
     </>
   );
 }
-function Dashboard({ phase, page, go }) {
+function Dashboard({ season, phase, page, go }) {
   const { teams, players } = season[phase];
   const [metric, change] = useState("yards"),
     [cat, choose] = useState("passing"),
@@ -399,7 +449,7 @@ function Dashboard({ phase, page, go }) {
               <label>{k} yards</label>
               <h2>{p[k + "_yards"].toLocaleString("en-US")}</h2>
               <b>{p.name}</b>
-              <small>{names[p.team]}</small>
+              <small>{names[p.team] || p.team}</small>
               <Helmet team={p.team} />
             </section>
           );

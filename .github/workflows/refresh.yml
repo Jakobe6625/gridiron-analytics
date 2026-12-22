@@ -1,0 +1,36 @@
+name: Refresh NFL data
+on:
+  schedule:
+    - cron: "23 5,11,17,23 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/refresh.yml", "export_season.py", "ingest.py"]
+
+permissions:
+  contents: write
+concurrency:
+  group: nfl-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python -m pip install nflreadpy==0.1.5 polars==2.2.0
+      - name: Download and validate 2026
+        run: |
+          python ingest.py 2026
+          python export_season.py 2026
+      - name: Publish changed statistics
+        run: |
+          git add frontend/seasons/2026.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh 2026 NFL data"
+          git push origin HEAD:main
