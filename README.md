@@ -38,9 +38,36 @@ python -m venv .venv
 
 The importer saves weekly and play-level Parquet files locally. Only aggregate data goes into frontend/seasons/<year>.json. The optional FastAPI import summary is available at /api/seasons/2026 with uvicorn api:app. The dashboard runs independently of that service and PostgreSQL.
 
+## Continuous integration and local tests
+
+[Gridiron CI](https://github.com/Jakobe6625/gridiron-analytics/actions/workflows/ci.yml) checks every branch push and pull request. The two jobs run in parallel. Python covers ingestion, migrations, rollback, FastAPI and projections. Node checks forecasts, accuracy, profiles and the saved datasets, then builds React and verifies the Pages files.
+
+Use Python 3.13, Node 22.12 or later in the 22 series, and Docker Compose v2 with Linux containers. From the repository root, create a virtual environment and install dependencies. Skip the first command if the environment already exists.
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+npm --prefix frontend ci
+~~~
+
+On macOS or Linux, activate with `source .venv/bin/activate`. Run the same checks as CI from the root.
+
+~~~sh
+python check_postgres.py
+node --test
+npm --prefix frontend run build:pages
+~~~
+
+The Python runner starts a separate PostgreSQL 17 Compose project on loopback port 55487, creates fresh credentials, runs the full pytest suite and removes only its own project and volume. Set TEST_POSTGRES_PORT to an unused port if necessary. The runner ignores the hosted connection URL and local .env file. For a quick check without Docker, run `python -m pytest -q` with RUN_POSTGRES_TESTS unset. The database tests will be skipped. See the native PostgreSQL option below for full coverage without Docker.
+
+Dependency installation and the first image pull require network access. The tests use synthetic nflverse frames, local FastAPI TestClient requests and committed JSON. No live downloads, imports, hosting credentials or running API are needed. A failed import must leave the previous snapshot intact. The two language suites also share expected forecasts for a four-game sample.
+
 ## Publish
 
-Run npm --prefix frontend run build after installing the frontend dependencies. Copy all files from frontend/dist (including 404.html, favicon and font licenses) to the repository root, replacing the previous build. Commit the source and built files to main. GitHub Pages serves the root of main.
+GitHub Pages uses GitHub Actions as its publishing source. For a push to main or a manual run on main, the deployment job waits for both checks and publishes the exact tested frontend/dist artifact. Pull requests and other branches cannot run that job. A failed check leaves the previous site in place. Commit source changes, including any new static inputs, without copying generated bundles to the repository root. The build:pages command includes the profile archives, accuracy files, fallback page and icons.
+
+This gate covers the Pages build. The existing scheduled data and news feeds and the Render service have independent update paths. The CI workflow does not call or redeploy the API.
 
 ## Automatic refresh
 
@@ -197,15 +224,13 @@ LIMIT 10;
 
 ### Database integration tests
 
-Use the isolated local database above or a dedicated test database. The test role also needs CREATE on that database. Each integration test creates a randomly named schema inside a transaction and rolls it back. No live downloads are required for test fixtures. The normal pytest run skips database tests unless explicitly enabled.
+For native PostgreSQL 17, create a dedicated empty local database and a role with CREATE access, then set POSTGRES_HOST to 127.0.0.1 and set POSTGRES_PORT, POSTGRES_DB, POSTGRES_USER and POSTGRES_PASSWORD in your shell. Use test credentials only. Each integration test creates a random schema inside a transaction and rolls it back. The tests ignore .env and GRIDIRON_DATABASE_URL.
 
 ~~~powershell
 $env:RUN_POSTGRES_TESTS = '1'
-.\.venv\Scripts\python -m pytest -q
-Remove-Item Env:RUN_POSTGRES_TESTS
+try { python -m pytest -q } finally { Remove-Item Env:RUN_POSTGRES_TESTS }
 ~~~
 
-The PostgreSQL integration workflow starts a disposable Compose database on GitHub-hosted runners for database changes. It generates a temporary password per run without using repository secrets.
 ## Local FastAPI backend
 
 The API is read-only. Local development can use the bundled snapshots. No API server or database credentials are deployed to the frontend. The database routes use a read-only transaction per request. The original /api/seasons/{season} file summary also works without PostgreSQL.

@@ -19,3 +19,30 @@ def test_import(tmp_path, monkeypatch):
     with pytest.raises(ValueError):
         ingest.ingest(2023, tmp_path)
     assert client.get("/api/seasons/2023").status_code == 404
+
+
+@pytest.mark.parametrize(
+    "bad_feed",
+    [
+        pl.DataFrame(),
+        pl.DataFrame({"season": [2026], "team": ["BUF"]}),
+        pl.DataFrame({"season": [2026], "game_id": [None]}),
+        pl.DataFrame({"season": [2026, 2025], "game_id": ["one", "two"]}),
+    ],
+    ids=["empty", "missing-key", "null-key", "mixed-seasons"],
+)
+def test_invalid_final_feed_preserves_previous_import(
+    tmp_path, feeds, monkeypatch, bad_feed
+):
+    ingest.ingest(2026, tmp_path)
+    folder = tmp_path / "2026"
+
+    def snapshot():
+        return {file.name: file.read_bytes() for file in folder.iterdir()}
+
+    previous = snapshot()
+    feeds[0]["passing_yards"] = 999
+    monkeypatch.setattr(ingest.nfl, "load_pbp", lambda _: bad_feed)
+    with pytest.raises(ValueError, match="Invalid plays"):
+        ingest.ingest(2026, tmp_path)
+    assert snapshot() == previous

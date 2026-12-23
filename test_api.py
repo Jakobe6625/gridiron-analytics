@@ -163,3 +163,30 @@ def test_dashboard_feed(client, db):
         ).headers
     )
     assert client.get("/healthz").status_code == 200
+
+
+@integration
+def test_profile_forecast_uses_hosted_schedule(client, db, monkeypatch):
+    from psycopg.types.json import Jsonb
+
+    remaining = {"CIN": [{"week": w, "opponent": "BUF"} for w in range(2, 18)]}
+    db.execute(
+        "INSERT INTO dashboard_snapshots(season,payload) VALUES (2026,%s)",
+        (Jsonb({"REG": {"remaining": remaining}}),),
+    )
+    monkeypatch.setattr(
+        api_projections, "fixtures", lambda _: pytest.fail("Used stale local fixtures")
+    )
+    url = "/api/projections?season=2026&player_id=p1&category=passing"
+    response = client.get(url)
+    assert response.status_code == 200
+    item = response.json()["items"][0]
+    assert item["through_week"] == 1 and item["remaining"] == 16
+    assert item["touchdowns"] == dict(actual=0, average=0, matchup=0, trend=0)
+    assert client.get(url.replace("passing", "receiving")).json()["items"] == []
+
+
+def test_three_models_match_browser_regression():
+    # Same four-game profile as the JS test. One game remains.
+    result = api_projections.estimate([0, 100, 200, 500], [1.2])
+    assert result.model_dump() == dict(actual=800, average=1000, matchup=1020, trend=1057)

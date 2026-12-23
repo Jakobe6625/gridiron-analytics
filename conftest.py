@@ -11,7 +11,11 @@ import ingest
 
 
 @pytest.fixture
-def db():
+def db(offline_tests):
+    import os
+
+    if os.getenv("POSTGRES_HOST", "127.0.0.1") not in ("127.0.0.1", "::1", "localhost"):
+        pytest.fail("Use a dedicated local PostgreSQL test database")
     schema = sql.Identifier("gridiron_test_" + uuid4().hex)
     with database.connect() as conn, conn.transaction(force_rollback=True):
         conn.execute(sql.SQL("CREATE SCHEMA {}").format(schema))
@@ -66,3 +70,21 @@ def feeds(monkeypatch):
     )
     monkeypatch.setattr(ingest.nfl, "load_pbp", lambda _: pl.DataFrame([play]))
     return player, play
+
+
+@pytest.fixture(autouse=True)
+def offline_tests(monkeypatch):
+    """Tests use the local ASGI transport, fixture frames and loopback PostgreSQL."""
+    import socket
+
+    monkeypatch.setenv("GRIDIRON_DATABASE_URL", "")
+    monkeypatch.setenv("PYTHON_DOTENV_DISABLED", "1")
+    original = socket.socket.connect
+
+    def local_only(sock, address):
+        if sock.family in (socket.AF_INET, socket.AF_INET6):
+            if address[0] not in {"127.0.0.1", "::1"}:
+                pytest.fail("Unexpected external connection in offline tests")
+        return original(sock, address)
+
+    monkeypatch.setattr(socket.socket, "connect", local_only)
