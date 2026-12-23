@@ -85,6 +85,9 @@ export default function Profiles({ initial, Logo, names, colors, back }) {
         )
       : [];
   const player = chosen || (exact.length === 1 ? exact[0] : null);
+  useEffect(() => {
+    document.title = (player ? player.name + " | " : "") + "Player profiles | Gridiron Analytics";
+  }, [player]);
   const featured = [
     "Patrick Mahomes",
     "Josh Allen",
@@ -144,7 +147,7 @@ export default function Profiles({ initial, Logo, names, colors, back }) {
           <div className="row">
             <h3>
               {needle
-                ? number(matches.length) + " matches"
+                ? number(matches.length) + (matches.length === 1 ? " match" : " matches")
                 : "Featured players"}
             </h3>
             <small>{number(players.length)} players · 1999–2026</small>
