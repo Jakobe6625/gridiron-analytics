@@ -1,16 +1,94 @@
 {
   "stories": [
     {
-      "headline": "Why these Dolphins DEs are great IDP streaming options in Week 16",
-      "href": "https://www.espn.com/video/clip/_/id/50862236/why-dolphins-des-great-idp-streaming-options-week-16",
-      "published": 1797999085000,
+      "headline": "Do the Chiefs have an Andy Reid problem?",
+      "href": "https://www.espn.com/video/clip/_/id/50866576/do-chiefs-andy-reid-problem",
+      "published": 1798035474000,
+      "image": null
+    },
+    {
+      "headline": "Bhayshul Tuten's Week 16 fantasy preview",
+      "href": "https://www.espn.com/video/clip/_/id/50866469/bhayshul-tuten-week-16-fantasy-preview",
+      "published": 1798035279000,
+      "image": null
+    },
+    {
+      "headline": "What will be the key in the Bills-Broncos showdown?",
+      "href": "https://www.espn.com/video/clip/_/id/50866534/what-key-bills-broncos-showdown",
+      "published": 1798034865000,
+      "image": null
+    },
+    {
+      "headline": "Can the Seahawks finish off the Rams' playoff hopes?",
+      "href": "https://www.espn.com/video/clip/_/id/50866472/can-seahawks-finish-rams-playoff-hopes",
+      "published": 1798034483000,
       "image": null
     },
     {
       "headline": "Titans induct Chris Johnson into Ring of Honor in private ceremony at his home",
       "href": "https://www.espn.com/nfl/story/_/id/50861587/titans-induct-chris-johnson-ring-honor-home",
-      "published": 1797994012000,
+      "published": 1798032770000,
       "image": "https://a.espncdn.com/photo/2026/0911/r1715062_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Can Sam Darnold, Seahawks' offense stay hot in pivotal matchup vs. the Rams?",
+      "href": "https://www.espn.com/nfl/story/_/id/50861825/nfl-seattle-seahawks-sam-darnold-offense-rams-week-16",
+      "published": 1798028317000,
+      "image": "https://a.espncdn.com/photo/2026/1222/r1763413_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Fantasy football matchup ranks: Tucker in favorable spot; Corum faces tough test",
+      "href": "https://www.espn.com/fantasy/football/story/_/id/50861209/fantasy-football-rankings-start-sit-matchup-qb-rb-wr-te",
+      "published": 1798027823000,
+      "image": "https://a.espncdn.com/photo/2026/1222/r1763399_608x342_16-9.jpg"
+    },
+    {
+      "headline": "What went wrong -- again -- for Cowboys' defense in 2026?",
+      "href": "https://www.espn.com/nfl/story/_/id/50859047/dallas-cowboys-defense-schottenheimer-parker-pettine",
+      "published": 1798027053000,
+      "image": "https://a.espncdn.com/photo/2026/1222/r1763361_608x342_16-9.jpg"
+    },
+    {
+      "headline": "NFL Week 16 latest intel, buzz questions, news, fantasy tips: What we're hearing",
+      "href": "https://www.espn.com/nfl/story/_/id/50858076/week-16-buzz-predictions-coaching-graziano-fowler-2026",
+      "published": 1798026118000,
+      "image": "https://a.espncdn.com/photo/2026/1222/r1763351_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Best NFL players at 107 different skills: Top QB, WR, CB, more in specific traits",
+      "href": "https://www.espn.com/nfl/story/_/id/50860461/best-nfl-players-107-different-skills-top-traits-stats-2026",
+      "published": 1798024589000,
+      "image": "https://a.espncdn.com/photo/2026/1222/nfl_107-skills_16x9.jpg"
+    },
+    {
+      "headline": "Can Packers avoid another embarrassing loss to Bears at Soldier Field?",
+      "href": "https://www.espn.com/nfl/story/_/id/50861731/packers-bears-soldier-field-loss-nfc-north-playoffs",
+      "published": 1798023613000,
+      "image": "https://a.espncdn.com/photo/2026/1222/r1763419_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Revenge game? No. 1 seed? Bills aren't feeding into Broncos hype",
+      "href": "https://www.espn.com/nfl/story/_/id/50851504/bills-broncos-matchup-afc-no-1-seed",
+      "published": 1798023612000,
+      "image": "https://a.espncdn.com/photo/2026/1221/r1762985_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Vikings' offensive struggles put spotlight on Kevin O'Connell",
+      "href": "https://www.espn.com/nfl/story/_/id/50858631/minnesota-vikings-kevin-oconnell-kirk-cousins-offense",
+      "published": 1798023609000,
+      "image": "https://a.espncdn.com/photo/2026/1222/r1763257_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Chuba Hubbard stars in week 15 with fifth 2+ touchdown game in six",
+      "href": "https://www.espn.com/espn/story/_/id/50865356/chuba-hubbard-stars-week-15-fifth-2+-touchdown-game-six",
+      "published": 1798012197000,
+      "image": "https://a.espncdn.com/photo/2026/1223/r1763539_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Why these Dolphins DEs are great IDP streaming options in Week 16",
+      "href": "https://www.espn.com/video/clip/_/id/50862236/why-dolphins-des-great-idp-streaming-options-week-16",
+      "published": 1797999085000,
+      "image": null
     },
     {
       "headline": "How renting a theater has become a Bengals holiday tradition",
@@ -19,34 +97,16 @@
       "image": "https://a.espncdn.com/photo/2026/1223/r1763472_1296x729_16-9.jpg"
     },
     {
-      "headline": "Taylor defends leaving Bengals starters in blowout despite RB Brown's injury",
-      "href": "https://www.espn.com/nfl/story/_/id/50861307/taylor-defends-leaving-bengals-starters-blowout-injury",
-      "published": 1797989120000,
-      "image": "https://a.espncdn.com/photo/2026/1222/r1763386_1296x729_16-9.jpg"
-    },
-    {
       "headline": "Bears' Colston Loveland practices for first time since Thanksgiving knee injury",
       "href": "https://www.espn.com/nfl/story/_/id/50862617/bears-te-colston-loveland-returns-practice",
       "published": 1797985021000,
       "image": "https://a.espncdn.com/photo/2026/1222/r1763457_1296x729_16-9.jpg"
     },
     {
-      "headline": "What went wrong -- again -- for Cowboys' defense in 2026?",
-      "href": "https://www.espn.com/nfl/story/_/id/50859047/dallas-cowboys-defense-schottenheimer-parker-pettine",
-      "published": 1797984030000,
-      "image": "https://a.espncdn.com/photo/2026/1222/r1763361_608x342_16-9.jpg"
-    },
-    {
       "headline": "Why Saints and Chargers are top Week 16 defense streaming picks",
       "href": "https://www.espn.com/video/clip/_/id/50862345/why-saints-chargers-top-week-16-defense-streaming-picks",
       "published": 1797980954000,
       "image": null
-    },
-    {
-      "headline": "Mike Vrabel dismisses idea that Pats asked Tommy DeVito agent Sean Stellato to tone down persona",
-      "href": "https://www.espn.com/nfl/story/_/id/50860972/mike-vrabel-says-backs-tommy-devito-agent-sean-stellato",
-      "published": 1797980947000,
-      "image": "https://a.espncdn.com/photo/2026/1222/r1763373_1296x729_16-9.jpg"
     },
     {
       "headline": "Tracking Ann Michael Maye's 'Bakemas' recipes -- and Drake Maye's grades",
@@ -59,67 +119,7 @@
       "href": "https://www.espn.com/video/clip/_/id/50862222/is-brock-purdy-top-10-fantasy-qb-vs-chiefs-week-16",
       "published": 1797979558000,
       "image": null
-    },
-    {
-      "headline": "Annabel Bowlen, wife of late Broncos owner Pat, dies at 74",
-      "href": "https://www.espn.com/nfl/story/_/id/50861198/annabel-bowlen-wife-late-broncos-owner-pat-dies-74",
-      "published": 1797975090000,
-      "image": "https://a.espncdn.com/photo/2018/0627/r392673_600x400_3-2.jpg"
-    },
-    {
-      "headline": "Jones 'very disappointed' in being eliminated, talks risks with Schottenheimer",
-      "href": "https://www.espn.com/nfl/story/_/id/50860765/jerry-jones-talks-cowboys-being-eliminated-schottenheimer",
-      "published": 1797972948000,
-      "image": "https://a.espncdn.com/photo/2026/1222/r1763346_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Super Bowl LXI odds: All 32 teams' odds to win the championship",
-      "href": "https://www.espn.com/espn/betting/story/_/id/47809892/2026-super-bowl-lxi-odds-nfl-sports-betting-season-win-totals-playoffs",
-      "published": 1797970128000,
-      "image": "https://a.espncdn.com/photo/2026/0202/r1609489_608x342_16-9.jpg"
-    },
-    {
-      "headline": "2026 NFL awards tracker: Odds for MVP, Rookie of the Year and more",
-      "href": "https://www.espn.com/espn/betting/story/_/id/48476156/2026-nfl-awards-betting-odds-mvp-rookie-year-offensive-defensive-player-coach",
-      "published": 1797969818000,
-      "image": "https://a.espncdn.com/photo/2026/1222/r1763294_608x342_16-9.jpg"
-    },
-    {
-      "headline": "Nick Allegretti, Dalton Risner reflect on memorable gifts from QBs",
-      "href": "https://www.espn.com/video/clip/_/id/50860783/nick-allegretti-dalton-risner-reflect-memorable-gifts-qbs",
-      "published": 1797969062000,
-      "image": null
-    },
-    {
-      "headline": "Knockout league pickups for Week 16-17: Ranking the best players for the final weeks",
-      "href": "https://www.espn.com/fantasy/football/story/_/id/50850356/fantasy-football-knockout-league-pickups-week-16-17",
-      "published": 1797966945000,
-      "image": "https://a.espncdn.com/photo/2026/1222/r1763290_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "2026 NFL pass rush, run stop, blocking win rate rankings",
-      "href": "https://www.espn.com/nfl/story/_/id/49742016/2026-win-rates-team-player-rankings-pass-rush-run-stop-blocking",
-      "published": 1797962568000,
-      "image": "https://a.espncdn.com/photo/2025/0820/r1534399_608x342_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy football rankings Week 16: PPR and superflex",
-      "href": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26main-49797082/fantasy-football-rankings-2026-qb-rb-wr-te-dst",
-      "published": 1797960564000,
-      "image": "https://a.espncdn.com/photo/2026/1222/r1763130_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy football consistency ratings: 2024 to 2026",
-      "href": "https://www.espn.com/fantasy/football/story/_/id/49954186/fantasy-football-rankings-consistency-ratings-start-sit-value",
-      "published": 1797959319000,
-      "image": "https://a.espncdn.com/photo/2026/0923/r1720966_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy football consistency ratings for 2026",
-      "href": "https://www.espn.com/fantasy/football/story/_/id/50119375/2026-fantasy-football-rankings-start-sit",
-      "published": 1797959089000,
-      "image": "https://a.espncdn.com/photo/2026/1117/r1746919_1296x729_16-9.jpg"
     }
   ],
-  "checked": 1798007986471
+  "checked": 1798036067198
 }
