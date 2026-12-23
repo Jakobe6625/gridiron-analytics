@@ -36,7 +36,7 @@ Run npm --prefix frontend run build after installing the frontend dependencies. 
 
 ## Automatic refresh
 
-The Refresh NFL data workflow runs at 05:23, 11:23, 17:23 and 23:23 UTC, or manually from Actions. It checks 2026 only and commits changed summaries when game coverage matches and previous games are retained. The browser loads the latest 2026 summary from main on page load, falling back to the bundled data on failure. The 2024 and 2025 seasons are archived. To add a future year, update the workflow and frontend season list and rebuild.
+The Refresh NFL data workflow runs at 05:23, 11:23, 17:23 and 23:23 UTC, or manually from Actions. It checks 2026 only and commits changed summaries when game coverage matches and previous games are retained. Each refresh also syncs Neon. The dashboard shows bundled data immediately and requests the selected season from Render. If that request fails, it checks main for the latest 2026 summary or retains the bundled archive. The 2024 and 2025 seasons are archived. To add a future year, update the workflow and frontend season list and rebuild.
 
 Team logos load from the ESPN image CDN with an abbreviation fallback. Inter and Barlow Condensed are served locally under the included font licenses.
 
@@ -111,9 +111,9 @@ node report.mjs
 
 ## Hosting evaluation
 
-The current GitHub Pages deployment remains fully static. A local PostgreSQL 17 database with three seasons occupied about 100 MB including indexes. Provider measurements and future growth may differ. Check the linked plans before signup.
+The [dashboard](https://jakobe6625.github.io/gridiron-analytics/) is served by GitHub Pages and reads season snapshots from [FastAPI on Render](https://gridiron-analytics-api.onrender.com/docs) backed by Neon. A local PostgreSQL 17 database with three seasons occupied about 100 MB including indexes. Provider measurements and future growth may differ. Check the linked plans before signup.
 
-- [Render Free web service](https://render.com/docs/free) plus [Neon Free PostgreSQL](https://neon.com/pricing) is the recommended pilot. Render supports [FastAPI](https://render.com/docs/deploy-fastapi) and sleeps after 15 idle minutes. Allow roughly a minute for a cold start. Neon lists 1 GB storage, 100 CU-hours and 5 GB network transfer per project per month. Monitor both compute and egress. Render's own free Postgres database expires after 30 days.
+- [Render Free web service](https://render.com/docs/free) plus [Neon Free PostgreSQL](https://neon.com/pricing) is the active deployment. Render supports [FastAPI](https://render.com/docs/deploy-fastapi) and sleeps after 15 idle minutes. Allow roughly a minute for a cold start. Neon lists 1 GB storage, 100 CU-hours and 5 GB network transfer per project per month. Monitor both compute and egress. Render's own free Postgres database expires after 30 days.
 - [Supabase Free](https://supabase.com/pricing) offers a 500 MB database with inactivity pausing. [Vercel FastAPI](https://vercel.com/docs/frameworks/backend/fastapi) is another backend candidate, subject to [Hobby plan terms](https://vercel.com/docs/plans/hobby) and testing of the Python deployment bundle.
 
 Before enabling a public API, provision a database and web service in nearby regions. Configure TLS, a restricted API read role, separate import credentials, and server-side secrets. Run migrations and backfill, then arrange recurring database imports separately from the existing static refresh. The current file-based summary and future schedule inputs also need a refresh plan. Limit browser origins to the Pages site, add request limits and verify cold starts and model parity. Keep JSON as a fallback during rollout. No hosted resources are provisioned by these instructions.
@@ -200,7 +200,7 @@ Remove-Item Env:RUN_POSTGRES_TESTS
 The PostgreSQL integration workflow starts a disposable Compose database on GitHub-hosted runners for database changes. It generates a temporary password per run without using repository secrets.
 ## Local FastAPI backend
 
-The API is local and read-only. GitHub Pages still reads its JSON snapshots directly. No API server or database credentials are deployed to the frontend. The database routes use a read-only transaction per request. The original /api/seasons/{season} file summary also works without PostgreSQL.
+The API is read-only. Local development can use the bundled snapshots. No API server or database credentials are deployed to the frontend. The database routes use a read-only transaction per request. The original /api/seasons/{season} file summary also works without PostgreSQL.
 
 Complete the [PostgreSQL setup](#local-postgresql-17) first. Existing installations need migration 003 and a one-time reimport of each stored season to populate sack yardage, kneels and spikes. The following PowerShell commands use cached Parquet files. For a season without cached data, omit --from-cache to download it.
 
@@ -239,10 +239,10 @@ Invoke-RestMethod "$api/seasons/2026"
 
 Run python -m pytest -q for offline tests. Set RUN_POSTGRES_TESTS=1 as described above to exercise the database endpoints in isolated schemas. Keep the JavaScript projection tests passing when changing model logic.
 
-## Optional hosted dashboard feed
+## Hosted dashboard feed
 
 The Render Blueprint in render.yaml uses a free Ohio web service and /healthz for probes. Supply GRIDIRON_DATABASE_URL only in the server environment with a Neon read-only login. TLS certificate and host verification are enforced. Never expose a database URL as a Vite variable. The API returns the latest transactionally committed season from /api/dashboard/{year}. CORS allows the existing GitHub Pages origin.
 
 For automated updates, configure NEON_IMPORT_URL as a GitHub Actions repository secret using a separate migration-capable direct connection. The scheduled refresh writes 2026 to PostgreSQL after static publication. The manual seed option also imports 2024 and 2025. With no secret, the static job still works. Run python sync_hosted.py 2024 2025 2026 locally with GRIDIRON_DATABASE_URL set to the importer connection and cached Parquet files to seed manually.
 
-Only after verifying the service, build the frontend with VITE_API_ORIGIN set to the public HTTPS origin without a trailing slash. The app shows bundled data while the API responds and falls back to the current-season JSON feed if unavailable. News and accuracy continue to use their existing feeds. Rebuilding without the variable restores JSON-only mode.
+Production builds use the public HTTPS origin in frontend/.env.production. Verify /healthz and /api/dashboard/2026 before changing it. The footer shows “Live API · PostgreSQL” when the selected season loads from Render. The app shows bundled data while the API responds and falls back to the current-season JSON feed if unavailable. News and accuracy continue to use their existing feeds. Build with npm --prefix frontend run build -- --mode offline to use JSON only, with VITE_API_ORIGIN unset in the shell.
