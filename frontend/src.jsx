@@ -12,6 +12,7 @@ const feed =
   "https://raw.githubusercontent.com/Jakobe6625/gridiron-analytics/refs/heads/main/frontend/seasons/2026.json";
 
 import "./style.css";
+import Profiles from "./Profiles.jsx";
 
 const names = Object.fromEntries(
   `ARI Arizona Cardinals
@@ -404,6 +405,17 @@ function App() {
   const [page, setPage] = useState("Overview"),
     [phase, setPhase] = useState("REG");
   const games = season[phase].teams;
+  const [profile, setProfile] = useState(null);
+  function openPlayer(r) {
+    setProfile({
+      name: r.name,
+      query: r.query,
+      year: Number(year),
+      phase,
+      cat: cat[0].toUpperCase() + cat.slice(1),
+    });
+    go("Profiles");
+  }
   function go(next) {
     setPage(next);
     toggle(false);
@@ -445,18 +457,28 @@ function App() {
             {menu ? "×" : "☰"}
           </button>
           <nav id="navigation" className={menu ? "open" : ""}>
-            {["Overview", "Teams", "Players", "Accuracy", "News"].map((p) => (
+            {[
+              "Overview",
+              "Teams",
+              "Players",
+              "Profiles",
+              "Accuracy",
+              "News",
+            ].map((p) => (
               <button
                 key={p}
                 aria-current={page === p ? "page" : undefined}
                 className={page === p ? "active" : ""}
-                onClick={() => go(p)}
+                onClick={() => {
+                  setProfile(null);
+                  go(p);
+                }}
               >
                 {p}
               </button>
             ))}
           </nav>
-          {page !== "News" && (
+          {page !== "News" && page !== "Profiles" && (
             <select
               className="year"
               aria-label="NFL season"
@@ -477,7 +499,16 @@ function App() {
         </div>
       </header>
       <main className="wrap">
-        {page === "News" ? (
+        {page === "Profiles" ? (
+          <Profiles
+            key={profile?.name || profile?.query || "directory"}
+            initial={profile}
+            Logo={Logo}
+            names={names}
+            colors={teamColors}
+            back={() => go("Players")}
+          />
+        ) : page === "News" ? (
           <News />
         ) : page === "Accuracy" ? (
           <Accuracy key={year} year={year} />
@@ -523,6 +554,7 @@ function App() {
               key={year + phase + page + games.length}
               page={page}
               phase={phase}
+              openPlayer={openPlayer}
               go={go}
             />
           </>
@@ -530,7 +562,7 @@ function App() {
         <footer>
           <div className="row">
             <b>© {new Date().getFullYear()} Gridiron Analytics</b>
-            {page !== "News" && page !== "Accuracy" && (
+            {page !== "News" && page !== "Accuracy" && page !== "Profiles" && (
               <span
                 role="status"
                 className={status.includes("unavailable") ? "warn" : "health"}
@@ -559,7 +591,17 @@ function App() {
     </>
   );
 }
-function Dashboard({ metric, change, cat, choose, season, phase, page, go }) {
+function Dashboard({
+  metric,
+  change,
+  cat,
+  choose,
+  season,
+  phase,
+  page,
+  go,
+  openPlayer,
+}) {
   const { teams, players } = season[phase];
   const [showPace, setPace] = useState(false);
   const [sort, setSort] = useState("total");
@@ -646,8 +688,21 @@ function Dashboard({ metric, change, cat, choose, season, phase, page, go }) {
             </select>
           )}
         </div>
+        {!isTeam && (
+          <button
+            className="profileLink"
+            onClick={() => openPlayer({ query: query.trim() })}
+          >
+            {query.trim()
+              ? "Search all profiles for “" + query.trim() + "”"
+              : "Browse all player profiles"}{" "}
+            →
+          </button>
+        )}
         {pace ? (
-          <Comparison {...{ list, cat, names, Logo, sort, setSort }} />
+          <Comparison
+            {...{ list, cat, names, Logo, sort, setSort, openPlayer }}
+          />
         ) : (
           <div className="scroll">
             <table className={isTeam ? "teams" : "players"}>
@@ -674,7 +729,16 @@ function Dashboard({ metric, change, cat, choose, season, phase, page, go }) {
                       <div className="entity">
                         <Logo team={r.team.split("/").at(-1)} />
                         <span>
-                          {isTeam ? names[r.team] : r.name}
+                          {isTeam ? (
+                            names[r.team]
+                          ) : (
+                            <button
+                              className="profileLink"
+                              onClick={() => openPlayer(r)}
+                            >
+                              {r.name}
+                            </button>
+                          )}
                           {!isTeam && (
                             <small className="mobileTeam">{r.team}</small>
                           )}

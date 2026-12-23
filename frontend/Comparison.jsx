@@ -11,7 +11,15 @@ function Defense({ game, stat }) {
   );
 }
 
-export default function Comparison({ list, cat, names, Logo, sort, setSort }) {
+export default function Comparison({
+  list,
+  cat,
+  names,
+  Logo,
+  sort,
+  setSort,
+  openPlayer,
+}) {
   return (
     <>
       <div className="paceInfo">
@@ -90,6 +98,9 @@ export default function Comparison({ list, cat, names, Logo, sort, setSort }) {
               </span>
             </summary>
             <div className="breakdown">
+              <button className="profileLink" onClick={() => openPlayer(r)}>
+                View {r.name}’s profile →
+              </button>
               <p>
                 <b>Season to date</b> {num(r.yards.actual)} yd · {r.tds.actual}{" "}
                 TD &nbsp; <b>Per game</b> {r.yards.average.toFixed(1)} yd ·{" "}

@@ -6,6 +6,14 @@ Compare weekly offensive production, rank teams and search player leaders across
 
 [Set up optional local PostgreSQL](#local-postgresql-17)
 
+## Player profiles
+
+Open **Profiles** to search by name, last recorded team abbreviation or nflverse player ID. Select a name in **Players** to open that season and category. Choose regular season or playoffs, then a year to change the weekly log. The three model cards use the live /api/projections endpoint for regular-season passing, rushing and receiving in 2024–2026. The default cutoff is the latest available week for 2026 and typically Week 9 for completed seasons. Change the cutoff to replay earlier forecasts.
+
+Profiles sum nflverse weekly stat lines from 1999 onward. A career that started earlier has partial coverage. GP counts recorded games, including zeroes in the selected category. Weekly data can differ from official totals. For example, Tom Brady’s nflverse passing yards sum to 89,216 versus 89,214 on [NFL.com](https://www.nfl.com/players/tom-brady/stats/career). The profile retains the weekly values.
+
+Run python profiles.py --archive to rebuild the directory and historical logs from cached player Parquet files or nflreadpy. Keep profiles/ at the Pages root. The browser loads only the selected history shard. The regular refresh runs python profiles.py to update just profiles/current.json after ingestion. It reads from main with the Pages copy as a fallback. Run node --test frontend/profile.test.mjs to verify totals and identity handling.
+
 ## Local development
 
 Use Node 22. From the repository root run

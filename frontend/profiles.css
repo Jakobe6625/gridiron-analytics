@@ -1,0 +1,217 @@
+.profileLink {
+  color: var(--series1);
+  padding: 3px 0;
+  text-align: left;
+  font: inherit;
+  font-weight: 700;
+}
+.profileLink:hover,
+.profileLink:focus-visible {
+  text-decoration: underline;
+}
+.profiles section {
+  margin-bottom: 18px;
+}
+.profiles small {
+  margin: 5px 0;
+  line-height: 1.5;
+}
+.profiles .title input {
+  width: min(100%, 370px);
+}
+.profiles h1 {
+  margin-top: 5px;
+}
+.playerGrid,
+.forecastCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.playerGrid button {
+  background: #8095b70d;
+  border: 1px solid var(--edge, #dfe6ef);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding: 15px;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+.playerGrid small {
+  font-weight: 500;
+  font-size: 12px;
+}
+.playerGrid b {
+  margin-left: auto;
+  color: var(--series1);
+  font-size: 22px;
+}
+.playerGrid button:hover {
+  border-color: var(--series1);
+}
+.profiles .identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  border-left: 6px solid var(--club);
+  background: linear-gradient(
+    115deg,
+    var(--surface) 35%,
+    color-mix(in srgb, var(--club) 15%, var(--surface))
+  );
+}
+.identity .badge {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+}
+.identity h2,
+.careerKpi b,
+.forecastCards div div {
+  font:
+    700 42px/1.05 Barlow,
+    sans-serif;
+  margin: 0;
+  letter-spacing: -0.6px;
+}
+.careerKpi {
+  margin-left: auto;
+  text-align: right;
+}
+.profileFilters {
+  margin: 18px 0;
+}
+.profiles .statTable {
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+.profiles table {
+  margin-top: 14px;
+  white-space: nowrap;
+}
+.profiles table :is(td, th) {
+  text-align: right;
+}
+.profiles table :is(td, th):nth-child(-n + 2) {
+  text-align: left;
+}
+.profiles .selectedYear,
+.profiles tfoot {
+  background: #20b59714;
+}
+.profiles tfoot {
+  font-weight: 700;
+}
+.forecastCards > div {
+  padding: 16px;
+  border-radius: 10px;
+  background: #8095b710;
+  border-top: 3px solid var(--model);
+}
+.forecastCards div div {
+  font-size: 34px;
+  margin: 10px 0 3px;
+}
+.forecastCards div div small {
+  display: inline;
+  font:
+    500 13px Inter,
+    sans-serif;
+}
+.weekChart {
+  display: flex;
+  gap: 1.5%;
+  align-items: flex-end;
+  margin-top: 18px;
+}
+.weekChart > div {
+  flex: 1;
+  text-align: center;
+}
+.weekChart i {
+  display: block;
+  max-width: 42px;
+  margin: auto;
+  border-radius: 4px 4px 0 0;
+  background: var(--series1);
+}
+@media (min-width: 1081px) {
+  header nav {
+    gap: 12px;
+    margin-left: 2%;
+  }
+}
+@media (max-width: 880px) {
+  .playerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .profiles .title input {
+    width: 100%;
+    font-size: 16px;
+  }
+  .profiles .identity {
+    gap: 10px;
+  }
+  .identity .badge {
+    width: 42px;
+    height: 42px;
+  }
+  .identity h2 {
+    font-size: 30px;
+    overflow-wrap: anywhere;
+  }
+  .identity > div:first-of-type {
+    flex: 1;
+    min-width: 0;
+  }
+  .careerKpi {
+    width: 100%;
+    text-align: left;
+    border-top: 1px solid var(--edge, #dce4ef);
+    padding-top: 6px;
+  }
+  .careerKpi b {
+    font-size: 32px;
+  }
+  .profiles small {
+    font-size: 11px;
+  }
+  .forecastCards {
+    gap: 6px;
+  }
+  .forecastCards > div {
+    padding: 10px 5px;
+    font-size: 12px;
+    text-align: center;
+  }
+  .forecastCards div div {
+    font-size: 24px;
+  }
+  .forecastCards div div small {
+    display: block;
+    font-size: 11px;
+  }
+  .profiles .switch button {
+    padding: 9px 7px;
+    font-size: 12px;
+  }
+  .profiles select {
+    font-size: 13px;
+    padding: 9px 6px;
+  }
+  .profiles table {
+    font-size: 11px;
+  }
+  .profiles :is(td, th) {
+    padding: 10px 3px;
+  }
+  .playerGrid {
+    grid-template-columns: 1fr;
+  }
+}
