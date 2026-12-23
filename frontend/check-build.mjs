@@ -26,6 +26,7 @@ for (const path of [
   "404.html",
   "profiles/index.json",
   "profiles/current.json",
+  ...[2024, 2025, 2026].map((y) => "defense/" + y + ".json"),
   ...[2024, 2025, 2026].map((y) => "accuracy/" + y + ".json"),
 ]) {
   assert.ok(statSync(join(dist, path)).size > 0, "Empty output: " + path);

@@ -365,6 +365,76 @@ def rankings(f: Annotated[Ranking, Query()], db: DB) -> Page[Offense]:
     return result
 
 
+class DefensiveRanking(Filters):
+    phase: Literal["REG", "POST"] = "REG"
+    metric: Literal["yards", "pass", "rush", "epa", "success", "sacks", "picks"] = "epa"
+
+
+class DefensiveTeam(BaseModel):
+    rank: int | None
+    team: str
+    name: str
+    games: int
+    snaps: int
+    yards: float | None
+    pass_yards: float | None
+    rush: float | None
+    epa: float | None
+    success: float | None
+    sacks: float | None
+    picks: float | None
+
+
+@app.get("/api/teams/defense", tags=["Teams"])
+def defensive_rankings(
+    f: Annotated[DefensiveRanking, Query()], db: DB
+) -> Page[DefensiveTeam]:
+    """League rank before team filtering. Yards allowed per game (lower is better).
+    Sacks and interceptions per game, negative opponent EPA/play and percentage of
+    eligible plays with opponent EPA <= 0 (higher is better). Missing metrics are null.
+    """
+    metric = "pass_yards" if f.metric == "pass" else f.metric
+    direction = "ASC" if f.metric in ("yards", "pass", "rush") else "DESC"
+    return paginate(
+        db,
+        f,
+        f"""
+        WITH eligible AS (SELECT * FROM games g WHERE {PERIOD}),
+        plays AS (
+          SELECT game_id, defteam team, count(*) snaps,
+                 -round(sum(epa)::numeric, 6) points,
+                 count(*) FILTER (WHERE epa <= 0) stops
+          FROM play_by_play JOIN eligible USING(game_id)
+          WHERE play_type IN ('pass','run') AND qb_spike=0 AND qb_kneel=0
+            AND epa BETWEEN '-1e308'::float8 AND '1e308'::float8
+          GROUP BY game_id, defteam
+        ), weekly AS (
+          SELECT d.team, d.def_sacks, d.def_interceptions,
+                 o.passing_yards + o.sack_yards_lost net, o.rushing_yards rush,
+                 p.snaps, p.points, p.stops
+          FROM eligible g JOIN team_weekly_stats d USING(game_id)
+          LEFT JOIN team_weekly_stats o ON o.game_id=g.game_id AND o.team<>d.team
+          LEFT JOIN plays p ON p.game_id=g.game_id AND p.team=d.team
+        ), totals AS (
+          SELECT team, count(*) games, coalesce(sum(snaps),0) snaps,
+            CASE WHEN count(net+rush)=count(*) THEN avg(net+rush) END yards,
+            CASE WHEN count(net)=count(*) THEN avg(net) END pass_yards,
+            CASE WHEN count(rush)=count(*) THEN avg(rush) END rush,
+            CASE WHEN count(def_sacks)=count(*) THEN avg(def_sacks) END sacks,
+            CASE WHEN count(def_interceptions)=count(*) THEN avg(def_interceptions) END picks,
+            CASE WHEN count(snaps)=count(*) THEN sum(points)/sum(snaps) END epa,
+            CASE WHEN count(snaps)=count(*) THEN 100.0*sum(stops)/sum(snaps) END success
+          FROM weekly GROUP BY team
+        ), ranked AS (
+          SELECT totals.*, name, CASE WHEN {metric} IS NOT NULL THEN
+            rank() OVER (ORDER BY {metric} {direction} NULLS LAST) END rank
+          FROM totals JOIN teams USING(team)
+        )
+        SELECT * FROM ranked s WHERE {CLUB}""",
+        "rank NULLS LAST, team",
+    )
+
+
 @app.get(
     "/api/projections",
     tags=["Projections"],

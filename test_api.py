@@ -28,6 +28,7 @@ def test_docs_and_missing_configuration(monkeypatch):
 @pytest.mark.parametrize(
     "path",
     [
+        "teams/defense?season=2026&metric=unknown",
         "players?page=0",
         "games?season=abc",
         "weekly?season=2026&week=23",
@@ -189,4 +190,24 @@ def test_profile_forecast_uses_hosted_schedule(client, db, monkeypatch):
 def test_three_models_match_browser_regression():
     # Same four-game profile as the JS test. One game remains.
     result = api_projections.estimate([0, 100, 200, 500], [1.2])
-    assert result.model_dump() == dict(actual=800, average=1000, matchup=1020, trend=1057)
+    assert result.model_dump() == dict(
+        actual=800, average=1000, matchup=1020, trend=1057
+    )
+
+
+@integration
+def test_defensive_rankings(client, db):
+    db.execute("UPDATE team_weekly_stats SET passing_yards=400 WHERE team='BUF'")
+    db.execute("""INSERT INTO play_by_play(game_id,play_id,play_type,posteam,defteam,epa,qb_kneel,qb_spike)
+        SELECT game_id,2,'run','CIN','BUF',0,0,0 FROM games UNION ALL
+        SELECT game_id,3,'run','CIN','BUF',-8,1,0 FROM games""")
+    url = "/api/teams/defense?season=2026&week=1"
+    data = client.get(url).json()
+    buf, cin = data["items"]
+    assert buf["team"] == "BUF" and buf["snaps"] == 2
+    assert buf["epa"] == -0.5 and buf["success"] == 50
+    assert buf["yards"] == 190 and buf["sacks"] == 0.5
+    assert cin["rank"] is None and cin["success"] is None
+    filtered = client.get(url + "&metric=yards&team=cin").json()
+    assert filtered["items"][0]["rank"] == 2
+    assert client.get(url + "&phase=POST").json()["total"] == 0

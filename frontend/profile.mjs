@@ -50,6 +50,26 @@ export function summarizeLogs(logs, category, phase) {
   return { seasons, count: rows.length, totals: total(rows), labels };
 }
 export function bestCategory(p, logs) {
+  if (
+    [
+      "CB",
+      "DB",
+      "DE",
+      "DL",
+      "DT",
+      "FS",
+      "ILB",
+      "LB",
+      "MLB",
+      "NT",
+      "OLB",
+      "S",
+      "SAF",
+      "SS",
+      "EDGE",
+    ].includes(p.pos)
+  )
+    return "Defense";
   const main = {
     QB: "Passing",
     RB: "Rushing",

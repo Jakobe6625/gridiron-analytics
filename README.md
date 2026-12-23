@@ -279,3 +279,70 @@ The Render Blueprint in render.yaml uses a free Ohio web service and /healthz fo
 For automated updates, configure NEON_IMPORT_URL as a GitHub Actions repository secret using a separate migration-capable direct connection. The scheduled refresh writes 2026 to PostgreSQL after static publication. The manual seed option also imports 2024 and 2025. With no secret, the static job still works. Run python sync_hosted.py 2024 2025 2026 locally with GRIDIRON_DATABASE_URL set to the importer connection and cached Parquet files to seed manually.
 
 Production builds use the public HTTPS origin in frontend/.env.production. Verify /healthz and /api/dashboard/2026 before changing it. The footer shows “Live API · PostgreSQL” when the selected season loads from Render. The app shows bundled data while the API responds and falls back to the current-season JSON feed if unavailable. News and accuracy continue to use their existing feeds. Build with npm --prefix frontend run build -- --mode offline to use JSON only, with VITE_API_ORIGIN unset in the shell.
+
+
+## Defensive analytics
+
+Use **Defense** on Overview, Teams or Players for the 2024–2026 dashboard seasons.
+Select a season and regular season or playoffs, then a week and club. The chart
+keeps the full phase visible, marks a selected week and pins a filtered club.
+Manually selected comparison teams carry across units. Team ranks are league-wide
+before club filtering. For players, team, position and week filter records before
+summing, so trades and changing position labels do not transfer credits. Search
+preserves rank. Exact ties share rank and skip subsequent places. Displayed decimals
+are rounded after sorting. A bye has no row.
+
+| Team metric | Calculation | Better |
+| --- | --- | --- |
+| Defensive EPA/play | Negative of the opponent's summed expected points added divided by eligible plays | Higher |
+| Defensive success (Stop %) | Percentage of opponent plays with EPA at or below zero | Higher |
+| Pass, rush, total yards allowed per game | Opponent passing yards plus signed sack losses, rushing yards, or both, divided by games | Lower |
+| Sacks and interceptions per game | Credited team total divided by games | Higher |
+
+EPA and success use finite-EPA runs and passes, excluding kneels and spikes.
+Rates weight each eligible play equally. Zero EPA counts as a defensive success.
+This is an EPA-based stop measure, independent of down-and-distance conventions.
+The dashboard reverses the existing opponent game lines and uses their eligible
+play counts. The API groups the same plays by `defteam`. Both use game EPA sums
+rounded to six decimals.
+
+### Data audit and limitations
+
+- Existing nflverse team and player weekly files and play-by-play suffice. The
+  PostgreSQL weekly tables already store sacks and interceptions, and the play
+  table has the defending team, EPA, play type, kneel and spike flags. The existing
+  offensive API and projection models are unchanged. No new provider or migration.
+- `GET /api/teams/defense?season=2025&phase=REG&week=4&metric=epa&team=BUF`
+  supports `yards`, `pass`, `rush`, `epa` (default), `success`, `sacks` and
+  `picks`, plus existing pagination. Unavailable rates and their ranks are null.
+  The Pages app still works from snapshots without a backend.
+- The individual table uses a separate, on-demand export because the relational
+  tables omit six of its eight counts. Solo tackles, sacks (including halves),
+  interceptions, passes defended and forced fumbles also appear in the existing
+  career archive starting in 1999. Tackles for loss, QB hits and tackle assists
+  are shown for verified 2024–2026 seasons only. Older files show incomplete
+  coverage, including effectively absent tackles for loss in 2003–2011 and QB
+  hits in 2003–2005. No estimates are added to career totals.
+- Credits are nflverse counts, not snap-based grades. More credits do not by
+  themselves establish player quality. Solo and assist counts stay separate.
+  GP counts weekly player records, not roster appearances. Any position with a
+  positive selected credit can rank, including players with special teams work.
+  Positions are weekly source labels. Missing positions display a dash.
+  There are no inferred pressures, coverage assignments or defensive forecasts.
+- Current-season exports follow the existing refresh schedule. The client checks
+  the current published feed and falls back to the bundled file. Coverage
+  mismatches suppress rankings, and unmatched profile logs suppress extra fields.
+
+### Rebuild and verify
+
+After ingestion and season export, run `python defense.py 2024 2025 2026`
+(or just `python defense.py 2026` for a refresh). This checks every team-week
+against the dashboard and reconciles all eight player totals with team credits.
+Files live under `frontend/public/defense/`. Each phase maps player IDs to names
+and logs ordered by week. Log columns are week, team, position and the eight
+fields listed in `defense.py`. Reject incomplete credits instead of filling gaps.
+
+Run `node --test`, `npm --prefix frontend run build:pages` and
+`python check_postgres.py` from the repository root. The isolated database
+tests cover rank direction, zero EPA, kneels, team filtering and absent plays.
+The export and leaderboard tests use local fixtures and checked-in data.
