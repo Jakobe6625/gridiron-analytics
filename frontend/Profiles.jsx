@@ -1,3 +1,5 @@
+import { useCredits, CreditStatus } from "./Defense.jsx";
+import { credits } from "./defense.mjs";
 import React, { useState, useEffect, useMemo } from "react";
 import {
   groups,
@@ -77,12 +79,14 @@ export default function Profiles({ initial, Logo, names, colors, back }) {
   const matches = players.filter((p) => p.search.includes(needle));
   const exact =
     initial && !chosen && query === initial.name
-      ? matches.filter(
-          (p) =>
-            p.name === initial.name &&
-            p.first <= initial.year &&
-            p.last >= initial.year,
-        )
+      ? initial.id
+        ? players.filter((p) => p.id === initial.id)
+        : matches.filter(
+            (p) =>
+              p.name === initial.name &&
+              p.first <= initial.year &&
+              p.last >= initial.year,
+          )
       : [];
   const player = chosen || (exact.length === 1 ? exact[0] : null);
   useEffect(() => {
@@ -92,6 +96,9 @@ export default function Profiles({ initial, Logo, names, colors, back }) {
   }, [player]);
   const featured = [
     "Patrick Mahomes",
+    "Myles Garrett",
+    "T.J. Watt",
+    "Fred Warner",
     "Josh Allen",
     "Lamar Jackson",
     "Ja'Marr Chase",
@@ -211,10 +218,37 @@ function Detail({ p, logs, Logo, names, colors, initial }) {
     [logs, cat, phase],
   );
   const selected = seasons.find((s) => s.year === year) || seasons[0];
+  const defense = cat === "Defense";
+  const [choice, focus] = useState(initial?.stat ?? 0);
+  const extended = defense && selected?.year >= 2024 && selected.year <= 2026;
+  const resource = useCredits(extended ? selected.year : null, phase);
+  const logsForYear = resource.people?.[p.id]?.logs;
   const games = selected?.games || [];
-  const actual = games.map((g) => g.stats[0]);
+  const extra =
+    extended &&
+    games.length === logsForYear?.length &&
+    games.every((g) =>
+      logsForYear.some(
+        (r) =>
+          r[0] === g.week &&
+          r[1] === g.team &&
+          g.stats.every((n, i) => n === r[3 + i]),
+      ),
+    );
+  const weekly = extra
+    ? games.map((g) => ({
+        ...g,
+        stats: logsForYear.find((r) => r[0] === g.week).slice(3),
+      }))
+    : games;
+  const index =
+    defense && choice < (extra ? credits.length : labels.length) ? choice : 0;
+  const actual = weekly.map((g) => g.stats[index]);
   const max = Math.max(1, ...actual.map(Math.abs));
-  const title = cat + " " + (labels[0] === "Yds" ? "yards" : labels[0]);
+  const title = defense
+    ? credits[index][1]
+    : cat + " " + (labels[0] === "Yds" ? "yards" : labels[0]);
+  const currentOnly = defense && index >= labels.length;
   const cells = (stats) => stats.map((n, i) => <td key={i}>{number(n)}</td>);
   const columns = labels.map((s, i) => <th key={i}>{s}</th>);
   return (
@@ -234,10 +268,17 @@ function Detail({ p, logs, Logo, names, colors, initial }) {
           </small>
         </div>
         <div className="careerKpi">
-          <small>{title}</small>
-          <b>{number(totals[0])}</b>
           <small>
-            {count} recorded games ·{" "}
+            {currentOnly ? selected.year + " " : ""}
+            {title}
+          </small>
+          <b>
+            {number(
+              currentOnly ? actual.reduce((a, b) => a + b, 0) : totals[index],
+            )}
+          </b>
+          <small>
+            {currentOnly ? games.length : count} recorded games ·{" "}
             {phase === "REG" ? "Regular season" : "Playoffs"}
           </small>
         </div>
@@ -278,6 +319,58 @@ function Detail({ p, logs, Logo, names, colors, initial }) {
                 cat={cat}
               />
             )}
+          {defense && (
+            <section className="defProfile">
+              <div className="row">
+                <h3>{selected.year} defensive production</h3>
+                <select
+                  aria-label="Defensive profile stat"
+                  value={index}
+                  onChange={(e) => focus(+e.target.value)}
+                >
+                  {credits
+                    .slice(0, extra ? credits.length : labels.length)
+                    .map(([code, label], i) => (
+                      <option key={code} value={i}>
+                        {label}
+                      </option>
+                    ))}
+                </select>
+              </div>
+              <div className="creditStrip">
+                {credits
+                  .slice(0, extra ? credits.length : labels.length)
+                  .map(([code, label], i) => (
+                    <button
+                      key={code}
+                      aria-pressed={index === i}
+                      onClick={() => focus(i)}
+                    >
+                      <span>{code}</span>
+                      <b>{weekly.reduce((s, g) => s + g.stats[i], 0)}</b>
+                    </button>
+                  ))}
+              </div>
+              <small>
+                Select a stat to chart by week. Higher totals mean more credits.{" "}
+                {credits.map(([k, v]) => k + " = " + v).join(" · ")}.
+              </small>
+              <small>
+                TFL, hits and assists cover 2024–2026 only and are excluded from
+                career totals.
+              </small>
+              {extended &&
+                (!resource.people ? (
+                  <CreditStatus resource={resource} />
+                ) : (
+                  !extra && (
+                    <small>
+                      Additional credits unavailable for these logs.
+                    </small>
+                  )
+                ))}
+            </section>
+          )}
           <div className="historyGrid">
             <section>
               <div className="row">
@@ -350,18 +443,26 @@ function Detail({ p, logs, Logo, names, colors, initial }) {
                 {selected.year} · {title} by week
               </small>
               <div className="weekChart">
-                {[...games].reverse().map((g, i) => (
+                {[...weekly].reverse().map((g, i) => (
                   <div
                     key={i}
                     title={
-                      "Week " + g.week + " vs " + g.opponent + ": " + g.stats[0]
+                      "Week " +
+                      g.week +
+                      " vs " +
+                      g.opponent +
+                      ": " +
+                      g.stats[index]
                     }
                   >
                     <i
                       style={{
-                        height: Math.max(2, (Math.abs(g.stats[0]) / max) * 72),
+                        height: Math.max(
+                          2,
+                          (Math.abs(g.stats[index]) / max) * 72,
+                        ),
                         background:
-                          g.stats[0] < 0 ? "var(--series3)" : undefined,
+                          g.stats[index] < 0 ? "var(--series3)" : undefined,
                       }}
                     />
                     <small>{g.week}</small>
@@ -376,10 +477,16 @@ function Detail({ p, logs, Logo, names, colors, initial }) {
                       <th>Team</th>
                       <th>Opp</th>
                       {columns}
+                      {extra &&
+                        credits.slice(labels.length).map(([code, label]) => (
+                          <th key={code} title={label}>
+                            {code}
+                          </th>
+                        ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {games.map((g, i) => (
+                    {weekly.map((g, i) => (
                       <tr key={i}>
                         <td>{g.week}</td>
                         <td>{g.team}</td>
@@ -390,10 +497,12 @@ function Detail({ p, logs, Logo, names, colors, initial }) {
                   </tbody>
                 </table>
               </div>
-              <small>
-                Season projections cover regular-season passing, rushing and
-                receiving from 2024 onward.
-              </small>
+              {!defense && (
+                <small>
+                  Season projections cover regular-season passing, rushing and
+                  receiving from 2024 onward.
+                </small>
+              )}
             </section>
           </div>
         </>

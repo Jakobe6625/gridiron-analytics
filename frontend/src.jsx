@@ -1,3 +1,5 @@
+import { Defense } from "./Defense.jsx";
+import { measures, format } from "./defense.mjs";
 import Accuracy, { Scoreboard } from "./Accuracy.jsx";
 import News from "./News.jsx";
 import Comparison from "./Comparison.jsx";
@@ -148,14 +150,21 @@ function Logo({ team, large = false }) {
     />
   );
 }
-function Chart({ selected, metric, post }) {
+function Chart({ selected, metric, post, defensive, week }) {
   const [hover, setHover] = useState(null);
   const weeks = Array.from(
     { length: post ? 4 : 18 },
     (_, i) => i + (post ? 19 : 1),
   );
   const values = selected.flatMap((t) => t.games.map((g) => g[metric]));
-  const scale = metric === "epa" ? 0.1 : metric === "success" ? 5 : 25;
+  const scale =
+    metric === "epa"
+      ? 0.1
+      : metric === "success"
+        ? 5
+        : ["sacks", "picks"].includes(metric)
+          ? 1
+          : 25;
   const low = Math.floor(Math.min(...values) / scale) * scale;
   const step =
     Math.max(1, Math.ceil((Math.max(...values) - low) / 4 / scale)) * scale;
@@ -187,7 +196,7 @@ function Chart({ selected, metric, post }) {
       <svg
         viewBox="-16 0 676 270"
         role="img"
-        aria-label={metrics[metric] + " by week"}
+        aria-label={(defensive ? measures : metrics)[metric] + " by week"}
       >
         {[0, 1, 2, 3, 4].map((i) => (
           <g key={i}>
@@ -215,6 +224,17 @@ function Chart({ selected, metric, post }) {
             {post ? ["WC", "DIV", "CONF", "SB"][i] : w}
           </text>
         ))}
+        {week && (
+          <line
+            x1={x(+week)}
+            x2={x(+week)}
+            y1="18"
+            y2="235"
+            stroke="var(--muted)"
+            strokeDasharray="4 3"
+            strokeWidth="2"
+          />
+        )}
         {selected.map((t, i) => (
           <g key={t.team} fill={colors[i]}>
             <polyline
@@ -262,7 +282,10 @@ function Chart({ selected, metric, post }) {
               <div key={t.team}>
                 {t.team}{" "}
                 {g
-                  ? "vs " + g.opponent_team + "   " + fmt(g[metric], metric)
+                  ? "vs " +
+                    g.opponent_team +
+                    "   " +
+                    (defensive ? format : fmt)(g[metric], metric)
                   : " — No game"}
               </div>
             );
@@ -409,15 +432,26 @@ function App() {
   }, [year]);
   const [page, setPage] = useState("Overview"),
     [phase, setPhase] = useState("REG");
+  const [picks, select] = useState([]);
+  const [defensive, setSide] = useState(false);
+  const [filters, update] = useState({
+    week: "",
+    club: "",
+    position: "",
+    stat: 0,
+    metric: "epa",
+  });
   const games = season[phase].teams;
   const [profile, setProfile] = useState(null);
   function openPlayer(r) {
     setProfile({
       name: r.name,
+      id: r.id,
+      stat: r.stat,
       query: r.query,
       year: Number(year),
       phase,
-      cat: cat[0].toUpperCase() + cat.slice(1),
+      cat: r.category || cat[0].toUpperCase() + cat.slice(1),
     });
     go("Profiles");
   }
@@ -489,6 +523,13 @@ function App() {
               aria-label="NFL season"
               value={year}
               onChange={(e) => {
+                update((prev) => ({
+                  ...prev,
+                  week: "",
+                  club: "",
+                  position: "",
+                }));
+                select([]);
                 setYear(e.target.value);
                 setPhase("REG");
               }}
@@ -534,6 +575,17 @@ function App() {
                   {Math.max(...games.map((g) => g.week))}
                 </div>
               </div>
+              <div className="switch" role="group" aria-label="Unit">
+                <button
+                  aria-pressed={!defensive}
+                  onClick={() => setSide(false)}
+                >
+                  Offense
+                </button>
+                <button aria-pressed={defensive} onClick={() => setSide(true)}>
+                  Defense
+                </button>
+              </div>
               <div className="switch">
                 {["REG", "POST"].map((p) => (
                   <button
@@ -543,26 +595,59 @@ function App() {
                       season[p] ? undefined : "No playoff games available yet"
                     }
                     aria-pressed={phase === p}
-                    onClick={() => setPhase(p)}
+                    onClick={() => {
+                      setPhase(p);
+                      select([]);
+                      update((prev) => ({
+                        ...prev,
+                        week: "",
+                        club: "",
+                        position: "",
+                      }));
+                    }}
                   >
                     {p === "REG" ? "Regular season" : "Playoffs"}
                   </button>
                 ))}
               </div>
             </div>
-            <Dashboard
-              year={year}
-              season={season}
-              metric={metric}
-              change={change}
-              cat={cat}
-              choose={choose}
-              key={year + phase + page + games.length}
-              page={page}
-              phase={phase}
-              openPlayer={openPlayer}
-              go={go}
-            />
+            {defensive ? (
+              <Defense
+                key={year + phase + page}
+                {...{
+                  year,
+                  phase,
+                  teams: games,
+                  page,
+                  go,
+                  openPlayer,
+                  names,
+                  Logo,
+                  teamColors,
+                  Weekly,
+                  filters,
+                  update,
+                  picks,
+                  select,
+                }}
+              />
+            ) : (
+              <Dashboard
+                year={year}
+                picks={picks}
+                select={select}
+                season={season}
+                metric={metric}
+                change={change}
+                cat={cat}
+                choose={choose}
+                key={year + phase + page + games.length}
+                page={page}
+                phase={phase}
+                openPlayer={openPlayer}
+                go={go}
+              />
+            )}
           </>
         )}{" "}
         <footer>
@@ -597,7 +682,61 @@ function App() {
     </>
   );
 }
+function Weekly({
+  ranked,
+  phase,
+  metric,
+  defensive = false,
+  club = "",
+  picks,
+  select,
+  week,
+}) {
+  const pool = ranked.map((t) => t.team);
+  const ids = [
+    ...new Set([club, ...picks, ...pool].filter((id) => pool.includes(id))),
+  ].slice(0, 3);
+  const selected = ids.map((id) => ranked.find((t) => t.team === id));
+  return (
+    <>
+      {" "}
+      <div className="legend">
+        {selected.map((t, i) => (
+          <div key={i}>
+            <i style={{ background: colors[i] }} />
+            <Logo key={t.team} team={t.team} />
+            <select
+              aria-label={"Compare team " + (i + 1)}
+              value={t.team}
+              disabled={t.team === club}
+              onChange={(e) =>
+                select(ids.map((v, j) => (i === j ? e.target.value : v)))
+              }
+            >
+              {Object.keys(names)
+                .filter((id) => ranked.some((r) => r.team === id))
+                .map((id) => (
+                  <option key={id} disabled={ids.includes(id) && id !== t.team}>
+                    {id}
+                  </option>
+                ))}
+            </select>
+          </div>
+        ))}
+      </div>
+      <Chart
+        week={week}
+        defensive={defensive}
+        selected={selected}
+        metric={metric}
+        post={phase === "POST"}
+      />
+    </>
+  );
+}
 function Dashboard({
+  picks,
+  select,
   year,
   metric,
   change,
@@ -614,8 +753,6 @@ function Dashboard({
   const [sort, setSort] = useState("total");
   const [query, search] = useState("");
   const ranked = summarize(teams).sort((a, b) => b[metric] - a[metric]);
-  const [ids, select] = useState(ranked.slice(0, 3).map((t) => t.team));
-  const selected = ids.map((id) => ranked.find((t) => t.team === id));
   const order = (k) =>
     players
       .filter((p) => p[k + "_yards"] || p[k + "_tds"])
@@ -808,33 +945,13 @@ function Dashboard({
             <h3>Weekly offense</h3>
             {dropdown}
           </div>
-          <div className="legend">
-            {selected.map((t, i) => (
-              <div key={i}>
-                <i style={{ background: colors[i] }} />
-                <Logo key={t.team} team={t.team} />
-                <select
-                  aria-label={"Compare team " + (i + 1)}
-                  value={t.team}
-                  onChange={(e) =>
-                    select(ids.map((v, j) => (i === j ? e.target.value : v)))
-                  }
-                >
-                  {Object.keys(names)
-                    .filter((id) => ranked.some((r) => r.team === id))
-                    .map((id) => (
-                      <option
-                        key={id}
-                        disabled={ids.includes(id) && id !== t.team}
-                      >
-                        {id}
-                      </option>
-                    ))}
-                </select>
-              </div>
-            ))}
-          </div>
-          <Chart selected={selected} metric={metric} post={phase === "POST"} />
+          <Weekly
+            picks={picks}
+            select={select}
+            ranked={ranked}
+            phase={phase}
+            metric={metric}
+          />
           <small>
             {phase === "POST" ? "Playoff round" : "Week"} · Select a team above
             to change the comparison.

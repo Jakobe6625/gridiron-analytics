@@ -47,6 +47,10 @@ def collect(years):
             team, opponent = team or "—", opponent or "—"
             player = players.setdefault(pid, {"first": year, "logs": []})
             player.update(name=name, pos=pos or player.get("pos", ""), team=team, last=year)
+            # The compact archive encodes trailing zeroes implicitly. A missing
+            # defensive credit cannot be represented by that encoding.
+            if any(v is None for v in values[12:17]):
+                raise ValueError(f"Missing defensive profile data in {year}")
             stats = [v or 0 for v in values]
             while stats and not stats[-1]:
                 stats.pop()

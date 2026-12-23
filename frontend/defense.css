@@ -1,0 +1,99 @@
+.defenseFilters {
+  justify-content: flex-start;
+  margin: 0 0 16px;
+}
+.defenseFilters .link {
+  margin-left: auto;
+}
+.defense .row h3 {
+  margin-right: auto;
+}
+.defense .defTable td {
+  padding-block: 6px;
+}
+.defTable .profileLink small {
+  margin: 0;
+  font-weight: 450;
+}
+.defense .legend select:disabled {
+  opacity: 1;
+  color: var(--text);
+}
+.defense .link {
+  min-height: 32px;
+}
+.defense .rank small {
+  width: 22px;
+}
+.creditStrip {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  margin: 14px 0;
+  gap: 1px;
+  background: var(--edge);
+}
+.creditStrip button {
+  background: var(--head);
+  padding: 10px 4px;
+  color: var(--muted);
+}
+.creditStrip button b {
+  display: block;
+  font: 700 26px Barlow;
+  color: var(--text);
+}
+.creditStrip button[aria-pressed="true"] {
+  background: var(--tint);
+  box-shadow: inset 0 -3px var(--accent);
+  color: var(--accent);
+}
+@media (max-width: 1000px) {
+  .defTable .optional {
+    display: none;
+  }
+  .creditStrip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .defense .defenseFilters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 6px;
+  }
+  .defenseFilters input {
+    width: 100%;
+    font-size: 16px;
+  }
+  .defenseFilters input,
+  .defenseFilters select[aria-label="Defensive metric"] {
+    grid-column: 1/-1;
+  }
+  .defenseFilters select {
+    min-width: 0;
+    width: 100%;
+    padding-inline: 4px;
+  }
+  .defenseFilters .link {
+    margin: 0;
+    text-align: left;
+  }
+  .defense .row h3 {
+    width: 100%;
+  }
+  .defense .columns .row h3 {
+    width: auto;
+  }
+  .defense .row select {
+    max-width: 100%;
+  }
+  .defTable td:first-child {
+    width: 28px;
+  }
+  .defProfile select {
+    width: 100%;
+  }
+  .defTable .entity {
+    overflow-wrap: anywhere;
+  }
+}
