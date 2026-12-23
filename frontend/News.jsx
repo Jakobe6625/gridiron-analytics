@@ -1,16 +1,19 @@
 ﻿import React, { useEffect, useState } from "react";
 
+import { readFeed } from "./headlines.mjs";
 import bundled from "./news.json";
 const url =
   "https://raw.githubusercontent.com/Jakobe6625/gridiron-analytics/refs/heads/main/frontend/news.json";
 const time = new Intl.DateTimeFormat(undefined, {
+  year: "numeric",
+  timeZoneName: "short",
   month: "short",
   day: "numeric",
   hour: "numeric",
   minute: "2-digit",
 });
-let saved = bundled;
-export default function News() {
+let saved = readFeed(bundled);
+export default function News({ onExpand }) {
   const [feed, setFeed] = useState(saved);
   const [busy, setBusy] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -31,17 +34,7 @@ export default function News() {
           cache: "no-store",
         });
         if (!response.ok) throw Error("Feed unavailable");
-        const next = await response.json();
-        if (
-          !Number.isFinite(next.checked) ||
-          !next.stories?.length ||
-          !next.stories.every(
-            (s) =>
-              /^https:\/\/(www\.)?espn\.com\//.test(s.href) &&
-              Number.isFinite(s.published),
-          )
-        )
-          throw Error("Invalid news");
+        const next = readFeed(await response.json());
         if (active) {
           if (next.checked >= saved.checked) saved = next;
           setFeed(saved);
@@ -60,6 +53,34 @@ export default function News() {
       controller.abort();
     };
   }, [refresh]);
+  const compact = Boolean(onExpand);
+  const stories = compact ? feed.stories.slice(0, 3) : feed.stories;
+  const articles = stories.filter((story) => story.type === "Article");
+  const featured = articles.length
+    ? articles.slice(0, Math.min(3, Math.ceil(stories.length / 4)))
+    : stories.slice(0, 1);
+  const latest = stories.filter((story) => !featured.includes(story));
+  const status = (
+    <div role="status" className={failed ? "warn" : "health"}>
+      {failed && "Couldn’t refresh. Showing saved headlines. "}
+      Feed updated {time.format(feed.checked)}
+    </div>
+  );
+  if (compact)
+    return (
+      <section className="digest">
+        <div className="row">
+          <h3>NFL news</h3>
+          <button className="link" onClick={onExpand}>
+            All news →
+          </button>
+        </div>
+        {stories.map((story) => (
+          <Story key={story.href} story={story} />
+        ))}
+        {status}
+      </section>
+    );
   return (
     <>
       <div className="row title">
@@ -72,37 +93,51 @@ export default function News() {
           disabled={busy}
           onClick={() => request((n) => n + 1)}
         >
-          {busy ? "Checking…" : "↻ Refresh"}
+          {busy ? "Checking…" : "Refresh"}
         </button>
       </div>
-      <p role="status" className={failed ? "warn" : "health"}>
-        {failed && "Couldn’t refresh. Showing previous headlines. "}
-        Headlines updated {time.format(feed.checked)}
-      </p>
-      <div className="newsGrid">
-        {feed?.stories.map((a) => (
-          <a
-            className="story"
-            key={a.href}
-            href={a.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {a.image && (
-              <img
-                loading="lazy"
-                alt=""
-                src={a.image}
-                onError={(e) => (e.target.hidden = true)}
-              />
-            )}
+      <section className="newsroom" aria-label="ESPN NFL coverage">
+        {status}
+        <div className="newsGrid">
+          <div>
+            <h2>Featured</h2>
+            {featured.map((story) => (
+              <Story key={story.href} story={story} />
+            ))}
+          </div>
+          {latest.length > 0 && (
             <div>
-              <small>ESPN · {time.format(a.published)} ↗</small>
-              {a.headline}
+              <h2>Latest headlines</h2>
+              {latest.map((story) => (
+                <Story key={story.href} story={story} />
+              ))}
             </div>
-          </a>
-        ))}
-      </div>
+          )}
+        </div>
+      </section>
     </>
+  );
+}
+
+function Story({ story }) {
+  return (
+    <article>
+      <a
+        className="story"
+        href={story.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <small>
+          <b>ESPN</b> · {story.type} ·{" "}
+          <time dateTime={new Date(story.published).toISOString()}>
+            {time.format(story.published)}
+          </time>
+        </small>
+        <span>
+          {story.headline} <span aria-hidden="true">↗</span>
+        </span>
+      </a>
+    </article>
   );
 }

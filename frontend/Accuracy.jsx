@@ -1,8 +1,7 @@
 ﻿import React, { useEffect, useState } from "react";
 import { models, score } from "./scoring.mjs";
 
-export default function Accuracy({ year }) {
-  const [season, setSeason] = useState(false);
+function useResults(year) {
   const [data, load] = useState(null),
     [status, report] = useState("Loading results…");
   const [retry, refresh] = useState(0);
@@ -41,6 +40,69 @@ export default function Accuracy({ year }) {
       live = false;
     };
   }, [year, retry]);
+  return { data, status, retry, refresh };
+}
+
+export function Scoreboard({ year, category, open }) {
+  const { data, status, retry, refresh } = useResults(year);
+  const rows = data?.rows.filter((r) => r.cat === category) || [];
+  const scores = score(rows, "yards");
+  const max = Math.max(...scores.map((m) => m.mae)) || 1;
+  return (
+    <section className="scoreboard">
+      <div className="row">
+        <h3>Model accuracy</h3>
+        <button className="link" onClick={open}>
+          Compare →
+        </button>
+      </div>
+      <small>
+        {year} regular season · Single game · {category} yards
+      </small>
+      {rows.length ? (
+        <>
+          <div className="row caption">
+            <label>Mean absolute error</label>
+            <label>Yards</label>
+          </div>
+          {scores.map((m, i) => (
+            <div className="errorBar" key={m.name}>
+              {m.name}
+              <span className="track">
+                <i
+                  style={{
+                    width: (100 * m.mae) / max + "%",
+                    background: "var(--series" + (i + 1) + ")",
+                  }}
+                />
+              </span>
+              <b>{m.mae.toFixed(2)}</b>
+            </div>
+          ))}
+          <small>
+            {rows.length.toLocaleString("en-US")} player-games · Lower is better
+          </small>
+        </>
+      ) : (
+        !status && <p>No results yet.</p>
+      )}
+      {status && (
+        <small role="status">
+          {status}{" "}
+          {!data && status.includes("unavailable") && (
+            <button className="link" onClick={() => refresh(retry + 1)}>
+              Retry
+            </button>
+          )}
+        </small>
+      )}
+    </section>
+  );
+}
+
+export default function Accuracy({ year, initialCategory }) {
+  const [season, setSeason] = useState(false);
+  const { data, status, retry, refresh } = useResults(year);
   return (
     <>
       <div className="title row">
@@ -82,16 +144,21 @@ export default function Accuracy({ year }) {
             </p>
           </section>
         ) : (
-          <Tracker key={String(season)} data={data} season={season} />
+          <Tracker
+            initialCategory={initialCategory}
+            key={String(season)}
+            data={data}
+            season={season}
+          />
         ))}
     </>
   );
 }
-function Tracker({ data, season }) {
+function Tracker({ data, season, initialCategory }) {
   const rows = season ? data.seasonRows : data.rows;
   const locks = season ? {} : data.locks;
   const [metric, setMetric] = useState("mae");
-  const [category, categorySet] = useState("passing"),
+  const [category, categorySet] = useState(initialCategory),
     [stat, statSet] = useState("yards"),
     [week, weekSet] = useState("all"),
     [source, sourceSet] = useState("all"),

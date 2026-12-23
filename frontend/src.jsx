@@ -1,4 +1,4 @@
-import Accuracy from "./Accuracy.jsx";
+import Accuracy, { Scoreboard } from "./Accuracy.jsx";
 import News from "./News.jsx";
 import Comparison from "./Comparison.jsx";
 import { compare } from "./projection.mjs";
@@ -185,13 +185,18 @@ function Chart({ selected, metric, post }) {
       onMouseLeave={() => setHover(null)}
     >
       <svg
-        viewBox="0 0 660 270"
+        viewBox="-16 0 676 270"
         role="img"
         aria-label={metrics[metric] + " by week"}
       >
         {[0, 1, 2, 3, 4].map((i) => (
           <g key={i}>
-            <text x="43" y={234 - 51 * i} textAnchor="end">
+            <text
+              x="47"
+              y={230 - 51 * i}
+              dominantBaseline="middle"
+              textAnchor="end"
+            >
               {+(low + i * step).toFixed(2)}
               {metric === "success" ? "%" : ""}
             </text>
@@ -511,7 +516,7 @@ function App() {
         ) : page === "News" ? (
           <News />
         ) : page === "Accuracy" ? (
-          <Accuracy key={year} year={year} />
+          <Accuracy key={year} year={year} initialCategory={cat} />
         ) : (
           <>
             {" "}
@@ -546,6 +551,7 @@ function App() {
               </div>
             </div>
             <Dashboard
+              year={year}
               season={season}
               metric={metric}
               change={change}
@@ -592,6 +598,7 @@ function App() {
   );
 }
 function Dashboard({
+  year,
   metric,
   change,
   cat,
@@ -786,7 +793,7 @@ function Dashboard({
                 go("Players");
               }}
             >
-              <label>{k} yards</label>
+              <span className="eyebrow">{k} yards</span>
               <h2>{p[k + "_yards"].toLocaleString("en-US")}</h2>
               <b>{p.name}</b>
               <small>{names[p.team] || p.team}</small>
@@ -844,7 +851,7 @@ function Dashboard({
             <label>Team</label>
             <label>{metrics[metric]}</label>
           </div>
-          {ranked.slice(0, 7).map((r, i) => (
+          {ranked.slice(0, 8).map((r, i) => (
             <div className="rank" key={r.team}>
               <small>{i + 1}</small>
               <Logo key={r.team} team={r.team} />
@@ -854,10 +861,73 @@ function Dashboard({
           ))}
         </section>
       </div>
+      <div className="columns insights">
+        <section className="leaders">
+          <div className="row">
+            <h3>Player leaders</h3>
+            <select
+              aria-label="Leaderboard category"
+              value={cat}
+              onChange={(e) => choose(e.target.value)}
+            >
+              {categories.map((k) => (
+                <option key={k} value={k}>
+                  {k[0].toUpperCase() + k.slice(1)}
+                </option>
+              ))}
+            </select>
+            <button className="link" onClick={() => go("Players")}>
+              All players →
+            </button>
+          </div>
+          <table className="players">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th>Team</th>
+                <th>Yards</th>
+                <th>TD</th>
+              </tr>
+            </thead>
+            <tbody>
+              {order(cat)
+                .slice(0, 9)
+                .map((p, i) => (
+                  <tr key={p.id || p.name + p.team + i}>
+                    <td>{i + 1}</td>
+                    <td>
+                      <div className="entity">
+                        <Logo team={p.team.split("/").at(-1)} />
+                        <button
+                          className="profileLink"
+                          onClick={() => openPlayer(p)}
+                        >
+                          {p.name}
+                          <small className="mobileTeam">{p.team}</small>
+                        </button>
+                      </div>
+                    </td>
+                    <td>{p.team}</td>
+                    <td>{p[cat + "_yards"].toLocaleString("en-US")}</td>
+                    <td>{p[cat + "_tds"]}</td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </section>
+        <Scoreboard
+          key={year}
+          year={year}
+          category={cat}
+          open={() => go("Accuracy")}
+        />
+        <News onExpand={() => go("News")} />
+      </div>
       <details>
         <summary>How the stats are calculated</summary>
         <p>
-          Player cards show total yards. Team offense combines rushing and net
+          Player leaders show total yards. Team offense combines rushing and net
           passing yards, including sacks. Rankings use per-game averages for
           yardage. Each chart point shows one game. Lines connect games across
           bye weeks.

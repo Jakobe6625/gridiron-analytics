@@ -86,7 +86,9 @@ export default function Profiles({ initial, Logo, names, colors, back }) {
       : [];
   const player = chosen || (exact.length === 1 ? exact[0] : null);
   useEffect(() => {
-    document.title = (player ? player.name + " | " : "") + "Player profiles | Gridiron Analytics";
+    document.title =
+      (player ? player.name + " | " : "") +
+      "Player profiles | Gridiron Analytics";
   }, [player]);
   const featured = [
     "Patrick Mahomes",
@@ -147,7 +149,8 @@ export default function Profiles({ initial, Logo, names, colors, back }) {
           <div className="row">
             <h3>
               {needle
-                ? number(matches.length) + (matches.length === 1 ? " match" : " matches")
+                ? number(matches.length) +
+                  (matches.length === 1 ? " match" : " matches")
                 : "Featured players"}
             </h3>
             <small>{number(players.length)} players · 1999–2026</small>
@@ -275,121 +278,124 @@ function Detail({ p, logs, Logo, names, colors, initial }) {
                 cat={cat}
               />
             )}
-          <section>
-            <div className="row">
-              <h3>Career stats</h3>
+          <div className="historyGrid">
+            <section>
+              <div className="row">
+                <h3>Career stats</h3>
+                <small>
+                  {cat} · {seasons.length}{" "}
+                  {seasons.length === 1 ? "season" : "seasons"}
+                </small>
+              </div>
+              <div className="statTable">
+                <table aria-label="Career stats">
+                  <thead>
+                    <tr>
+                      <th>Year</th>
+                      <th>Team</th>
+                      <th>GP</th>
+                      {columns}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {seasons.map((s) => (
+                      <tr
+                        key={s.year}
+                        className={s === selected ? "selectedYear" : ""}
+                      >
+                        <td>
+                          <button
+                            className="profileLink"
+                            aria-pressed={s === selected}
+                            onClick={() => setYear(s.year)}
+                          >
+                            {s.year}
+                          </button>
+                        </td>
+                        <td>{s.teams}</td>
+                        <td>{s.games.length}</td>
+                        {cells(s.stats)}
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td colSpan="2">Total</td>
+                      <td>{count}</td>
+                      {cells(totals)}
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
               <small>
-                {cat} · {seasons.length}{" "}
-                {seasons.length === 1 ? "season" : "seasons"}
+                Totals sum nflverse weekly records since 1999 and can differ
+                from official totals. GP counts recorded games. Select a year
+                for its game log.
               </small>
-            </div>
-            <div className="statTable">
-              <table aria-label="Career stats">
-                <thead>
-                  <tr>
-                    <th>Year</th>
-                    <th>Team</th>
-                    <th>GP</th>
-                    {columns}
-                  </tr>
-                </thead>
-                <tbody>
-                  {seasons.map((s) => (
-                    <tr
-                      key={s.year}
-                      className={s === selected ? "selectedYear" : ""}
-                    >
-                      <td>
-                        <button
-                          className="profileLink"
-                          aria-pressed={s === selected}
-                          onClick={() => setYear(s.year)}
-                        >
-                          {s.year}
-                        </button>
-                      </td>
-                      <td>{s.teams}</td>
-                      <td>{s.games.length}</td>
-                      {cells(s.stats)}
-                    </tr>
-                  ))}
-                </tbody>
-                <tfoot>
-                  <tr>
-                    <td colSpan="2">Total</td>
-                    <td>{count}</td>
-                    {cells(totals)}
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
-            <small>
-              Totals sum nflverse weekly records since 1999 and can differ from
-              official totals. GP counts recorded games. Select a year for its
-              game log.
-            </small>
-          </section>
-          <section>
-            <div className="row">
-              <h3>Weekly game log</h3>
-              <select
-                aria-label="Game log season"
-                value={selected.year}
-                onChange={(e) => setYear(Number(e.target.value))}
-              >
-                {seasons.map((s) => (
-                  <option key={s.year}>{s.year}</option>
-                ))}
-              </select>
-            </div>
-            <small>
-              {selected.year} · {title} by week
-            </small>
-            <div className="weekChart">
-              {[...games].reverse().map((g, i) => (
-                <div
-                  key={i}
-                  title={
-                    "Week " + g.week + " vs " + g.opponent + ": " + g.stats[0]
-                  }
+            </section>
+            <section>
+              <div className="row">
+                <h3>Weekly game log</h3>
+                <select
+                  aria-label="Game log season"
+                  value={selected.year}
+                  onChange={(e) => setYear(Number(e.target.value))}
                 >
-                  <i
-                    style={{
-                      height: Math.max(2, (Math.abs(g.stats[0]) / max) * 72),
-                      background: g.stats[0] < 0 ? "var(--series3)" : undefined,
-                    }}
-                  />
-                  <small>{g.week}</small>
-                </div>
-              ))}
-            </div>
-            <div className="statTable">
-              <table aria-label="Weekly game log">
-                <thead>
-                  <tr>
-                    <th>Wk</th>
-                    <th>Team</th>
-                    <th>Opp</th>
-                    {columns}
-                  </tr>
-                </thead>
-                <tbody>
-                  {games.map((g, i) => (
-                    <tr key={i}>
-                      <td>{g.week}</td>
-                      <td>{g.team}</td>
-                      <td>{g.opponent}</td>
-                      {cells(g.stats)}
-                    </tr>
+                  {seasons.map((s) => (
+                    <option key={s.year}>{s.year}</option>
                   ))}
-                </tbody>
-              </table>
-            </div>
-            <small>
-              Season projections cover regular-season passing, rushing and
-              receiving from 2024 onward.
-            </small>
-          </section>
+                </select>
+              </div>
+              <small>
+                {selected.year} · {title} by week
+              </small>
+              <div className="weekChart">
+                {[...games].reverse().map((g, i) => (
+                  <div
+                    key={i}
+                    title={
+                      "Week " + g.week + " vs " + g.opponent + ": " + g.stats[0]
+                    }
+                  >
+                    <i
+                      style={{
+                        height: Math.max(2, (Math.abs(g.stats[0]) / max) * 72),
+                        background:
+                          g.stats[0] < 0 ? "var(--series3)" : undefined,
+                      }}
+                    />
+                    <small>{g.week}</small>
+                  </div>
+                ))}
+              </div>
+              <div className="statTable">
+                <table aria-label="Weekly game log">
+                  <thead>
+                    <tr>
+                      <th>Wk</th>
+                      <th>Team</th>
+                      <th>Opp</th>
+                      {columns}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {games.map((g, i) => (
+                      <tr key={i}>
+                        <td>{g.week}</td>
+                        <td>{g.team}</td>
+                        <td>{g.opponent}</td>
+                        {cells(g.stats)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <small>
+                Season projections cover regular-season passing, rushing and
+                receiving from 2024 onward.
+              </small>
+            </section>
+          </div>
         </>
       )}
     </>
