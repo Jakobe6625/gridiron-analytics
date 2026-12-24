@@ -10,7 +10,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: [".github/workflows/refresh.yml", "profiles.py", "defense.py", "frontend/profile.mjs", "accuracy.py", "accuracy.mjs", "frontend/projection.mjs", "matchups.py", "export_season.py", "ingest.py"]
+    paths: [".github/workflows/refresh.yml", "weekly.py", "profiles.py", "defense.py", "frontend/profile.mjs", "accuracy.py", "accuracy.mjs", "frontend/projection.mjs", "matchups.py", "export_season.py", "ingest.py"]
 
 permissions:
   contents: write
@@ -36,14 +36,15 @@ jobs:
         run: |
           python ingest.py 2026
           python export_season.py 2026
+          python weekly.py 2026
           python defense.py 2026
           python profiles.py
           python accuracy.py 2026
           node accuracy.mjs 2026
-          node --test accuracy.test.mjs frontend/projection.test.mjs frontend/profile.test.mjs frontend/defense.test.mjs
+          node --test accuracy.test.mjs frontend/projection.test.mjs frontend/profile.test.mjs frontend/defense.test.mjs frontend/weekly.test.mjs
       - name: Publish changed statistics
         run: |
-          git add frontend/public/defense/2026.json profiles/current.json frontend/seasons/2026.json frontend/public/accuracy/2026.json
+          git add frontend/seasons/games-2026.json frontend/public/defense/2026.json profiles/current.json frontend/seasons/2026.json frontend/public/accuracy/2026.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
