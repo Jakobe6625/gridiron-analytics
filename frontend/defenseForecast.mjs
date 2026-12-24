@@ -7,7 +7,7 @@ export function forecastDefense(
   people,
   stat,
   week,
-  { singleGame = false } = {},
+  { singleGame = false, targetWeek = week + 1 } = {},
 ) {
   const totals = new Map(),
     schedule = new Map(),
@@ -78,7 +78,7 @@ export function forecastDefense(
   if (singleGame) {
     const fixtures = new Map();
     for (const [team, games] of schedule) {
-      const next = games.find((g) => g.week === week + 1);
+      const next = games.find((g) => g.week === targetWeek);
       if (next) fixtures.set(team, next.opponent);
     }
     return entries

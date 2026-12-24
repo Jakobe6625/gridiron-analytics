@@ -11,6 +11,8 @@ import y2024 from "./seasons/2024.json";
 import y2025 from "./seasons/2025.json";
 import y2026 from "./seasons/2026.json";
 
+const Matchups = React.lazy(() => import("./Matchups.jsx"));
+
 const feed =
   "https://raw.githubusercontent.com/Jakobe6625/gridiron-analytics/refs/heads/main/frontend/seasons/2026.json";
 
@@ -431,7 +433,9 @@ function App() {
       controller.abort();
     };
   }, [year]);
-  const [page, setPage] = useState("Overview"),
+  const [page, setPage] = useState(
+      location.hash === "#matchups" ? "Matchups" : "Overview",
+    ),
     [phase, setPhase] = useState("REG");
   const [picks, select] = useState([]);
   const [defensive, setSide] = useState(false);
@@ -452,12 +456,21 @@ function App() {
       cutoff: r.cutoff,
       query: r.query,
       year: Number(year),
-      phase,
+      phase: r.phase || phase,
       cat: r.category || cat[0].toUpperCase() + cat.slice(1),
     });
     go("Profiles");
   }
   function go(next) {
+    if (next === "Matchups" || location.hash === "#matchups") {
+      window.history.replaceState(
+        null,
+        "",
+        location.pathname +
+          location.search +
+          (next === "Matchups" ? "#matchups" : ""),
+      );
+    }
     setPage(next);
     toggle(false);
     window.scrollTo(0, 0);
@@ -500,6 +513,7 @@ function App() {
           <nav id="navigation" className={menu ? "open" : ""}>
             {[
               "Overview",
+              "Matchups",
               "Teams",
               "Players",
               "Profiles",
@@ -547,7 +561,19 @@ function App() {
         </div>
       </header>
       <main className="wrap">
-        {page === "Profiles" ? (
+        {page === "Matchups" ? (
+          <React.Suspense fallback={<p role="status">Loading matchups…</p>}>
+            <Matchups
+              key={year}
+              year={year}
+              season={season.REG}
+              Logo={Logo}
+              names={names}
+              colors={teamColors}
+              openPlayer={openPlayer}
+            />
+          </React.Suspense>
+        ) : page === "Profiles" ? (
           <Profiles
             key={profile?.name || profile?.query || "directory"}
             initial={profile}

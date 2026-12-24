@@ -1263,3 +1263,19 @@ article + article {
     padding: 12px;
   }
 }
+
+@media (min-width: 721px) and (max-width: 1240px) {
+  header #navigation {
+    gap: 1px;
+    margin: 0 auto;
+  }
+  header #navigation button {
+    padding-inline: 5px;
+  }
+}
+@media (min-width: 721px) and (max-width: 860px) {
+  header #navigation button {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+}

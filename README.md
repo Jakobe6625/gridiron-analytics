@@ -396,3 +396,32 @@ the repository root with Node 22. The report and dashboard share the
 same replay and scoring code. Both use regular-season weekly credits and
 team schedules. The command uses only local snapshots. The dashboard runs
 the replay on demand in a worker and can use refreshed weekly data.
+
+### Weekly matchup center
+
+Choose **Matchups** or open the site with `#matchups`. The default is
+the first unscored week or the latest completed round. Choose another
+season, week or game to review the schedule, kickoff in Eastern time,
+venue, records and prior meetings since 2024. Times can change, especially
+in Week 18. Finals require both teams' player logs. The site does not
+provide live scores.
+
+- Team comparisons use earlier regular-season weeks only. Net passing
+  includes sack losses. EPA and positive-play rate are weighted by eligible
+  plays. Defense shows opponent production allowed, so lower is better.
+  Rank gaps describe strengths and weaknesses without predicting the score.
+- Upcoming regular-season games reuse Average, Matchup and Trend with the
+  selected opponent. Estimates use the latest available stats and assume
+  players participate for their last recorded team. Season leaders are
+  not a confirmed lineup. Select yards, touchdowns or any of eight defensive
+  stats. Completed games show actual offensive yardage leaders and ties.
+- Stadium, roof and recorded temperature and wind come from nflverse where
+  available. No weather adjustment is applied. A historical observation
+  cannot substitute for the forecast available at prediction time.
+
+After local ingestion, `python weekly.py 2024 2025 2026` combines nflverse
+schedules with local player logs. The NFL refresh workflow regenerates
+2026 alongside the other exports. The browser checks the latest published
+2026 schedule and falls back to the bundled archive. For offline regression
+tests, run `python -m pytest test_weekly.py` and
+`node --test frontend/weekly.test.mjs`.
