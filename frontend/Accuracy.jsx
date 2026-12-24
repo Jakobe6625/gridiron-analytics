@@ -1,11 +1,14 @@
-﻿import React, { useEffect, useState } from "react";
+import { credits } from "./defense.mjs";
+import { useReplay, StatSummary } from "./DefenseResults.jsx";
+import React, { useEffect, useState } from "react";
 import { models, score } from "./scoring.mjs";
 
-function useResults(year) {
+function useResults(year, enabled = true) {
   const [data, load] = useState(null),
     [status, report] = useState("Loading results…");
   const [retry, refresh] = useState(0);
   useEffect(() => {
+    if (!enabled) return;
     let live = true;
     const local = "./accuracy/" + year + ".json";
     const remote =
@@ -21,7 +24,7 @@ function useResults(year) {
       const json = await res.json();
       if (!json.rows?.length || !json.locks) throw Error();
       if (live) {
-        load(json);
+        load({ ...json, year });
         report(url === local && year === "2026" ? "Using saved results" : "");
       }
     }
@@ -39,8 +42,8 @@ function useResults(year) {
     return () => {
       live = false;
     };
-  }, [year, retry]);
-  return { data, status, retry, refresh };
+  }, [year, retry, enabled]);
+  return { data: data?.year === year ? data : null, status, retry, refresh };
 }
 
 export function Scoreboard({ year, category, open }) {
@@ -100,21 +103,50 @@ export function Scoreboard({ year, category, open }) {
   );
 }
 
-export default function Accuracy({ year, initialCategory }) {
+export default function Accuracy({
+  year,
+  initialCategory,
+  seasons,
+  defensive,
+  setSide,
+  initialStat,
+}) {
   const [season, setSeason] = useState(false);
-  const { data, status, retry, refresh } = useResults(year);
+  const [combined, setCombined] = useState(null);
+  const pooled = defensive && combined === year;
+  const offense = useResults(year, !defensive);
+  const defense = useReplay(defensive, year, seasons, pooled);
+  const { data, status, retry, refresh } = defensive ? defense : offense;
   return (
     <>
       <div className="title row">
         <div>
           <h1>Projection accuracy</h1>
           <div className="meta">
-            {year} NFL · Regular season ·{" "}
+            {pooled ? "All seasons" : year + " NFL"} · Regular season ·{" "}
             {season
               ? "Season totals forecast before Week 10"
               : "Single-game forecasts"}
           </div>
         </div>
+        <div className="switch" role="group" aria-label="Unit">
+          <button aria-pressed={!defensive} onClick={() => setSide(false)}>
+            Offense
+          </button>
+          <button aria-pressed={defensive} onClick={() => setSide(true)}>
+            Defense
+          </button>
+        </div>
+        {defensive && (
+          <div className="switch" role="group" aria-label="Backtest seasons">
+            <button aria-pressed={!pooled} onClick={() => setCombined(null)}>
+              {year}
+            </button>
+            <button aria-pressed={pooled} onClick={() => setCombined(year)}>
+              All seasons
+            </button>
+          </div>
+        )}
         <div className="switch" role="group" aria-label="Forecast horizon">
           <button aria-pressed={!season} onClick={() => setSeason(false)}>
             Single game
@@ -126,7 +158,7 @@ export default function Accuracy({ year, initialCategory }) {
         {status && (
           <span role="status">
             {status}{" "}
-            {status !== "Loading results…" && (
+            {status.includes("unavailable") && (
               <button className="link" onClick={() => refresh(retry + 1)}>
                 Retry
               </button>
@@ -145,8 +177,11 @@ export default function Accuracy({ year, initialCategory }) {
           </section>
         ) : (
           <Tracker
-            initialCategory={initialCategory}
-            key={String(season)}
+            initialCategory={
+              defensive ? credits[initialStat][0] : initialCategory
+            }
+            defensive={defensive}
+            key={[year, season, defensive, pooled].join("-")}
             data={data}
             season={season}
           />
@@ -154,19 +189,24 @@ export default function Accuracy({ year, initialCategory }) {
     </>
   );
 }
-function Tracker({ data, season, initialCategory }) {
+function Tracker({ data, season, initialCategory, defensive }) {
   const rows = season ? data.seasonRows : data.rows;
   const locks = season ? {} : data.locks;
   const [metric, setMetric] = useState("mae");
   const [category, categorySet] = useState(initialCategory),
-    [stat, statSet] = useState("yards"),
+    [stat, statSet] = useState(defensive ? "values" : "yards"),
     [week, weekSet] = useState("all"),
     [source, sourceSet] = useState("all"),
     [query, search] = useState(""),
     [page, jump] = useState(0);
   const yard = stat === "yards",
-    idx = yard ? 0 : 1;
-  const fmt = (n) => n.toFixed(yard ? 2 : 4);
+    idx = stat === "tds" ? 1 : 0;
+  const label = defensive
+    ? credits.find(([key]) => key === category)[1]
+    : yard
+      ? "Yards"
+      : "Touchdowns";
+  const fmt = (n) => n.toFixed(defensive ? 5 : yard ? 2 : 4);
   const samples = rows.filter(
     (r) =>
       r.cat === category &&
@@ -182,7 +222,12 @@ function Tracker({ data, season, initialCategory }) {
           .toLowerCase()
           .includes(query.trim().toLowerCase()),
     )
-    .sort((a, b) => b.week - a.week || b.actual[idx] - a.actual[idx]);
+    .sort(
+      (a, b) =>
+        (defensive ? b.year - a.year : 0) ||
+        b.week - a.week ||
+        b.actual[idx] - a.actual[idx],
+    );
   const scores = score(list, stat);
   const best = Math.min(...scores.map((m) => m[metric]));
   const isBest = (m) => Math.abs(m[metric] - best) < 1e-10;
@@ -200,36 +245,69 @@ function Tracker({ data, season, initialCategory }) {
   }
   return (
     <>
-      <section className="accuracy">
+      {defensive && (
+        <StatSummary
+          rows={rows}
+          coverage={data.coverage}
+          season={season}
+          category={category}
+          choose={(key) => {
+            categorySet(key);
+            weekSet("all");
+            search("");
+            jump(0);
+          }}
+        />
+      )}
+      <section className={defensive ? "accuracy defScores" : "accuracy"}>
+        {defensive && <h3 style={{ marginBottom: 12 }}>{label}</h3>}
         <div className="filters">
-          <select
-            aria-label="Category"
-            value={category}
-            onChange={update(categorySet, true)}
-          >
-            <option value="passing">Passing</option>
-            <option value="rushing">Rushing</option>
-            <option value="receiving">Receiving</option>
-          </select>
-          <select
-            aria-label="Statistic"
-            value={stat}
-            onChange={update(statSet)}
-          >
-            <option value="yards">Yards</option>
-            <option value="tds">Touchdowns</option>
-          </select>
-          {!season && (
+          {defensive ? (
+            <select
+              aria-label="Statistic"
+              value={category}
+              onChange={update(categorySet, true)}
+            >
+              {credits.map(([k, label]) => (
+                <option value={k} key={k}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          ) : (
             <>
               <select
-                aria-label="Forecast source"
-                value={source}
-                onChange={update(sourceSet, true)}
+                aria-label="Category"
+                value={category}
+                onChange={update(categorySet, true)}
               >
-                <option value="all">All results</option>
-                <option value="historical">Historical tests</option>
-                <option value="saved">Saved pregame</option>
+                <option value="passing">Passing</option>
+                <option value="rushing">Rushing</option>
+                <option value="receiving">Receiving</option>
               </select>
+              <select
+                aria-label="Statistic"
+                value={stat}
+                onChange={update(statSet)}
+              >
+                <option value="yards">Yards</option>
+                <option value="tds">Touchdowns</option>
+              </select>
+            </>
+          )}
+          {!season && (
+            <>
+              {!defensive && (
+                <select
+                  aria-label="Forecast source"
+                  value={source}
+                  onChange={update(sourceSet, true)}
+                >
+                  <option value="all">All results</option>
+                  <option value="historical">Historical tests</option>
+                  <option value="saved">Saved pregame</option>
+                </select>
+              )}
               <select aria-label="Week" value={week} onChange={update(weekSet)}>
                 <option value="all">All weeks</option>
                 {weeks.map((w) => (
@@ -279,7 +357,8 @@ function Tracker({ data, season, initialCategory }) {
                     V{i + 1} · {m.name}
                   </b>
                   <div>
-                    <strong>{fmt(m[metric])}</strong> {yard ? "yd" : "TD"}
+                    <strong>{fmt(m[metric])}</strong>{" "}
+                    {defensive ? "" : yard ? "yd" : "TD"}
                   </div>
                   <small>
                     {isBest(m)
@@ -300,7 +379,7 @@ function Tracker({ data, season, initialCategory }) {
                 return (
                   <figure key={key}>
                     <figcaption>
-                      {key.toUpperCase()} · {yard ? "Yards" : "Touchdowns"}
+                      {key.toUpperCase()} · {label}
                     </figcaption>
                     {scores.map((m) => (
                       <div className="errorBar" key={m.name}>
@@ -352,22 +431,27 @@ function Tracker({ data, season, initialCategory }) {
           </p>
           <p>
             Each model sees the same players with three or more prior recorded
-            games and nonzero yards or touchdowns in this category. Opponent
-            rates use earlier weeks only.
+            games and{" "}
+            {defensive
+              ? "positive prior credits for this stat"
+              : "nonzero yards or touchdowns in this category"}
+            . Opponent rates use earlier weeks only.
           </p>
           {season ? (
             <p>
               We replay the start of Week 10 using Weeks 1–9, then compare each
-              rounded forecast with the final regular-season total across all
-              teams. Players remain eligible even if they miss the rest of the
-              season.
+              {defensive ? "unrounded" : "rounded"} forecast with the final
+              regular-season total across all teams. Players remain eligible
+              even if they miss the rest of the season.
             </p>
           ) : (
             <p>
-              Historical forecasts use earlier weeks only, starting in Week 4.
-              Saved forecasts were frozen before kickoff. We include recorded
-              zeroes and skip missing records and changes of team or opponent.
-              Errors use unrounded game forecasts.
+              Historical forecasts use earlier weeks only, starting in Week 4.{" "}
+              {defensive
+                ? "These replays are not saved pregame picks."
+                : "Saved forecasts were frozen before kickoff."}{" "}
+              We include recorded zeroes and skip missing records and changes of
+              team or opponent. Errors use unrounded game forecasts.
             </p>
           )}
         </details>
@@ -377,7 +461,10 @@ function Tracker({ data, season, initialCategory }) {
           <div className="row">
             <h3>Forecasts vs. results</h3>
             <small>
-              {category} · {yard ? "yards" : "touchdowns"} · Closest highlighted
+              {defensive
+                ? label
+                : category + " · " + (yard ? "yards" : "touchdowns")}{" "}
+              · Closest highlighted
             </small>
           </div>
           <div className="resultLine headings">
@@ -391,10 +478,14 @@ function Tracker({ data, season, initialCategory }) {
             const actual = r.actual[idx];
             const errors = r[stat].map((n) => Math.abs(n - actual));
             return (
-              <div className="resultLine" key={r.id + "-" + r.week}>
+              <div
+                className="resultLine"
+                key={[r.year, r.id, r.week].join("-")}
+              >
                 <span>
                   <b>{r.name}</b>
                   <small>
+                    {defensive && r.year + " · "}
                     {season
                       ? r.team + " · Week 10 forecast"
                       : "W" +
