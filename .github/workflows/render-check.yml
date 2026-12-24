@@ -1,0 +1,42 @@
+name: Verify public Render routes
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["api*.py", "render.yaml", ".github/workflows/render-check.yml"]
+permissions:
+  contents: read
+jobs:
+  routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Wait for Render to expose the merged API routes
+        run: |
+          python - <<'PY'
+          import ast, json, pathlib, time, urllib.request
+          module = ast.parse(pathlib.Path("api.py").read_text())
+          routes = {
+              d.args[0].value for fn in module.body if isinstance(fn, ast.FunctionDef)
+              for d in fn.decorator_list if isinstance(d, ast.Call)
+              and isinstance(d.func, ast.Attribute) and d.func.attr == "get"
+              and d.args[0].value.startswith("/api/")
+          }
+          assert "/api/teams/defense" in routes
+          for attempt in range(10):
+              try:
+                  with urllib.request.urlopen("https://gridiron-analytics-api.onrender.com/openapi.json", timeout=70) as res:
+                      missing = routes.difference(json.load(res)["paths"])
+                  if not missing:
+                      print("All expected GET routes published")
+                      break
+                  print("Waiting for routes", sorted(missing), flush=True)
+              except (OSError, ValueError, KeyError) as exc:
+                  print("Waiting for Render", type(exc).__name__, flush=True)
+              time.sleep(25)
+          else:
+              raise SystemExit("Render routes missing. Check the deployed commit and service events.")
+          PY

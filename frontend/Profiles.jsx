@@ -1,3 +1,4 @@
+import { DefenseProfile } from "./Forecasts.jsx";
 import { useCredits, CreditStatus } from "./Defense.jsx";
 import { credits } from "./defense.mjs";
 import React, { useState, useEffect, useMemo } from "react";
@@ -60,7 +61,14 @@ function Pending({ resource, what }) {
     </p>
   );
 }
-export default function Profiles({ initial, Logo, names, colors, back }) {
+export default function Profiles({
+  initial,
+  Logo,
+  names,
+  colors,
+  back,
+  seasons,
+}) {
   const [query, setQuery] = useState(initial?.name ?? initial?.query ?? "");
   const [chosen, select] = useState(null);
   const [limit, more] = useState(12);
@@ -146,6 +154,7 @@ export default function Profiles({ initial, Logo, names, colors, back }) {
         <History
           key={player.id}
           p={player}
+          dashboard={seasons}
           Logo={Logo}
           names={names}
           colors={colors}
@@ -209,7 +218,7 @@ function History({ p, ...props }) {
     <Pending resource={archive} what="game history" />
   );
 }
-function Detail({ p, logs, Logo, names, colors, initial }) {
+function Detail({ p, logs, Logo, names, colors, initial, dashboard }) {
   const [cat, setCat] = useState(initial?.cat || bestCategory(p, logs));
   const [phase, setPhase] = useState(initial?.phase || "REG");
   const [year, setYear] = useState(initial?.year || p.last);
@@ -316,6 +325,9 @@ function Detail({ p, logs, Logo, names, colors, initial }) {
                 key={selected.year + cat}
                 p={p}
                 season={selected}
+                initialWeek={
+                  initial?.year === selected.year ? initial.cutoff : null
+                }
                 cat={cat}
               />
             )}
@@ -370,6 +382,18 @@ function Detail({ p, logs, Logo, names, colors, initial }) {
                   )
                 ))}
             </section>
+          )}
+          {extra && phase === "REG" && dashboard[selected.year] && (
+            <DefenseProfile
+              key={selected.year}
+              season={dashboard[selected.year].REG}
+              people={resource.people}
+              id={p.id}
+              stat={index}
+              initialWeek={
+                initial?.year === selected.year ? initial.cutoff : null
+              }
+            />
           )}
           <div className="historyGrid">
             <section>
@@ -510,14 +534,18 @@ function Detail({ p, logs, Logo, names, colors, initial }) {
     </>
   );
 }
-function Predictions({ p, season, cat }) {
+function Predictions({ p, season, cat, initialWeek }) {
   const { year, games } = season;
   const [week, change] = useState(
-    year === 2026
-      ? ""
-      : String(
-          Math.min(17, Math.max(games.at(-1).week, Math.min(9, games[0].week))),
-        ),
+    initialWeek ??
+      (year === 2026
+        ? ""
+        : String(
+            Math.min(
+              17,
+              Math.max(games.at(-1).week, Math.min(9, games[0].week)),
+            ),
+          )),
   );
   const query = new URLSearchParams({
     player_id: p.id,

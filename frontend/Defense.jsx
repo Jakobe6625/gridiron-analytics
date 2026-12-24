@@ -1,3 +1,10 @@
+import {
+  useRankings,
+  Mode,
+  Cutoff,
+  defaultWeek,
+  DefenseList,
+} from "./Forecasts.jsx";
 import React, { useEffect, useState } from "react";
 import {
   validLog,
@@ -101,11 +108,19 @@ export function Defense({ year, phase, teams, ...props }) {
     );
   }
   return (
-    <Board {...props} people={resource.people} games={games} phase={phase} />
+    <Board
+      year={year}
+      {...props}
+      people={resource.people}
+      games={games}
+      phase={phase}
+    />
   );
 }
 
 function Board({
+  year,
+  season,
   games,
   people,
   phase,
@@ -122,6 +137,8 @@ function Board({
   select,
 }) {
   const { metric, week, club, position, stat } = filters;
+  const [pace, setPace] = useState(false);
+  const [cutoff, changeCutoff] = useState(() => defaultWeek(season));
   const [query, search] = useState("");
   const [limit, more] = useState(50);
   const overview = page === "Overview";
@@ -133,12 +150,20 @@ function Board({
   };
   const weeks = [...new Set(games.map((g) => g.week))].sort((a, b) => a - b);
   const all = defenses(games, metric);
-  const ranked = week
+  const local = week
     ? defenses(
         games.filter((g) => g.week === +week),
         metric,
       )
     : all;
+  const [ranked, source] = useRankings(
+    year,
+    phase,
+    week,
+    metric,
+    local,
+    showTeams,
+  );
   const match = (s) => s.toLowerCase().includes(query.trim().toLowerCase());
   const teamRows = ranked
     .filter((r) => !club || club === r.team)
@@ -199,19 +224,34 @@ function Board({
   const open = (p) => openPlayer({ ...p, category: "Defense", stat });
   return (
     <div className="defense">
+      {!overview && showPlayers && (
+        <div className="row defenseMode">
+          {phase === "REG" ? (
+            <Mode {...{ pace, setPace }} />
+          ) : (
+            <small>
+              Season projections are available under Regular season.
+            </small>
+          )}
+        </div>
+      )}
       <div className="row defenseFilters">
-        <select
-          aria-label="Week"
-          value={week}
-          onChange={(e) => change("week", e.target.value)}
-        >
-          <option value="">All weeks</option>
-          {weeks.map((w) => (
-            <option key={w} value={w}>
-              Week {w}
-            </option>
-          ))}
-        </select>
+        {pace ? (
+          <Cutoff season={season} week={cutoff} change={changeCutoff} />
+        ) : (
+          <select
+            aria-label="Week"
+            value={week}
+            onChange={(e) => change("week", e.target.value)}
+          >
+            <option value="">All weeks</option>
+            {weeks.map((w) => (
+              <option key={w} value={w}>
+                Week {w}
+              </option>
+            ))}
+          </select>
+        )}
         <select
           aria-label="Team"
           value={club}
@@ -252,6 +292,7 @@ function Board({
           className="link"
           onClick={() => {
             search("");
+            changeCutoff(defaultWeek(season));
             update((prev) => ({ ...prev, week: "", position: "", club: "" }));
             more(50);
           }}
@@ -332,6 +373,7 @@ function Board({
                   <span>{format(r[metric], metric)}</span>
                 </div>
               ))}
+              <small role="status">{source}</small>
               {!teamRows.length && <p>No recorded games for this selection.</p>}
             </section>
           </div>
@@ -341,7 +383,8 @@ function Board({
         <section>
           <h3>{measures[metric]}</h3>
           <small>
-            {direction} · League ranks before team filtering. GP counts games.
+            {source} · {direction} · League ranks before team filtering. GP
+            counts games.
           </small>
           <table className="defTable">
             <thead>
@@ -396,7 +439,25 @@ function Board({
           {!teamRows.length && <p>No teams match these filters.</p>}
         </section>
       )}
-      {showPlayers && (
+      {pace && (
+        <section>
+          <DefenseList
+            {...{
+              season,
+              people,
+              stat,
+              week: cutoff,
+              club,
+              position,
+              query,
+              openPlayer: open,
+              Logo,
+              names,
+            }}
+          />
+        </section>
+      )}
+      {showPlayers && !pace && (
         <section>
           <div className="row">
             <h3>Defensive leaders</h3>
