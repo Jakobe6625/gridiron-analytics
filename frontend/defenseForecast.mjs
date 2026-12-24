@@ -2,7 +2,13 @@ import { factor } from "./projection.mjs";
 import { validLog } from "./defense.mjs";
 
 // A completed game's pairing is known in advance. Never read its result beyond the cutoff.
-export function forecastDefense(season, people, stat, week) {
+export function forecastDefense(
+  season,
+  people,
+  stat,
+  week,
+  { singleGame = false } = {},
+) {
   const totals = new Map(),
     schedule = new Map(),
     opponents = new Map(),
@@ -64,12 +70,34 @@ export function forecastDefense(season, people, stat, week) {
     )
       throw Error("Incomplete schedule");
   }
+  // Both horizons use the same opponent adjustment and pre-cutoff rates.
+  function adjustment(opponent) {
+    const allowed = totals.get(opponent);
+    return factor(allowed.sum / allowed.games / (league / played));
+  }
+  if (singleGame) {
+    const fixtures = new Map();
+    for (const [team, games] of schedule) {
+      const next = games.find((g) => g.week === week + 1);
+      if (next) fixtures.set(team, next.opponent);
+    }
+    return entries
+      .filter((p) => fixtures.has(p.team))
+      .map((p) => {
+        const opp = fixtures.get(p.team);
+        const weight = adjustment(opp);
+        return {
+          ...p,
+          opp,
+          average: p.pace,
+          matchup: p.pace * weight,
+          trend: p.blend * weight,
+        };
+      });
+  }
   return entries.map((p) => {
     const games = schedule.get(p.team);
-    const weight = games.reduce((s, g) => {
-      const allowed = totals.get(g.opponent);
-      return s + factor(allowed.sum / allowed.games / (league / played));
-    }, 0);
+    const weight = games.reduce((s, g) => s + adjustment(g.opponent), 0);
     return {
       ...p,
       remaining: games.length,

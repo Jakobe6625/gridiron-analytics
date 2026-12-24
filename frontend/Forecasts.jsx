@@ -103,8 +103,7 @@ function Explanation() {
         Trend equally weights the last three recorded games and season pace
         before adjusting for opponents. All three include recorded zeroes,
         assume the player plays each remaining game and omit injuries and role
-        changes. Decimals are expected totals. Defensive models have not been
-        backtested.
+        changes. Decimals are expected totals. See Accuracy → Defense for historical tests.
       </p>
     </details>
   );

@@ -1,6 +1,6 @@
 export const models = ["Average", "Matchup", "Trend"];
 export function score(rows, metric) {
-  const idx = metric === "yards" ? 0 : 1;
+  const idx = metric === "tds" ? 1 : 0;
   return models.map((name, i) => {
     let total = 0,
       squared = 0,

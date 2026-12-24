@@ -560,7 +560,14 @@ function App() {
         ) : page === "News" ? (
           <News />
         ) : page === "Accuracy" ? (
-          <Accuracy key={year} year={year} initialCategory={cat} />
+          <Accuracy
+            year={year}
+            initialCategory={cat}
+            seasons={seasons}
+            defensive={defensive}
+            setSide={setSide}
+            initialStat={filters.stat}
+          />
         ) : (
           <>
             {" "}

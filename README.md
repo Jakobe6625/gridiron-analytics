@@ -373,9 +373,26 @@ calculations, not saved pregame forecasts. Playoff games are excluded.
 - Players with positive selected defensive credits use their last recorded team
   and position at the cutoff. Traded players retain their prior totals.
   The model assumes full participation, ignores injuries and does not account
-  for role changes. Defensive forecasts have not been backtested. The Accuracy
-  page still scores offensive predictions only.
+  for role changes. Open **Accuracy → Defense → All seasons** for
+  per-stat MAE and RMSE rankings. Choose a stat for model comparisons,
+  signed bias, week and player/team filters and individual forecasts.
 - The separate **Verify public Render routes** workflow compares the published
   OpenAPI paths to FastAPI GET routes after backend changes on main. If it
   fails, compare the live Render commit against main and check deployment
   events before redeploying. This check is independent of Pages publication.
+
+### Defensive backtests
+
+[See the model scores and samples by season](defense-results.md).
+Through Week 15 of 2026, Matchup had the lowest MAE and RMSE for six
+of eight single-game stats. Average led solo tackles. For forced fumbles,
+Trend minimized MAE and Average minimized RMSE. The Week 9 season-total
+replay covers 2024 and 2025 only. Matchup led five categories and Average
+led solo tackles, tackles for loss and assists. Some leads are tiny.
+Matchup beat Average by only 0.000025 MAE on weekly assists.
+
+Run `node defense-report.mjs` or `node defense-report.mjs --csv` from
+the repository root with Node 22. The report and dashboard share the
+same replay and scoring code. Both use regular-season weekly credits and
+team schedules. The command uses only local snapshots. The dashboard runs
+the replay on demand in a worker and can use refreshed weekly data.
