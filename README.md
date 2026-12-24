@@ -328,7 +328,7 @@ rounded to six decimals.
   GP counts weekly player records, not roster appearances. Any position with a
   positive selected credit can rank, including players with special teams work.
   Positions are weekly source labels. Missing positions display a dash.
-  There are no inferred pressures, coverage assignments or defensive forecasts.
+  There are no inferred pressures or coverage assignments.
 - Current-season exports follow the existing refresh schedule. The client checks
   the current published feed and falls back to the bundled file. Coverage
   mismatches suppress rankings, and unmatched profile logs suppress extra fields.
@@ -346,3 +346,36 @@ Run `node --test`, `npm --prefix frontend run build:pages` and
 `python check_postgres.py` from the repository root. The isolated database
 tests cover rank direction, zero EPA, kneels, team filtering and absent plays.
 The export and leaderboard tests use local fixtures and checked-in data.
+
+
+## Live rankings and player forecasts
+
+Open **Players → Regular season → Projections** and switch between **Offense**
+and **Defense**. The current season defaults to the latest available results.
+Completed seasons default to a replay through Week 9. Change the cutoff to
+recompute estimates through another published week. Replays are retrospective
+calculations, not saved pregame forecasts. Playoff games are excluded.
+
+- The overview and team tables request `/api/teams/defense` for the selected
+  season, phase, metric and optional week. The app checks the returned teams,
+  game counts, eligible plays and seven metrics against nflverse. A status line
+  distinguishes live PostgreSQL rankings from local results during cold starts,
+  outages or partial refreshes. The weekly chart uses game-level snapshots.
+- Offensive forecasts retain the original yards and TD models. Historical
+  leaderboard requests page through `/api/projections` using the cutoff.
+- Defensive projections use the eight verified weekly credits in the browser.
+  Average adds the player's per-game pace for each remaining fixture. Matchup
+  compares the selected credit allowed per game by each upcoming opponent
+  against the league rate. The adjustment is half the relative difference,
+  capped at ±25%. Trend applies that adjustment to an equal blend of season
+  pace and the last three recorded games. Only opponent identities from later
+  games are used. Totals use full precision and display two decimals.
+- Players with positive selected defensive credits use their last recorded team
+  and position at the cutoff. Traded players retain their prior totals.
+  The model assumes full participation, ignores injuries and does not account
+  for role changes. Defensive forecasts have not been backtested. The Accuracy
+  page still scores offensive predictions only.
+- The separate **Verify public Render routes** workflow compares the published
+  OpenAPI paths to FastAPI GET routes after backend changes on main. If it
+  fails, compare the live Render commit against main and check deployment
+  events before redeploying. This check is independent of Pages publication.

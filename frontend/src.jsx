@@ -1,3 +1,4 @@
+import { Mode, Cutoff, OffensiveHistory } from "./Forecasts.jsx";
 import { Defense } from "./Defense.jsx";
 import { measures, format } from "./defense.mjs";
 import Accuracy, { Scoreboard } from "./Accuracy.jsx";
@@ -448,6 +449,7 @@ function App() {
       name: r.name,
       id: r.id,
       stat: r.stat,
+      cutoff: r.cutoff,
       query: r.query,
       year: Number(year),
       phase,
@@ -549,6 +551,7 @@ function App() {
           <Profiles
             key={profile?.name || profile?.query || "directory"}
             initial={profile}
+            seasons={seasons}
             Logo={Logo}
             names={names}
             colors={teamColors}
@@ -618,6 +621,7 @@ function App() {
                   year,
                   phase,
                   teams: games,
+                  season: season[phase],
                   page,
                   go,
                   openPlayer,
@@ -750,6 +754,8 @@ function Dashboard({
 }) {
   const { teams, players } = season[phase];
   const [showPace, setPace] = useState(false);
+  const current = teams.length < 544;
+  const [cutoff, changeCutoff] = useState(current ? "" : "9");
   const [sort, setSort] = useState("total");
   const [query, search] = useState("");
   const ranked = summarize(teams).sort((a, b) => b[metric] - a[metric]);
@@ -785,35 +791,30 @@ function Dashboard({
   if (page !== "Overview") {
     const isTeam = page === "Teams";
     const played = new Map(ranked.map((t) => [t.team, t.games.length]));
-    const available =
-      !isTeam && phase === "REG" && ranked.some((t) => t.games.length < 17);
+    const available = !isTeam && phase === "REG";
     const pace = available && showPace;
-    const rows = pace
-      ? order(cat)
-          .map((p) => compare(p, cat, played, season[phase]))
-          .sort((a, b) => b.yards[sort] - a.yards[sort])
-      : isTeam
-        ? ranked
-        : order(cat);
+    const rows =
+      pace && !cutoff
+        ? order(cat)
+            .map((p) => compare(p, cat, played, season[phase]))
+            .sort((a, b) => b.yards[sort] - a.yards[sort])
+        : isTeam
+          ? ranked
+          : order(cat);
     const list = rows
       .map((r, i) => ({ ...r, rank: i + 1 }))
       .filter((r) => match([r.team, r.name, names[r.team]].join(" ")));
     return (
       <section>
         <div className="row tools">
-          {available && (
-            <div
-              className="switch paceToggle"
-              role="group"
-              aria-label="Player statistics"
-            >
-              <button aria-pressed={!pace} onClick={() => setPace(false)}>
-                Actual
-              </button>
-              <button aria-pressed={pace} onClick={() => setPace(true)}>
-                Projections
-              </button>
-            </div>
+          {available && <Mode pace={pace} setPace={setPace} />}
+          {pace && (
+            <Cutoff
+              season={season.REG}
+              week={cutoff}
+              change={changeCutoff}
+              latest={current}
+            />
           )}
           {filter}
           {isTeam ? (
@@ -843,7 +844,14 @@ function Dashboard({
             →
           </button>
         )}
-        {pace ? (
+        {isTeam || phase === "REG" ? null : (
+          <small>Season projections are available under Regular season.</small>
+        )}
+        {pace && cutoff ? (
+          <OffensiveHistory
+            {...{ year, cat, week: cutoff, query, openPlayer, Logo, names }}
+          />
+        ) : pace ? (
           <Comparison
             {...{ list, cat, names, Logo, sort, setSort, openPlayer }}
           />

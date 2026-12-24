@@ -97,3 +97,57 @@
     overflow-wrap: anywhere;
   }
 }
+
+.defenseMode {
+  margin-bottom: 12px;
+}
+.forecastList {
+  margin-top: 14px;
+}
+.forecastList small {
+  font-weight: 450;
+}
+@media (max-width: 720px) {
+  .forecastList thead {
+    display: none;
+  }
+  .forecastList tr {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    position: relative;
+    border-bottom: 1px solid var(--edge);
+  }
+  .forecastList td {
+    border: none;
+    text-align: center;
+    padding: 6px 1px;
+  }
+  .forecastList td:first-child {
+    position: absolute;
+    top: 10px;
+  }
+  .forecastList td:nth-child(2) {
+    grid-column: 1/-1;
+    padding-left: 30px;
+  }
+  .forecastList td:nth-child(n + 3)::before {
+    display: block;
+    color: var(--muted);
+    font:
+      500 11px Inter,
+      sans-serif;
+    margin-bottom: 4px;
+  }
+  .forecastList td:nth-child(3)::before {
+    content: "Actual";
+  }
+  .forecastList td:nth-child(4)::before {
+    content: "Average";
+  }
+  .forecastList td:nth-child(5)::before {
+    content: "Matchup";
+  }
+  .forecastList td:nth-child(6)::before {
+    content: "Trend";
+  }
+}
