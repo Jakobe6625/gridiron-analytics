@@ -1,16 +1,94 @@
 {
   "stories": [
     {
+      "headline": "Five Broncos hit with illness ahead of Christmas Day game against Bills",
+      "href": "https://www.espn.com/nfl/story/_/id/50869763/denver-broncos-illness-ahead-christmas-day-buffalo-bills",
+      "published": 1798071997000,
+      "image": "https://a.espncdn.com/photo/2026/1223/r1763785_1024x576_16-9.jpg"
+    },
+    {
+      "headline": "Joe Burrow gives Christmas gift to offensive linemen centuries in the making",
+      "href": "https://www.espn.com/nfl/story/_/id/50869068/joe-burrow-crystals-bengals-gift",
+      "published": 1798070460000,
+      "image": "https://a.espncdn.com/photo/2026/1208/r1757150_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Packers' Micah Parsons on Santa Claus: 'Daddy got you these gifts'",
+      "href": "https://www.espn.com/nfl/story/_/id/50869470/packers-micah-parsons-santa-christmas-explanation",
+      "published": 1798070107000,
+      "image": null
+    },
+    {
+      "headline": "Packers' Ty'Ron Hopper gets new teeth, vows to use mouthguard",
+      "href": "https://www.espn.com/nfl/story/_/id/50869139/packers-tyron-hopper-gets-new-teeth-vows-use-mouthguard",
+      "published": 1798068317000,
+      "image": "https://a.espncdn.com/photo/2026/1105/r1741680_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "2027 NFL draft rankings: Jordan Reid's top 50 prospects, scouting reports",
+      "href": "https://www.espn.com/nfl/draft2027/story/_/id/50068479/2027-nfl-draft-rankings-jordan-reid-top-prospects-players-positions",
+      "published": 1798067823000,
+      "image": "https://a.espncdn.com/photo/2026/1223/r1763736_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Rams rule star WR Davante Adams out for Christmas showdown vs. Seahawks",
+      "href": "https://www.espn.com/nfl/story/_/id/50869338/rams-rule-davante-adams-game-vs-seahawks",
+      "published": 1798067116000,
+      "image": "https://a.espncdn.com/photo/2026/1019/r1733109_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Daniel Jones takes reins as Falcons' QB1 with focus on Sunday vs. Bucs, future",
+      "href": "https://www.espn.com/nfl/story/_/id/50869082/daniel-jones-takes-falcons-qb1-eye-future",
+      "published": 1798066126000,
+      "image": "https://a.espncdn.com/photo/2026/1223/r1763748_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Giants' Dart works on side with trainers, but return unlikely",
+      "href": "https://www.espn.com/nfl/story/_/id/50868963/giants-dart-works-side-trainers-return-unlikely",
+      "published": 1798065959000,
+      "image": "https://a.espncdn.com/photo/2026/0909/r1713791_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Eagles place Saquon Barkley on IR, ending RB's injury-plagued season",
+      "href": "https://www.espn.com/nfl/story/_/id/50868781/sources-eagles-put-saquon-barkley-season-ending-ir",
+      "published": 1798065201000,
+      "image": "https://a.espncdn.com/photo/2026/1106/r1742193_2_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Indiana receiver Charlie Becker to enter 2027 NFL draft",
+      "href": "https://www.espn.com/college-football/story/_/id/50867620/indiana-receiver-charlie-becker-enter-2027-nfl-draft",
+      "published": 1798063717000,
+      "image": "https://a.espncdn.com/photo/2026/1223/r1763651_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Chiefs workers reportedly receive holiday bonus from Taylor Swift",
+      "href": "https://www.espn.com/nfl/story/_/id/50868121/taylor-swift-100-bills-chiefs",
+      "published": 1798063329000,
+      "image": "https://a.espncdn.com/photo/2026/1223/r1763687_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Steelers sign veteran QB Rush to practice squad, place DL Benton on IR",
+      "href": "https://www.espn.com/nfl/story/_/id/50868826/steelers-sign-veteran-qb-rush-place-dl-benton-ir",
+      "published": 1798061988000,
+      "image": "https://a.espncdn.com/photo/2026/0913/r1716116_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Sources: Raiders, QB Aidan O'Connell reach 3-year, $20M extension",
+      "href": "https://www.espn.com/nfl/story/_/id/50868631/sources-raiders-qb-aidan-oconnell-reach-20m-extension",
+      "published": 1798058470000,
+      "image": "https://a.espncdn.com/photo/2025/0824/r1535951_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Lions' Campbell: It's unlikely center Mays returns, Sewell's timeline unclear",
+      "href": "https://www.espn.com/nfl/story/_/id/50868628/mays-unlikely-return-season-lions-campbell-says",
+      "published": 1798057919000,
+      "image": "https://a.espncdn.com/photo/2026/0810/r1699913_1296x729_16-9.jpg"
+    },
+    {
       "headline": "Cardinals confident RB Jeremiyah Love will be activated Thursday",
       "href": "https://www.espn.com/nfl/story/_/id/50868284/cardinals-confident-rb-jeremiyah-love-activated-thursday",
       "published": 1798056561000,
       "image": "https://a.espncdn.com/photo/2026/1014/r1730626_600x400_3-2.jpg"
-    },
-    {
-      "headline": "Cowboys TE Jake Ferguson has season-ending surgery",
-      "href": "https://www.espn.com/nfl/story/_/id/50867378/cowboys-te-jake-ferguson-season-ending-surgery",
-      "published": 1798054196000,
-      "image": "https://a.espncdn.com/photo/2025/1124/r1579858_600x400_3-2.jpg"
     },
     {
       "headline": "Why Joe Buck cannot wait to watch Charlie Becker in the NFL",
@@ -25,101 +103,17 @@
       "image": null
     },
     {
-      "headline": "Buccaneers place LT Tristan Wirfs, DT Vita Vea on IR, ending their seasons",
-      "href": "https://www.espn.com/nfl/story/_/id/50867411/buccaneers-place-lt-tristan-wirfs-dt-vita-vea-ir",
-      "published": 1798052841000,
-      "image": "https://a.espncdn.com/photo/2020/1115/r775856_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Live tracking 2026 NFL playoff picture in Week 16: Bracket, seeds, draft order",
-      "href": "https://www.espn.com/espn/feature/story/_/id/50725352/2026-nfl-playoff-live-bracket-projections-seed-chances",
-      "published": 1798052725000,
-      "image": "https://a.espncdn.com/photo/2026/1217/nfl_playoffprobabilities_tt_1296x729.jpg"
-    },
-    {
-      "headline": "Sources: Eagles QB Joe Milton's season over due to high ankle sprain",
-      "href": "https://www.espn.com/nfl/story/_/id/50867307/eagles-qb-joe-milton-season-due-ankle-injury",
-      "published": 1798052155000,
-      "image": "https://a.espncdn.com/photo/2026/1220/r1762572_1296x729_16-9.jpg"
-    },
-    {
       "headline": "Why Matt Bowen sees Gunnar Helm as a fantasy starter in Week 16",
       "href": "https://www.espn.com/video/clip/_/id/50867885/why-matt-bowen-sees-gunnar-helm-fantasy-starter-week-16",
       "published": 1798052086000,
       "image": null
     },
     {
-      "headline": "Indiana receiver Charlie Becker to enter 2027 NFL draft",
-      "href": "https://www.espn.com/college-football/story/_/id/50867620/indiana-receiver-charlie-becker-enter-2027-nfl-draft",
-      "published": 1798051973000,
-      "image": "https://a.espncdn.com/photo/2026/1223/r1763651_1296x729_16-9.jpg"
-    },
-    {
       "headline": "Get ready for Giants vs. Lions on Monday Night Football",
       "href": "https://www.espn.com/video/clip/_/id/50867740/get-ready-giants-vs-lions-monday-night-football",
       "published": 1798050263000,
       "image": null
-    },
-    {
-      "headline": "Stephen A.: Cowboys' shortcomings are Jerry Jones' fault",
-      "href": "https://www.espn.com/video/clip/_/id/50867278/cowboys-shortcomings-jerry-jones-fault",
-      "published": 1798048211000,
-      "image": null
-    },
-    {
-      "headline": "Why Mike Clay is staying away from Patrick Mahomes in fantasy this week",
-      "href": "https://www.espn.com/video/clip/_/id/50867127/why-mike-clay-staying-away-patrick-mahomes-fantasy-week",
-      "published": 1798042940000,
-      "image": null
-    },
-    {
-      "headline": "Why Jaylen Warren is no longer a fantasy starter",
-      "href": "https://www.espn.com/video/clip/_/id/50867130/why-jaylen-warren-no-longer-fantasy-starter",
-      "published": 1798042367000,
-      "image": null
-    },
-    {
-      "headline": "Can fantasy managers bench Bryce Young despite hot stretch?",
-      "href": "https://www.espn.com/video/clip/_/id/50867122/can-fantasy-managers-bench-bryce-young-hot-stretch",
-      "published": 1798041437000,
-      "image": null
-    },
-    {
-      "headline": "Why Stephen A. can't dismiss Mahomes, Chiefs when it comes to Bills",
-      "href": "https://www.espn.com/video/clip/_/id/50867119/why-stephen-dismiss-mahomes-chiefs-comes-bills",
-      "published": 1798041116000,
-      "image": null
-    },
-    {
-      "headline": "Harrison Wallace III's Week 16 fantasy preview",
-      "href": "https://www.espn.com/video/clip/_/id/50866993/harrison-wallace-iii-week-16-fantasy-preview",
-      "published": 1798040555000,
-      "image": null
-    },
-    {
-      "headline": "NFL Week 16 latest intel, buzz questions, news, fantasy tips: What we're hearing",
-      "href": "https://www.espn.com/nfl/story/_/id/50858076/week-16-buzz-predictions-coaching-graziano-fowler-2026",
-      "published": 1798038758000,
-      "image": "https://a.espncdn.com/photo/2026/1222/r1763351_608x342_16-9.jpg"
-    },
-    {
-      "headline": "Rashee Rice's Week 16 fantasy preview",
-      "href": "https://www.espn.com/video/clip/_/id/50866710/rashee-rice-week-16-fantasy-preview",
-      "published": 1798038507000,
-      "image": null
-    },
-    {
-      "headline": "Juwan Johnson's Week 16 fantasy preview",
-      "href": "https://www.espn.com/video/clip/_/id/50866768/juwan-johnson-week-16-fantasy-preview",
-      "published": 1798038442000,
-      "image": null
-    },
-    {
-      "headline": "Why Peter Schrager could see Packers-Bears getting a little chippy",
-      "href": "https://www.espn.com/video/clip/_/id/50866711/why-peter-schrager-see-packers-bears-getting-little-chippy",
-      "published": 1798037751000,
-      "image": null
     }
   ],
-  "checked": 1798056627723
+  "checked": 1798072313390
 }
