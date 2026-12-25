@@ -211,3 +211,29 @@ def test_defensive_rankings(client, db):
     filtered = client.get(url + "&metric=yards&team=cin").json()
     assert filtered["items"][0]["rank"] == 2
     assert client.get(url + "&phase=POST").json()["total"] == 0
+
+
+def test_partial_week_keeps_unplayed_profile_fixture():
+    from unittest.mock import MagicMock
+
+    db = MagicMock()
+    teams = [
+        dict(week=w, team=t, opponent=o, yards=200, tds=1)
+        for w, t, o in [(1, "CIN", "BUF"), (1, "BUF", "CIN"),
+                        (2, "HOU", "PHI"), (2, "PHI", "HOU")]
+    ]
+    player = dict(player_id="p1", display_name="Test", team="CIN", yards=[200], tds=[1])
+    schedule = {
+        "CIN": [dict(week=w, opponent="BUF") for w in range(2, 18)],
+        "BUF": [dict(week=2, opponent="CIN")],
+    }
+    db.execute.return_value.fetchone.return_value = (schedule,)
+    cursor = db.cursor.return_value.__enter__.return_value
+    cursor.execute.return_value.fetchall.side_effect = [teams, [player], teams, [player]]
+    args = dict(category="passing", season=2026, week=None, team=None, offset=0, page=1, limit=10)
+    item = api_projections.forecast(db, args)["items"][0]
+    assert item.through_week == 2 and item.remaining == 16
+    schedule["BUF"].clear()
+    with pytest.raises(api_projections.HTTPException) as exc:
+        api_projections.forecast(db, args)
+    assert exc.value.status_code == 409

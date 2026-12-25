@@ -42,7 +42,7 @@ jobs:
           python profiles.py
           python accuracy.py 2026
           node accuracy.mjs 2026
-          node --test accuracy.test.mjs frontend/projection.test.mjs frontend/profile.test.mjs frontend/defense.test.mjs frontend/weekly.test.mjs frontend/weather.test.mjs
+          node --test accuracy.test.mjs frontend/projection.test.mjs frontend/profile.test.mjs frontend/defense.test.mjs frontend/defenseForecast.test.mjs frontend/weekly.test.mjs frontend/weather.test.mjs
       - name: Publish changed statistics
         run: |
           git add frontend/public/weather-history.json frontend/seasons/games-2026.json frontend/public/defense/2026.json profiles/current.json frontend/seasons/2026.json frontend/public/accuracy/2026.json

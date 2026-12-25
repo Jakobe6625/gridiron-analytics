@@ -66,7 +66,17 @@ export function forecastDefense(
     if (
       list.length + (totals.get(team)?.games ?? 0) !== 17 ||
       new Set(list.map((g) => g.week)).size !== list.length ||
-      list.some((g) => g.week <= week || !totals.has(g.opponent))
+      // The first final advances the league week while other teams still play later.
+      list.some((g) =>
+        g.week < week ||
+        !totals.has(g.opponent) ||
+        (g.week === week &&
+          (opponents.has(week + ":" + team) ||
+            opponents.has(week + ":" + g.opponent) ||
+            !season.remaining?.[g.opponent]?.some(
+              (other) => other.week === week && other.opponent === team,
+            )))
+      )
     )
       throw Error("Incomplete schedule");
   }
