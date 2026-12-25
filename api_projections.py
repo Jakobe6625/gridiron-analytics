@@ -93,7 +93,16 @@ def forecast(db, args):
     schedule = stored[0] if stored and stored[0] else fixtures(args["season"])
     for team, games in schedule.items():
         for g in games:
-            if g["week"] > week and (team, g["week"]) not in known:
+            # The first final of a week does not close other teams' fixtures.
+            pending = (
+                g["week"] == week
+                and (g["opponent"], week) not in known
+                and any(
+                    other["week"] == week and other["opponent"] == team
+                    for other in schedule.get(g["opponent"], [])
+                )
+            )
+            if (g["week"] > week or pending) and (team, g["week"]) not in known:
                 remaining[team][g["week"]] = g["opponent"]
 
     def rates(key):

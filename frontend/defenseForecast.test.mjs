@@ -82,3 +82,28 @@ test("API join requires the same league, games, eligible plays and metrics", () 
   }
   assert.throws(() => mergeRankings({ ...data, total: 1 }, local));
 });
+
+test("a partial week keeps pending games and excludes completed matchups", () => {
+  const first = season.teams.find((g) => g.week === 16);
+  const done = new Set([first.team, first.opponent_team]);
+  const teams = [], remaining = {};
+  for (const g of season.teams) {
+    if (g.week < 16 || (g.week === 16 && done.has(g.team))) teams.push(g);
+    else (remaining[g.team] ??= []).push({ week: g.week, opponent: g.opponent_team });
+  }
+  const partial = structuredClone(people);
+  for (const p of Object.values(partial))
+    p.logs = p.logs.filter(([w, t]) => w < 16 || (w === 16 && done.has(t)));
+  const predict = () => forecastDefense({ teams, remaining }, partial, 0, 16, {
+    singleGame: true,
+    targetWeek: 16,
+  });
+  const rows = predict();
+  assert.equal(new Set(rows.map((p) => p.team)).size, 30);
+  assert.ok(rows.every((p) => !done.has(p.team) && !done.has(p.opp)));
+  const team = rows[0].team;
+  remaining[team][0].opponent = first.team;
+  assert.throws(predict, /Incomplete schedule/);
+  remaining[team].shift();
+  assert.throws(predict, /Incomplete schedule/);
+});
