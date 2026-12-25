@@ -1,0 +1,116 @@
+.wxNotice,
+.wxNote {
+  font-size: 13px;
+  color: var(--muted);
+}
+.wxNotice {
+  padding: 12px 18px;
+}
+.wxNotice b,
+.wxNote b,
+.wxNow strong {
+  color: var(--accent);
+  margin-right: 6px;
+}
+.wxNow dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 15px 0;
+  border-block: 1px solid var(--edge);
+  padding: 12px 0;
+}
+.wxNow dl div + div {
+  border-left: 1px solid var(--edge);
+  padding-left: 15px;
+}
+.wxNow dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.wxNow dd {
+  margin: 4px 0 0;
+  font:
+    700 25px/1.15 Barlow,
+    sans-serif;
+}
+.wxNow a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.weekMain .wxNow details {
+  margin-top: 8px;
+}
+.wxHistory {
+  margin-block: 14px;
+}
+.weekMain .wxHistory {
+  margin: 0;
+}
+.wxControls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wxHistory table :is(th, td) {
+  text-align: right;
+  font: 500 13px var(--mono);
+  padding: 8px 6px;
+  white-space: normal;
+}
+.wxHistory table th {
+  font:
+    600 12px Inter,
+    sans-serif;
+}
+.wxHistory table th:first-child {
+  text-align: left;
+}
+.wxHistory tbody th {
+  background: none;
+  color: var(--text);
+}
+.wxHistory tbody tr:first-child {
+  background: var(--tint);
+}
+.wxHistory tbody tr:hover {
+  background: var(--head);
+}
+.wxHistory .wxFew {
+  color: var(--series3);
+}
+.wxHistory small:last-child {
+  margin-top: 12px;
+  line-height: 1.6;
+}
+@media (max-width: 620px) {
+  .wxHistory,
+  .wxNow {
+    padding: 12px 10px;
+  }
+  .wxNow dl {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 14px;
+  }
+  .wxNow dl div:nth-child(3) {
+    border-left: 0;
+    padding: 0;
+  }
+  .wxNow dd {
+    font-size: 22px;
+  }
+  .wxHistory table :is(th, td) {
+    padding: 8px 2px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  .wxHistory table th:first-child {
+    width: 26%;
+    overflow-wrap: normal;
+  }
+  .wxControls select {
+    font-size: 12px;
+  }
+  .wxHistory table th {
+    font-size: 10px;
+  }
+}

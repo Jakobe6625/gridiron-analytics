@@ -13,6 +13,7 @@ import a from "./seasons/games-2024.json?raw";
 import b from "./seasons/games-2025.json?raw";
 import c from "./seasons/games-2026.json?raw";
 import "./weekly.css";
+import { Kickoff, TeamWeather } from "./Weather.jsx";
 
 const archive = [a, b, c].flatMap((raw, i) =>
   JSON.parse(raw).map((g) => ({ ...g, year: 2024 + i })),
@@ -445,6 +446,7 @@ export default function Matchups({
               {!game.scores && week === 18 ? " · Tentative kickoff" : ""}
             </small>
           </section>
+          <Kickoff game={game} />
           <div>
             <h3>Offense vs. defense</h3>
             <small>
@@ -485,6 +487,7 @@ export default function Matchups({
             </details>
           )}
           <Players key={week + game.away} {...{ season, game, openPlayer }} />
+          <TeamWeather key={year} game={game} />
           <section className="meetings">
             <div className="row">
               <h3>Head-to-head since 2024</h3>

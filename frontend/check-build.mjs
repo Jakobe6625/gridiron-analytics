@@ -22,6 +22,8 @@ assert.ok(
 );
 for (const path of [
   ...assets,
+  "kickoff.json",
+  "weather-history.json",
   "favicon.svg",
   "404.html",
   "profiles/index.json",

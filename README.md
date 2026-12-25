@@ -425,3 +425,55 @@ schedules with local player logs. The NFL refresh workflow regenerates
 2026 schedule and falls back to the bundled archive. For offline regression
 tests, run `python -m pytest test_weekly.py` and
 `node --test frontend/weekly.test.mjs`.
+
+### Weather in Matchups and Profiles
+
+Open Matchups and choose a scheduled game. The forecast shows temperature,
+wind, gusts, precipitation probability and the forecast condition near
+kickoff. Open a player name to compare recorded performances by weather.
+The projection and accuracy models receive no weather inputs.
+
+#### Forecast feed
+
+- Run `python kickoff_weather.py` with Python 3.13 and the project requirements.
+  The independent Refresh kickoff forecasts action runs every three hours on
+  main. It only publishes `frontend/public/kickoff.json`. The browser loads
+  that snapshot and checks the latest main copy every 15 minutes.
+- [Open-Meteo](https://open-meteo.com/en/docs) provides the weather data
+  under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Values are selected by hour, converted to US units and rounded for display.
+  The [free API](https://open-meteo.com/en/pricing) requires no key for
+  noncommercial use. Review licensing before commercial deployment.
+- The venue dictionary uses approximate field coordinates and roof type.
+  Match by venue name to accommodate neutral sites. Update `venues.json`
+  for new stadiums or name changes. Outdoor conditions for a retractable roof
+  with no status are labeled separately. Covered games skip the request.
+- The schedule uses Eastern time. Convert to UTC with daylight-saving rules,
+  then use the nearest forecast hour for temperature, wind and weather code.
+  Gusts and precipitation probability use the hour containing kickoff.
+  Scheduled games within 14 days qualify. The game key includes both teams,
+  date, time and venue. A change invalidates the old forecast. Suppress
+  forecasts over 12 hours old and at kickoff. Preserve matching cached
+  records during partial outages. A total outage fails the action without
+  overwriting the cache. Weather watch thresholds are descriptive UI rules.
+
+#### Historical splits
+
+- Run `python weather_history.py 2024 2025 2026` after ingestion and the
+  weekly schedule export. The regular NFL refresh rebuilds 2026. This uses
+  nflverse game reports, team logs and play-by-play weather descriptions,
+  independently of the forecast feed. No archived forecast is reconstructed.
+- Team splits include earlier regular-season and playoff games through the
+  selected matchup's previous week. Player splits use recorded appearances
+  in the selected phase across 2024–2026 or a single selected season.
+  Percentages use summed attempts. Rush share uses carries divided by
+  carries plus pass attempts. Net passing includes sack losses.
+- Covered includes dome and closed roof records. Outdoor includes open roofs.
+  The export excludes conflicting roof records and 2025 regular-season
+  neutral games with unreliable venue labels. Missing weather observations
+  do not qualify for condition-specific rows. Rain and snow use explicit
+  reports only, so these are incomplete samples. Snow includes flurries,
+  sleet and wintry mix. Groups overlap and samples below five are flagged.
+  Differences can reflect opponent strength, playing time and other factors.
+- Run `python -m pytest test_weather.py` and
+  `node --test frontend/weather.test.mjs` offline.
