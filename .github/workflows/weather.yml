@@ -1,0 +1,39 @@
+name: Refresh kickoff forecasts
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/weather.yml", "kickoff_weather.py", "venues.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kickoff-weather
+  cancel-in-progress: false
+
+jobs:
+  forecasts:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Fetch Open-Meteo forecast snapshot
+        run: python kickoff_weather.py
+      - name: Publish only the weather cache
+        run: |
+          git add frontend/public/kickoff.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh kickoff forecasts"
+          git pull --rebase origin main
+          git push origin HEAD:main

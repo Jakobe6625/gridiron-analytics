@@ -218,6 +218,9 @@ function History({ p, ...props }) {
     <Pending resource={archive} what="game history" />
   );
 }
+const PlayerWeather = React.lazy(() =>
+  import("./Weather.jsx").then((m) => ({ default: m.PlayerWeather })),
+);
 function Detail({ p, logs, Logo, names, colors, initial, dashboard }) {
   const [cat, setCat] = useState(initial?.cat || bestCategory(p, logs));
   const [phase, setPhase] = useState(initial?.phase || "REG");
@@ -394,6 +397,18 @@ function Detail({ p, logs, Logo, names, colors, initial, dashboard }) {
                 initial?.year === selected.year ? initial.cutoff : null
               }
             />
+          )}
+          {seasons.some((s) => s.year >= 2024) && (
+            <React.Suspense fallback={<p>Loading weather history…</p>}>
+              <PlayerWeather
+                key={selected.year}
+                seasons={seasons}
+                cat={cat}
+                labels={labels}
+                phase={phase}
+                year={selected.year}
+              />
+            </React.Suspense>
           )}
           <div className="historyGrid">
             <section>
