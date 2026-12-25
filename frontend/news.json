@@ -1,6 +1,48 @@
 {
   "stories": [
     {
+      "headline": "Zach Ertz gets no targets, denied shot at Eagles record in likely home finale",
+      "href": "https://www.espn.com/nfl/story/_/id/50877228/zach-ertz-gets-no-targets-stays-one-catch-shy-eagles-mark",
+      "published": 1798180687000,
+      "image": "https://a.espncdn.com/photo/2026/1225/r1764071_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Houston Texans vs. Philadelphia Eagles: Game Highlights",
+      "href": "https://www.espn.com/video/clip/_/id/50876954/game-highlights",
+      "published": 1798178166000,
+      "image": null
+    },
+    {
+      "headline": "Texans score late to beat Eagles in sloppy Christmas Eve game",
+      "href": "https://www.espn.com/nfl/story/_/id/50874851/2026-nfl-philadelphia-eagles-houston-texans-christmas-eve",
+      "published": 1798176587000,
+      "image": "https://a.espncdn.com/photo/2026/1225/r1764067_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Week 16 NFL highlights: Best plays, moments, touchdowns, more",
+      "href": "https://www.espn.com/nfl/story/_/id/50876017/week-16-highlights-best-plays-touchdowns-2026",
+      "published": 1798174303000,
+      "image": "https://a.espncdn.com/photo/2026/1225/r1764041_608x342_16-9.jpg"
+    },
+    {
+      "headline": "NFL Week 16 uniforms: Bears debut Rivalries, Vikings rock 'Winter Warrior' look",
+      "href": "https://www.espn.com/nfl/story/_/id/50860890/nfl-week-16-uniforms",
+      "published": 1798167859000,
+      "image": "https://a.espncdn.com/photo/2026/1224/r1763992_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Eagles LB Jeremiah Trotter Jr. carted off with knee injury, ruled out vs. Texans",
+      "href": "https://www.espn.com/nfl/story/_/id/50876393/eagles-lb-jeremiah-trotter-carted-knee-injury-vs-texans",
+      "published": 1798166911000,
+      "image": "https://a.espncdn.com/photo/2026/1225/r1764046_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Lions' Amon-Ra St. Brown hopes to play through broken rib against Giants",
+      "href": "https://www.espn.com/nfl/story/_/id/50875230/lions-amon-ra-st-brown-hopes-play-broken-rib-vs-giants",
+      "published": 1798162530000,
+      "image": null
+    },
+    {
       "headline": "Cold weather, bold fashion: Will Anderson Jr. leads NFL Week 16 arrivals",
       "href": "https://www.espn.com/nfl/story/_/id/50875482/nfl-fashion-arrivals-week-16",
       "published": 1798156747000,
@@ -25,41 +67,11 @@
       "image": "https://a.espncdn.com/photo/2026/1222/r1763457_600x400_3-2.jpg"
     },
     {
-      "headline": "Lions' Amon-Ra St. Brown hopes to play through broken rib against Giants",
-      "href": "https://www.espn.com/nfl/story/_/id/50875230/lions-amon-ra-st-brown-hopes-play-broken-rib-vs-giants",
-      "published": 1798152110000,
-      "image": null
-    },
-    {
       "headline": "Charbonnet out for Seahawks vs. Rams; Wilson set to lead backfield",
       "href": "https://www.espn.com/nfl/story/_/id/50875170/seahawks-rule-charbonnet-jobe-christmas-game-rams",
       "published": 1798150641000,
       "image": "https://a.espncdn.com/photo/2026/1224/r1764008_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Sources: Broncos' Alex Singleton has ankle procedure, targets playoff return",
-      "href": "https://www.espn.com/nfl/story/_/id/50874973/sources-broncos-alex-singleton-ankle-playoffs",
-      "published": 1798148305000,
-      "image": "https://a.espncdn.com/photo/2025/1215/r1589522_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Bengals' Chase Brown (ankle) questionable but trending toward playing vs. Colts",
-      "href": "https://www.espn.com/nfl/story/_/id/50874917/bengals-rb-chase-brown-ankle-questionable-vs-colts",
-      "published": 1798147479000,
-      "image": "https://a.espncdn.com/photo/2026/1214/r1759929_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "NFL Week 16 uniforms: Bears debut Rivalries, Vikings rock 'Winter Warrior' look",
-      "href": "https://www.espn.com/nfl/story/_/id/50860890/nfl-week-16-uniforms",
-      "published": 1798146640000,
-      "image": "https://a.espncdn.com/photo/2026/1224/r1763992_608x342_16-9.jpg"
-    },
-    {
-      "headline": "'You only get one brain': Lawrence details importance of reporting concussions",
-      "href": "https://www.espn.com/video/clip/_/id/50874908/lawrence-details-importance-reporting-concussions",
-      "published": 1798145166000,
-      "image": null
     }
   ],
-  "checked": 1798158287110
+  "checked": 1798181719949
 }
