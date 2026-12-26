@@ -1,119 +1,113 @@
 {
   "stories": [
     {
+      "headline": "McVay takes blame for ill-fated QB sneak as Rams' playoff odds fall",
+      "href": "https://www.espn.com/nfl/story/_/id/50882495/rams-sean-mcvay-takes-blame-ill-fated-qb-sneak-loss",
+      "published": 1798265738000,
+      "image": "https://a.espncdn.com/photo/2026/1226/r1764257_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Seahawks gift coal to Rams, troll rivals multiple times after Christmas win",
+      "href": "https://www.espn.com/nfl/story/_/id/50882069/seahawks-troll-rams-christmas",
+      "published": 1798264956000,
+      "image": "https://a.espncdn.com/photo/2026/1226/r1764246_608x342_16-9.jpg"
+    },
+    {
+      "headline": "JSN's performance helps lift Seahawks to win, hurting Rams' playoff hopes",
+      "href": "https://www.espn.com/nfl/story/_/id/50882023/rams-seahawks-christmas-playoffs-darnold-jsn-stafford",
+      "published": 1798264423000,
+      "image": "https://a.espncdn.com/photo/2026/1226/r1764247_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Jaxon Smith-Njigba's pace to break NFL receiving record: First WR to 2,000 yards?",
+      "href": "https://www.espn.com/nfl/story/_/id/50646627/receiving-record-jaxon-smith-njigba-calvin-johnson",
+      "published": 1798259943000,
+      "image": "https://a.espncdn.com/photo/2026/1214/r1759739_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Seahawks take down Rams to secure third straight 10-win season",
+      "href": "https://www.espn.com/video/clip/_/id/50882037/seahawks-take-rams-secure-third-straight-10-win-season",
+      "published": 1798259800000,
+      "image": null
+    },
+    {
+      "headline": "Week 16 NFL highlights: Best plays, moments, touchdowns, more",
+      "href": "https://www.espn.com/nfl/story/_/id/50876017/week-16-highlights-best-plays-touchdowns-2026",
+      "published": 1798259692000,
+      "image": "https://a.espncdn.com/photo/2026/1226/r1764245_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Bills' DJ Moore returns from injury scare to catch game-winning TD",
+      "href": "https://www.espn.com/nfl/story/_/id/50881668/bills-wr-dj-moore-returns-injury-scare-catch-key-td",
+      "published": 1798257474000,
+      "image": "https://a.espncdn.com/photo/2026/1226/r1764231_600x400_3-2.jpg"
+    },
+    {
+      "headline": "NFL Week 16 preview: Picks, predictions, schedule, betting odds, fantasy tips",
+      "href": "https://www.espn.com/nfl/story/_/id/50849746/week-16-picks-predictions-schedule-fantasy-odds-2026",
+      "published": 1798256308000,
+      "image": "https://a.espncdn.com/photo/2026/1222/r1763286_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Live tracking 2026 NFL playoff picture in Week 16: Bracket, seeds, draft order",
+      "href": "https://www.espn.com/espn/feature/story/_/id/50725352/2026-nfl-playoff-live-bracket-projections-seed-chances",
+      "published": 1798255326000,
+      "image": "https://a.espncdn.com/photo/2026/1217/nfl_playoffprobabilities_tt_1296x729.jpg"
+    },
+    {
+      "headline": "Bills clear path to No. 1 seed with thrilling win over Broncos",
+      "href": "https://www.espn.com/nfl/story/_/id/50880329/broncos-bills-christmas-day-afc-top-seed",
+      "published": 1798255201000,
+      "image": "https://a.espncdn.com/photo/2026/1226/r1764200_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Broncos' Pat Bryant owns late fumble, Bo Nix expresses faith in WR",
+      "href": "https://www.espn.com/nfl/story/_/id/50881598/broncos-bryant-owns-late-fumble-nix-expresses-faith-wr",
+      "published": 1798254896000,
+      "image": "https://a.espncdn.com/photo/2026/1226/r1764227_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Packers not happy with calls, mistakes after loss to Bears",
+      "href": "https://www.espn.com/nfl/story/_/id/50880864/packers-bears-referees-calls-xavier-mckinney",
+      "published": 1798251689000,
+      "image": "https://a.espncdn.com/photo/2026/1226/r1764198_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "NFL Week 16 uniforms: Bears debut Rivalries, Vikings rock 'Winter Warrior' look",
+      "href": "https://www.espn.com/nfl/story/_/id/50860890/nfl-week-16-uniforms",
+      "published": 1798250315000,
+      "image": "https://a.espncdn.com/photo/2026/1224/r1763992_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Tracking Ann Michael Maye's 'Bakemas' recipes",
+      "href": "https://www.espn.com/nfl/story/_/id/50664996/ann-michael-maye-drake-maye-bakemas",
+      "published": 1798249992000,
+      "image": "https://a.espncdn.com/photo/2026/1202/r1754515_944x531_16-9.png"
+    },
+    {
       "headline": "Packers' Zaire Franklin adamant he did not try to injure Kyle Monangai",
       "href": "https://www.espn.com/nfl/story/_/id/50880467/packers-franklin-adamant-did-not-try-injure-monangai",
-      "published": 1798244244000,
+      "published": 1798248199000,
       "image": "https://a.espncdn.com/photo/2026/1225/r1764190_600x400_3-2.jpg"
     },
     {
-      "headline": "Schottenheimer: Cowboys' scout team cards found, not game plan",
-      "href": "https://www.espn.com/nfl/story/_/id/50880331/schottenheimer-cowboys-scout-team-cards-found-not-game-plan",
-      "published": 1798243790000,
-      "image": "https://a.espncdn.com/photo/2016/0210/r53349_600x400_3-2.jpg"
+      "headline": "Fantasy football Week 16 inactives: Who is playing, who is out for Saturday's games",
+      "href": "https://www.espn.com/fantasy/football/story/_/page/FFSundayInactives-50858086/fantasy-football-injuries-nfl-week-16-inactive-active",
+      "published": 1798247898000,
+      "image": "https://a.espncdn.com/photo/2026/1225/r1764078_576x324_16-9.jpg"
     },
     {
-      "headline": "Bears center Logan Jones draws praise after first NFL start",
-      "href": "https://www.espn.com/nfl/story/_/id/50879280/bears-center-jones-replaces-bradbury-makes-first-nfl-start",
-      "published": 1798243780000,
-      "image": "https://a.espncdn.com/photo/2026/0720/r1691846_600x400_3-2.jpg"
+      "headline": "Buffalo Bills vs. Denver Broncos Game Highlights",
+      "href": "https://www.espn.com/video/clip/_/id/50881136/buffalo-bills-vs-denver-broncos-game-highlights",
+      "published": 1798247499000,
+      "image": null
     },
     {
       "headline": "Cold weather, bold fashion: Micah Parsons leads NFL Week 16 arrivals",
       "href": "https://www.espn.com/nfl/story/_/id/50875482/nfl-fashion-arrivals-week-16",
       "published": 1798241984000,
       "image": "https://a.espncdn.com/photo/2026/1225/r1764100_1296x729_16-9.png"
-    },
-    {
-      "headline": "Seahawks elevate RB Joe Mixon off practice squad to play vs. Rams",
-      "href": "https://www.espn.com/nfl/story/_/id/50880005/seahawks-elevate-mixon-practice-squad-play-vs-rams",
-      "published": 1798238887000,
-      "image": "https://a.espncdn.com/photo/2025/1120/r1578281_600x400_3-2.jpg"
-    },
-    {
-      "headline": "Zaire Franklin defends himself after Kyle Monangai's injury",
-      "href": "https://www.espn.com/video/clip/_/id/50880246/zaire-franklin-defends-kyle-monangai-injury",
-      "published": 1798238835000,
-      "image": null
-    },
-    {
-      "headline": "Live tracking 2026 NFL playoff picture in Week 16: Bracket, seeds, draft order",
-      "href": "https://www.espn.com/espn/feature/story/_/id/50725352/2026-nfl-playoff-live-bracket-projections-seed-chances",
-      "published": 1798238401000,
-      "image": "https://a.espncdn.com/photo/2026/1217/nfl_playoffprobabilities_tt_1296x729.jpg"
-    },
-    {
-      "headline": "Bears clinch playoff berth with wild win over Packers",
-      "href": "https://www.espn.com/nfl/story/_/id/50878714/bears-caleb-williams-packers-jordan-love",
-      "published": 1798237987000,
-      "image": "https://a.espncdn.com/photo/2026/1225/r1764148_2_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Receivers Evans, Samuel among four 49ers ruled out Sunday",
-      "href": "https://www.espn.com/nfl/story/_/id/50879937/receivers-evans-samuel-four-49ers-ruled-sunday",
-      "published": 1798236111000,
-      "image": "https://a.espncdn.com/photo/2026/1218/r1761725_600x400_3-2.jpg"
-    },
-    {
-      "headline": "Week 16 NFL highlights: Best plays, moments, touchdowns, more",
-      "href": "https://www.espn.com/nfl/story/_/id/50876017/week-16-highlights-best-plays-touchdowns-2026",
-      "published": 1798235723000,
-      "image": "https://a.espncdn.com/photo/2026/1225/r1764122_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Browns RB Judkins to return from 2-game absence vs. Ravens",
-      "href": "https://www.espn.com/nfl/story/_/id/50879760/browns-rb-judkins-return-2-game-absence-vs-ravens",
-      "published": 1798234905000,
-      "image": "https://a.espncdn.com/photo/2025/1217/r1590393_600x400_3-2.jpg"
-    },
-    {
-      "headline": "Green Bay Packers vs. Chicago Bears Game Highlights",
-      "href": "https://www.espn.com/video/clip/_/id/50879793/green-bay-packers-vs-chicago-bears-game-highlights",
-      "published": 1798233619000,
-      "image": null
-    },
-    {
-      "headline": "Falcons without star RB Bijan Robinson, WR Drake London vs. Buccaneers",
-      "href": "https://www.espn.com/nfl/story/_/id/50879618/falcons-star-rb-robinson-wr-london-vs-buccaneers",
-      "published": 1798233544000,
-      "image": "https://a.espncdn.com/photo/2026/0804/r1697518_2_600x400_3-2.jpg"
-    },
-    {
-      "headline": "Ravens sack leader Green ruled out vs. Browns with foot injury",
-      "href": "https://www.espn.com/nfl/story/_/id/50879594/ravens-sack-leader-green-ruled-vs-browns-foot-injury",
-      "published": 1798232911000,
-      "image": "https://a.espncdn.com/photo/2026/1209/r1757946_600x400_3-2.jpg"
-    },
-    {
-      "headline": "Titans rookie WR Carnell Tate ruled out vs. Raiders with ankle injury",
-      "href": "https://www.espn.com/nfl/story/_/id/50879568/titans-rookie-wr-carnell-tate-ruled-ankle-injury",
-      "published": 1798232167000,
-      "image": "https://a.espncdn.com/photo/2026/1122/r1749754_600x400_3-2.jpg"
-    },
-    {
-      "headline": "Cardinals RB Jeremiyah Love to play, will be on snap count vs. Saints",
-      "href": "https://www.espn.com/nfl/story/_/id/50879364/cardinals-rb-jeremiyah-love-play-play-count",
-      "published": 1798229912000,
-      "image": "https://a.espncdn.com/photo/2026/0907/r1712808_600x400_3-2.jpg"
-    },
-    {
-      "headline": "Packers' Micah Parsons in Grinch mode for Bears game, affirms anti-Santa stance",
-      "href": "https://www.espn.com/nfl/story/_/id/50878816/packers-micah-parsons-goes-grinch-reaffirms-anti-santa",
-      "published": 1798222811000,
-      "image": "https://a.espncdn.com/photo/2026/1028/r1737483_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Micah Parsons arrives as the Grinch to pivotal Packers' matchup in Chicago",
-      "href": "https://www.espn.com/video/clip/_/id/50878745/micah-parsons-arrives-grinch-pivotal-packers-matchup-chicago",
-      "published": 1798217367000,
-      "image": null
-    },
-    {
-      "headline": "'First Take' crew criticizes Sirianni after Ertz doesn't get Eagles' record",
-      "href": "https://www.espn.com/video/clip/_/id/50878577/first-take-crew-criticizes-sirianni-ertz-get-eagles-record",
-      "published": 1798214510000,
-      "image": null
     }
   ],
-  "checked": 1798244311975
+  "checked": 1798266037200
 }
