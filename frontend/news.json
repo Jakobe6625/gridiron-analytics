@@ -1,9 +1,51 @@
 {
   "stories": [
     {
+      "headline": "2026 NFL playoff picture: Chances to make it, risers and fallers in Week 16",
+      "href": "https://www.espn.com/nfl/story/_/id/49745176/2026-nfl-playoff-predictions-afc-nfc-odds-super-bowl",
+      "published": 1798291439000,
+      "image": "https://a.espncdn.com/photo/2026/0806/nfl_probs_v1_1296x729.jpg"
+    },
+    {
+      "headline": "2027 NFL draft order projections for Round 1, chances for top pick in Week 16",
+      "href": "https://www.espn.com/nfl/draft2027/story/_/id/49794361/2027-nfl-draft-order-projections-first-round-picks",
+      "published": 1798291213000,
+      "image": "https://a.espncdn.com/photo/2026/0601/r1666608_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Live tracking 2026 NFL playoff picture in Week 16: Bracket, seeds, draft order",
+      "href": "https://www.espn.com/espn/feature/story/_/id/50725352/2026-nfl-playoff-live-bracket-projections-seed-chances",
+      "published": 1798291146000,
+      "image": "https://a.espncdn.com/photo/2026/1217/nfl_playoffprobabilities_tt_1296x729.jpg"
+    },
+    {
+      "headline": "Smith-Njigba keeps pace for single-season receiving record with 121 yards",
+      "href": "https://www.espn.com/nfl/story/_/id/50882736/jsn-torches-all-pro-mcduffie-keeps-pace-all-record",
+      "published": 1798290119000,
+      "image": "https://a.espncdn.com/photo/2026/1226/r1764262_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Fantasy football flex and superflex rankings for Week 16",
+      "href": "https://www.espn.com/fantasy/football/story/_/id/50850544/fantasy-football-superflex-rankings-2026-qb-rb-wr-te",
+      "published": 1798287348000,
+      "image": "https://a.espncdn.com/photo/2026/1127/r1752092_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Titans' Anthony Hill Jr. having impressive rookie campaign",
+      "href": "https://www.espn.com/nfl/story/_/id/50866874/titans-anthony-hill-impressive-rookie-season-2026",
+      "published": 1798282813000,
+      "image": "https://a.espncdn.com/photo/2026/1223/r1763616_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Nakobe Dean on the state of the Raiders' defense, his health in 2026",
+      "href": "https://www.espn.com/nfl/story/_/id/50871065/las-vegas-raiders-nakobe-dean-leader-defense",
+      "published": 1798282803000,
+      "image": "https://a.espncdn.com/photo/2026/1224/r1763844_608x342_16-9.jpg"
+    },
+    {
       "headline": "McVay takes blame for ill-fated QB sneak as Rams' playoff odds fall",
       "href": "https://www.espn.com/nfl/story/_/id/50882495/rams-sean-mcvay-takes-blame-ill-fated-qb-sneak-loss",
-      "published": 1798265738000,
+      "published": 1798269981000,
       "image": "https://a.espncdn.com/photo/2026/1226/r1764257_600x400_3-2.jpg"
     },
     {
@@ -49,28 +91,10 @@
       "image": "https://a.espncdn.com/photo/2026/1222/r1763286_608x342_16-9.jpg"
     },
     {
-      "headline": "Live tracking 2026 NFL playoff picture in Week 16: Bracket, seeds, draft order",
-      "href": "https://www.espn.com/espn/feature/story/_/id/50725352/2026-nfl-playoff-live-bracket-projections-seed-chances",
-      "published": 1798255326000,
-      "image": "https://a.espncdn.com/photo/2026/1217/nfl_playoffprobabilities_tt_1296x729.jpg"
-    },
-    {
-      "headline": "Bills clear path to No. 1 seed with thrilling win over Broncos",
-      "href": "https://www.espn.com/nfl/story/_/id/50880329/broncos-bills-christmas-day-afc-top-seed",
-      "published": 1798255201000,
-      "image": "https://a.espncdn.com/photo/2026/1226/r1764200_1296x729_16-9.jpg"
-    },
-    {
       "headline": "Broncos' Pat Bryant owns late fumble, Bo Nix expresses faith in WR",
       "href": "https://www.espn.com/nfl/story/_/id/50881598/broncos-bryant-owns-late-fumble-nix-expresses-faith-wr",
       "published": 1798254896000,
       "image": "https://a.espncdn.com/photo/2026/1226/r1764227_600x400_3-2.jpg"
-    },
-    {
-      "headline": "Packers not happy with calls, mistakes after loss to Bears",
-      "href": "https://www.espn.com/nfl/story/_/id/50880864/packers-bears-referees-calls-xavier-mckinney",
-      "published": 1798251689000,
-      "image": "https://a.espncdn.com/photo/2026/1226/r1764198_1296x729_16-9.jpg"
     },
     {
       "headline": "NFL Week 16 uniforms: Bears debut Rivalries, Vikings rock 'Winter Warrior' look",
@@ -85,29 +109,11 @@
       "image": "https://a.espncdn.com/photo/2026/1202/r1754515_944x531_16-9.png"
     },
     {
-      "headline": "Packers' Zaire Franklin adamant he did not try to injure Kyle Monangai",
-      "href": "https://www.espn.com/nfl/story/_/id/50880467/packers-franklin-adamant-did-not-try-injure-monangai",
-      "published": 1798248199000,
-      "image": "https://a.espncdn.com/photo/2026/1225/r1764190_600x400_3-2.jpg"
-    },
-    {
       "headline": "Fantasy football Week 16 inactives: Who is playing, who is out for Saturday's games",
       "href": "https://www.espn.com/fantasy/football/story/_/page/FFSundayInactives-50858086/fantasy-football-injuries-nfl-week-16-inactive-active",
       "published": 1798247898000,
       "image": "https://a.espncdn.com/photo/2026/1225/r1764078_576x324_16-9.jpg"
-    },
-    {
-      "headline": "Buffalo Bills vs. Denver Broncos Game Highlights",
-      "href": "https://www.espn.com/video/clip/_/id/50881136/buffalo-bills-vs-denver-broncos-game-highlights",
-      "published": 1798247499000,
-      "image": null
-    },
-    {
-      "headline": "Cold weather, bold fashion: Micah Parsons leads NFL Week 16 arrivals",
-      "href": "https://www.espn.com/nfl/story/_/id/50875482/nfl-fashion-arrivals-week-16",
-      "published": 1798241984000,
-      "image": "https://a.espncdn.com/photo/2026/1225/r1764100_1296x729_16-9.png"
     }
   ],
-  "checked": 1798266037200
+  "checked": 1798292040906
 }
