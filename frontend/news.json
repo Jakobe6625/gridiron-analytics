@@ -1,28 +1,100 @@
 {
   "stories": [
     {
-      "headline": "Cardinals RB Jeremiyah Love to play, will be on snap count vs. Saints",
-      "href": "https://www.espn.com/nfl/story/_/id/50879364/cardinals-rb-jeremiyah-love-play-play-count",
-      "published": 1798228925000,
-      "image": "https://a.espncdn.com/photo/2026/0907/r1712808_600x400_3-2.jpg"
+      "headline": "Packers' Zaire Franklin adamant he did not try to injure Kyle Monangai",
+      "href": "https://www.espn.com/nfl/story/_/id/50880467/packers-franklin-adamant-did-not-try-injure-monangai",
+      "published": 1798244244000,
+      "image": "https://a.espncdn.com/photo/2026/1225/r1764190_600x400_3-2.jpg"
     },
     {
-      "headline": "Bears center Jones replaces Bradbury, makes first NFL start",
+      "headline": "Schottenheimer: Cowboys' scout team cards found, not game plan",
+      "href": "https://www.espn.com/nfl/story/_/id/50880331/schottenheimer-cowboys-scout-team-cards-found-not-game-plan",
+      "published": 1798243790000,
+      "image": "https://a.espncdn.com/photo/2016/0210/r53349_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Bears center Logan Jones draws praise after first NFL start",
       "href": "https://www.espn.com/nfl/story/_/id/50879280/bears-center-jones-replaces-bradbury-makes-first-nfl-start",
-      "published": 1798228830000,
+      "published": 1798243780000,
       "image": "https://a.espncdn.com/photo/2026/0720/r1691846_600x400_3-2.jpg"
     },
     {
       "headline": "Cold weather, bold fashion: Micah Parsons leads NFL Week 16 arrivals",
       "href": "https://www.espn.com/nfl/story/_/id/50875482/nfl-fashion-arrivals-week-16",
-      "published": 1798226077000,
+      "published": 1798241984000,
       "image": "https://a.espncdn.com/photo/2026/1225/r1764100_1296x729_16-9.png"
+    },
+    {
+      "headline": "Seahawks elevate RB Joe Mixon off practice squad to play vs. Rams",
+      "href": "https://www.espn.com/nfl/story/_/id/50880005/seahawks-elevate-mixon-practice-squad-play-vs-rams",
+      "published": 1798238887000,
+      "image": "https://a.espncdn.com/photo/2025/1120/r1578281_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Zaire Franklin defends himself after Kyle Monangai's injury",
+      "href": "https://www.espn.com/video/clip/_/id/50880246/zaire-franklin-defends-kyle-monangai-injury",
+      "published": 1798238835000,
+      "image": null
+    },
+    {
+      "headline": "Live tracking 2026 NFL playoff picture in Week 16: Bracket, seeds, draft order",
+      "href": "https://www.espn.com/espn/feature/story/_/id/50725352/2026-nfl-playoff-live-bracket-projections-seed-chances",
+      "published": 1798238401000,
+      "image": "https://a.espncdn.com/photo/2026/1217/nfl_playoffprobabilities_tt_1296x729.jpg"
+    },
+    {
+      "headline": "Bears clinch playoff berth with wild win over Packers",
+      "href": "https://www.espn.com/nfl/story/_/id/50878714/bears-caleb-williams-packers-jordan-love",
+      "published": 1798237987000,
+      "image": "https://a.espncdn.com/photo/2026/1225/r1764148_2_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Receivers Evans, Samuel among four 49ers ruled out Sunday",
+      "href": "https://www.espn.com/nfl/story/_/id/50879937/receivers-evans-samuel-four-49ers-ruled-sunday",
+      "published": 1798236111000,
+      "image": "https://a.espncdn.com/photo/2026/1218/r1761725_600x400_3-2.jpg"
     },
     {
       "headline": "Week 16 NFL highlights: Best plays, moments, touchdowns, more",
       "href": "https://www.espn.com/nfl/story/_/id/50876017/week-16-highlights-best-plays-touchdowns-2026",
-      "published": 1798223730000,
+      "published": 1798235723000,
       "image": "https://a.espncdn.com/photo/2026/1225/r1764122_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Browns RB Judkins to return from 2-game absence vs. Ravens",
+      "href": "https://www.espn.com/nfl/story/_/id/50879760/browns-rb-judkins-return-2-game-absence-vs-ravens",
+      "published": 1798234905000,
+      "image": "https://a.espncdn.com/photo/2025/1217/r1590393_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Green Bay Packers vs. Chicago Bears Game Highlights",
+      "href": "https://www.espn.com/video/clip/_/id/50879793/green-bay-packers-vs-chicago-bears-game-highlights",
+      "published": 1798233619000,
+      "image": null
+    },
+    {
+      "headline": "Falcons without star RB Bijan Robinson, WR Drake London vs. Buccaneers",
+      "href": "https://www.espn.com/nfl/story/_/id/50879618/falcons-star-rb-robinson-wr-london-vs-buccaneers",
+      "published": 1798233544000,
+      "image": "https://a.espncdn.com/photo/2026/0804/r1697518_2_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Ravens sack leader Green ruled out vs. Browns with foot injury",
+      "href": "https://www.espn.com/nfl/story/_/id/50879594/ravens-sack-leader-green-ruled-vs-browns-foot-injury",
+      "published": 1798232911000,
+      "image": "https://a.espncdn.com/photo/2026/1209/r1757946_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Titans rookie WR Carnell Tate ruled out vs. Raiders with ankle injury",
+      "href": "https://www.espn.com/nfl/story/_/id/50879568/titans-rookie-wr-carnell-tate-ruled-ankle-injury",
+      "published": 1798232167000,
+      "image": "https://a.espncdn.com/photo/2026/1122/r1749754_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Cardinals RB Jeremiyah Love to play, will be on snap count vs. Saints",
+      "href": "https://www.espn.com/nfl/story/_/id/50879364/cardinals-rb-jeremiyah-love-play-play-count",
+      "published": 1798229912000,
+      "image": "https://a.espncdn.com/photo/2026/0907/r1712808_600x400_3-2.jpg"
     },
     {
       "headline": "Packers' Micah Parsons in Grinch mode for Bears game, affirms anti-Santa stance",
@@ -37,89 +109,11 @@
       "image": null
     },
     {
-      "headline": "Fantasy football Week 16 inactives: Who is playing, who is out for Friday's games",
-      "href": "https://www.espn.com/fantasy/football/story/_/page/FFSundayInactives-50858086/fantasy-football-injuries-nfl-week-16-inactive-active",
-      "published": 1798216543000,
-      "image": "https://a.espncdn.com/photo/2026/1224/r1764014_1296x729_16-9.jpg"
-    },
-    {
       "headline": "'First Take' crew criticizes Sirianni after Ertz doesn't get Eagles' record",
       "href": "https://www.espn.com/video/clip/_/id/50878577/first-take-crew-criticizes-sirianni-ertz-get-eagles-record",
       "published": 1798214510000,
       "image": null
-    },
-    {
-      "headline": "Why Tannenbaum, Whitner expect Chiefs to be one-and-done in playoffs",
-      "href": "https://www.espn.com/video/clip/_/id/50878404/why-tannenbaum-whitner-expect-chiefs-one-done-playoffs",
-      "published": 1798210622000,
-      "image": null
-    },
-    {
-      "headline": "Texans snap 3-game skid on Stroud's late TD toss to ex-Buckeyes buddy Harrison",
-      "href": "https://www.espn.com/nfl/story/_/id/50877980/texans-snap-3-game-skid-stroud-late-td-toss-harrison",
-      "published": 1798207359000,
-      "image": "https://a.espncdn.com/photo/2026/1225/r1764076_600x400_3-2.jpg"
-    },
-    {
-      "headline": "Fantasy football rankings for Week 16: IDP",
-      "href": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50855235/nfl-fantasy-football-rankings-2026-idp",
-      "published": 1798206782000,
-      "image": "https://a.espncdn.com/photo/2026/1222/r1763127_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy football rankings for Week 16: Tight end",
-      "href": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50854954/nfl-fantasy-football-rankings-2026-te-tight-end",
-      "published": 1798206641000,
-      "image": "https://a.espncdn.com/photo/2026/1222/r1763123_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy football rankings for Week 16: Wide receiver",
-      "href": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50850471/nfl-fantasy-football-rankings-2026-wr-wide-receiver",
-      "published": 1798206593000,
-      "image": "https://a.espncdn.com/photo/2026/1221/r1762939_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy football rankings for Week 16: Running back",
-      "href": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50850321/nfl-fantasy-football-rankings-2026-rb-running-back",
-      "published": 1798206537000,
-      "image": "https://a.espncdn.com/photo/2026/1221/r1762929_2_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy football rankings for Week 16: Quarterback",
-      "href": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50850131/nfl-fantasy-football-rankings-2026-qb-quarterback",
-      "published": 1798206478000,
-      "image": "https://a.espncdn.com/photo/2026/1221/r1762922_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy football flex and superflex rankings for Week 16",
-      "href": "https://www.espn.com/fantasy/football/story/_/id/50850544/fantasy-football-superflex-rankings-2026-qb-rb-wr-te",
-      "published": 1798206255000,
-      "image": "https://a.espncdn.com/photo/2026/1127/r1752092_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy football rankings Week 16: PPR and superflex",
-      "href": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26main-49797082/fantasy-football-rankings-2026-qb-rb-wr-te-dst",
-      "published": 1798206182000,
-      "image": "https://a.espncdn.com/photo/2026/1222/r1763130_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy football rankings for Week 16: D/ST",
-      "href": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50855167/nfl-fantasy-football-rankings-2026-dst-defense",
-      "published": 1798206107000,
-      "image": "https://a.espncdn.com/photo/2026/1222/r1763126_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy football rankings for Week 16: Kicker",
-      "href": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50855070/nfl-fantasy-football-rankings-2026-k-kicker",
-      "published": 1798206052000,
-      "image": "https://a.espncdn.com/photo/2026/1222/r1763125_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy playbook: Week 16's lineup locks and projected scores for each game",
-      "href": "https://www.espn.com/fantasy/football/story/_/id/50857690/fantasy-playbook-projections-lineup-locks-week-16-shadow",
-      "published": 1798202696000,
-      "image": "https://a.espncdn.com/photo/2026/1224/r1763901_576x324_16-9.jpg"
     }
   ],
-  "checked": 1798229828366
+  "checked": 1798244311975
 }
