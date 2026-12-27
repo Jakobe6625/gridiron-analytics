@@ -1,209 +1,200 @@
 {
-  "2026-12-26|16:30|CIN|IND|Lucas Oil Stadium": {
-    "temp": 43.7,
-    "wind": 5.3,
-    "gust": 15.7,
-    "precip": 0,
-    "code": 3,
-    "kickoff": "2026-12-26T21:30:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
-  },
   "2026-12-27|13:00|CAR|PIT|Acrisure Stadium": {
-    "temp": 46.0,
-    "wind": 4.8,
-    "gust": 13.6,
+    "temp": 48.2,
+    "wind": 8.5,
+    "gust": 11.2,
+    "precip": 11,
+    "code": 3,
+    "kickoff": "2026-12-27T18:00:00+00:00",
+    "fetched": "2026-12-27T01:01:47+00:00"
+  },
+  "2026-12-27|13:00|CLE|BAL|M&T Bank Stadium": {
+    "temp": 45.6,
+    "wind": 3.5,
+    "gust": 6.3,
     "precip": 4,
     "code": 3,
     "kickoff": "2026-12-27T18:00:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
-  },
-  "2026-12-27|13:00|CLE|BAL|M&T Bank Stadium": {
-    "temp": 44.5,
-    "wind": 3.5,
-    "gust": 6.3,
-    "precip": 10,
-    "code": 3,
-    "kickoff": "2026-12-27T18:00:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2026-12-27|13:00|LAC|MIA|Hard Rock Stadium": {
-    "temp": 77.2,
-    "wind": 4.9,
-    "gust": 6.7,
-    "precip": 15,
-    "code": 2,
+    "temp": 79.6,
+    "wind": 6.0,
+    "gust": 8.7,
+    "precip": 14,
+    "code": 1,
     "kickoff": "2026-12-27T18:00:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2026-12-27|13:00|NE|NYJ|MetLife Stadium": {
-    "temp": 46.4,
+    "temp": 47.0,
     "wind": 4.7,
-    "gust": 7.8,
-    "precip": 3,
+    "gust": 8.7,
+    "precip": 2,
     "code": 3,
     "kickoff": "2026-12-27T18:00:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2026-12-27|13:00|TB|ATL|Mercedes-Benz Stadium": {
-    "temp": 39.8,
-    "wind": 5.9,
+    "temp": 43.0,
+    "wind": 10.4,
     "gust": 10.3,
-    "precip": 22,
-    "code": 61,
+    "precip": 8,
+    "code": 51,
     "kickoff": "2026-12-27T18:00:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2026-12-27|16:25|SF|KC|GEHA Field at Arrowhead Stadium": {
-    "temp": 46.0,
-    "wind": 3.0,
-    "gust": 3.1,
+    "temp": 46.9,
+    "wind": 3.1,
+    "gust": 4.0,
     "precip": 0,
-    "code": 1,
+    "code": 3,
     "kickoff": "2026-12-27T21:25:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2026-12-27|20:20|JAX|DAL|AT&T Stadium": {
-    "temp": 47.8,
+    "temp": 48.0,
     "wind": 4.2,
-    "gust": 6.9,
+    "gust": 5.1,
     "precip": 0,
     "code": 0,
     "kickoff": "2026-12-28T01:20:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2026-12-31|20:15|BAL|CIN|Paycor Stadium": {
-    "temp": 38.5,
-    "wind": 3.2,
+    "temp": 42.1,
+    "wind": 4.5,
     "gust": 13.6,
-    "precip": 4,
-    "code": 0,
+    "precip": 3,
+    "code": 3,
     "kickoff": "2027-01-01T01:15:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2027-01-02|16:30|WAS|JAX|EverBank Stadium": {
-    "temp": 65.9,
-    "wind": 1.1,
+    "temp": 67.9,
+    "wind": 2.3,
     "gust": 2.0,
     "precip": 0,
-    "code": 0,
+    "code": 1,
     "kickoff": "2027-01-02T21:30:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2027-01-03|13:00|BUF|MIA|Hard Rock Stadium": {
-    "temp": 74.6,
-    "wind": 14.1,
+    "temp": 72.5,
+    "wind": 11.3,
     "gust": 14.8,
     "precip": 5,
     "code": 3,
     "kickoff": "2027-01-03T18:00:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2027-01-03|13:00|IND|CLE|Huntington Bank Field": {
-    "temp": 42.0,
-    "wind": 9.0,
+    "temp": 39.9,
+    "wind": 6.5,
     "gust": 18.6,
-    "precip": 3,
+    "precip": 4,
     "code": 0,
     "kickoff": "2027-01-03T18:00:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2027-01-03|13:00|LA|TB|Raymond James Stadium": {
-    "temp": 71.2,
-    "wind": 13.2,
+    "temp": 70.4,
+    "wind": 11.7,
     "gust": 16.6,
-    "precip": 1,
-    "code": 2,
+    "precip": 0,
+    "code": 3,
     "kickoff": "2027-01-03T18:00:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2027-01-03|13:00|MIN|NYJ|MetLife Stadium": {
-    "temp": 38.4,
-    "wind": 6.3,
+    "temp": 39.3,
+    "wind": 8.0,
     "gust": 10.3,
+    "precip": 4,
+    "code": 0,
+    "kickoff": "2027-01-03T18:00:00+00:00",
+    "fetched": "2026-12-27T01:01:47+00:00"
+  },
+  "2027-01-03|13:00|NO|ATL|Mercedes-Benz Stadium": {
+    "temp": 48.5,
+    "wind": 12.9,
+    "gust": 23.3,
+    "precip": 4,
+    "code": 3,
+    "kickoff": "2027-01-03T18:00:00+00:00",
+    "fetched": "2026-12-27T01:01:47+00:00"
+  },
+  "2027-01-03|13:00|NYG|DAL|AT&T Stadium": {
+    "temp": 61.8,
+    "wind": 16.5,
+    "gust": 25.5,
+    "precip": 22,
+    "code": 0,
+    "kickoff": "2027-01-03T18:00:00+00:00",
+    "fetched": "2026-12-27T01:01:47+00:00"
+  },
+  "2027-01-03|13:00|PIT|TEN|Nissan Stadium": {
+    "temp": 56.6,
+    "wind": 8.1,
+    "gust": 21.7,
+    "precip": 9,
+    "code": 3,
+    "kickoff": "2027-01-03T18:00:00+00:00",
+    "fetched": "2026-12-27T01:01:47+00:00"
+  },
+  "2027-01-03|13:00|SEA|CAR|Bank of America Stadium": {
+    "temp": 44.3,
+    "wind": 8.9,
+    "gust": 12.3,
     "precip": 3,
     "code": 0,
     "kickoff": "2027-01-03T18:00:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
-  },
-  "2027-01-03|13:00|NO|ATL|Mercedes-Benz Stadium": {
-    "temp": 43.6,
-    "wind": 14.1,
-    "gust": 23.3,
-    "precip": 11,
-    "code": 3,
-    "kickoff": "2027-01-03T18:00:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
-  },
-  "2027-01-03|13:00|NYG|DAL|AT&T Stadium": {
-    "temp": 60.4,
-    "wind": 16.0,
-    "gust": 25.5,
-    "precip": 28,
-    "code": 0,
-    "kickoff": "2027-01-03T18:00:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
-  },
-  "2027-01-03|13:00|PIT|TEN|Nissan Stadium": {
-    "temp": 58.8,
-    "wind": 11.5,
-    "gust": 21.7,
-    "precip": 16,
-    "code": 3,
-    "kickoff": "2027-01-03T18:00:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
-  },
-  "2027-01-03|13:00|SEA|CAR|Bank of America Stadium": {
-    "temp": 43.2,
-    "wind": 8.7,
-    "gust": 12.3,
-    "precip": 5,
-    "code": 2,
-    "kickoff": "2027-01-03T18:00:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2027-01-03|16:05|LV|ARI|State Farm Stadium": {
-    "temp": 58.4,
-    "wind": 3.0,
+    "temp": 57.0,
+    "wind": 3.5,
     "gust": 1.6,
     "precip": 0,
     "code": 0,
     "kickoff": "2027-01-03T21:05:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2027-01-03|16:25|DET|CHI|Soldier Field": {
-    "temp": 43.0,
-    "wind": 8.1,
+    "temp": 42.9,
+    "wind": 9.4,
     "gust": 22.8,
     "precip": 16,
-    "code": 51,
+    "code": 2,
     "kickoff": "2027-01-03T21:25:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2027-01-03|16:25|PHI|SF|Levi's Stadium": {
-    "temp": 59.2,
-    "wind": 8.1,
+    "temp": 58.7,
+    "wind": 5.2,
     "gust": 16.6,
-    "precip": 31,
-    "code": 3,
+    "precip": 41,
+    "code": 0,
     "kickoff": "2027-01-03T21:25:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2027-01-03|20:20|DEN|NE|Gillette Stadium": {
-    "temp": 27.8,
-    "wind": 4.5,
+    "temp": 29.4,
+    "wind": 3.7,
     "gust": 15.0,
-    "precip": 6,
+    "precip": 7,
     "code": 0,
     "kickoff": "2027-01-04T01:20:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   },
   "2027-01-04|20:15|HOU|GB|Lambeau Field": {
-    "temp": 45.0,
-    "wind": 13.6,
+    "temp": 35.9,
+    "wind": 5.7,
     "gust": 24.4,
-    "precip": 27,
-    "code": 51,
+    "precip": 26,
+    "code": 3,
     "kickoff": "2027-01-05T01:15:00+00:00",
-    "fetched": "2026-12-26T19:42:25+00:00"
+    "fetched": "2026-12-27T01:01:47+00:00"
   }
 }
