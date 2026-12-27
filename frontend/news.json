@@ -1,10 +1,46 @@
 {
   "stories": [
     {
+      "headline": "Kirk Cousins hears boos after late INT costs Vikings shot to clinch playoff spot",
+      "href": "https://www.espn.com/nfl/story/_/id/50889752/kirk-cousins-late-int-costs-vikings-shot-clinch-playoff-berth",
+      "published": 1798356154000,
+      "image": "https://a.espncdn.com/photo/2026/1227/r1764530_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Sonny Styles sparks another victory, as Commanders stay alive in NFC East",
+      "href": "https://www.espn.com/nfl/story/_/id/50889784/commanders-laud-sonny-styles-fueling-upset-vikings",
+      "published": 1798355556000,
+      "image": "https://a.espncdn.com/photo/2026/1227/r1764531_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Cincinnati Bengals vs. Indianapolis Colts: Game Highlights",
+      "href": "https://www.espn.com/video/clip/_/id/50887739/game-highlights",
+      "published": 1798349794000,
+      "image": null
+    },
+    {
+      "headline": "Commanders score 17 unanswered points to stun Vikings\u00a017-10",
+      "href": "https://www.espn.com/video/clip/_/id/50888941/commanders-score-17-unanswered-points-stun-vikings17-10",
+      "published": 1798349772000,
+      "image": null
+    },
+    {
       "headline": "NFL Week 16: Big takeaways, questions and fantasy spin from Saturday games",
       "href": "https://www.espn.com/nfl/story/_/id/50867730/week-16-games-takeaways-questions-2026",
-      "published": 1798333905000,
-      "image": "https://a.espncdn.com/photo/2026/1226/r1764452_608x342_16-9.jpg"
+      "published": 1798347938000,
+      "image": "https://a.espncdn.com/photo/2026/1227/r1764517_2_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Anthony Richardson's progress stalls in Colts' turnover-filled loss to Bengals",
+      "href": "https://www.espn.com/nfl/story/_/id/50888793/colts-qb-richardson-keep-trying-turnover-laced-loss",
+      "published": 1798345912000,
+      "image": "https://a.espncdn.com/photo/2026/1227/r1764516_600x600_1-1.jpg"
+    },
+    {
+      "headline": "Samaje Perine sparks Bengals' win with career performance",
+      "href": "https://www.espn.com/nfl/story/_/id/50888491/samaje-perine-sparks-bengals-win-career-performance",
+      "published": 1798343165000,
+      "image": "https://a.espncdn.com/photo/2026/1226/r1764438_600x400_3-2.jpg"
     },
     {
       "headline": "First-place Giants will be without Deonte Banks, Paulson Adebo against Lions",
@@ -17,12 +53,6 @@
       "href": "https://www.espn.com/nfl/story/_/id/50887446/bengals-shemar-stewart-exits-colts-left-knee-injury",
       "published": 1798332431000,
       "image": "https://a.espncdn.com/photo/2026/1226/r1764465_600x400_3-2.jpg"
-    },
-    {
-      "headline": "Cincinnati Bengals vs. Indianapolis Colts: Game Highlights",
-      "href": "https://www.espn.com/video/clip/_/id/50887739/game-highlights",
-      "published": 1798332413000,
-      "image": null
     },
     {
       "headline": "Live tracking 2026 NFL playoff picture in Week 16: Bracket, seeds, draft order",
@@ -77,43 +107,7 @@
       "href": "https://www.espn.com/espn/betting/story/_/id/50845192/2026-nfl-week-16-schedule-odds-point-spreads-totals",
       "published": 1798307741000,
       "image": "https://a.espncdn.com/photo/2026/1221/r1762715_2_608x342_16-9.jpg"
-    },
-    {
-      "headline": "DraftKings DFS cheat sheet: Best values for Sunday's main slate",
-      "href": "https://www.espn.com/fantasy/football/story/_/id/50874333/draftkings-nfl-dfs-values-week-16",
-      "published": 1798307270000,
-      "image": "https://a.espncdn.com/photo/2026/1224/r1763964_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy playbook: Week 16's lineup locks and projected scores for each game",
-      "href": "https://www.espn.com/fantasy/football/story/_/id/50857690/fantasy-playbook-projections-lineup-locks-week-16-shadow",
-      "published": 1798307068000,
-      "image": "https://a.espncdn.com/photo/2026/1224/r1763901_576x324_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy football rankings Week 16: PPR and superflex",
-      "href": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26main-49797082/fantasy-football-rankings-2026-qb-rb-wr-te-dst",
-      "published": 1798304767000,
-      "image": "https://a.espncdn.com/photo/2026/1222/r1763130_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy football flex and superflex rankings for Week 16",
-      "href": "https://www.espn.com/fantasy/football/story/_/id/50850544/fantasy-football-superflex-rankings-2026-qb-rb-wr-te",
-      "published": 1798304721000,
-      "image": "https://a.espncdn.com/photo/2026/1127/r1752092_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy football rankings for Week 16: Running back",
-      "href": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50850321/nfl-fantasy-football-rankings-2026-rb-running-back",
-      "published": 1798304508000,
-      "image": "https://a.espncdn.com/photo/2026/1221/r1762929_2_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Fantasy football rankings for Week 16: Wide receiver",
-      "href": "https://www.espn.com/fantasy/football/story/_/page/FFWeeklyPlayerRank26-50850471/nfl-fantasy-football-rankings-2026-wr-wide-receiver",
-      "published": 1798304490000,
-      "image": "https://a.espncdn.com/photo/2026/1221/r1762939_1296x729_16-9.jpg"
     }
   ],
-  "checked": 1798335779691
+  "checked": 1798357940152
 }
