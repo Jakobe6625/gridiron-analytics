@@ -1,22 +1,88 @@
 {
   "stories": [
     {
-      "headline": "Lions fend off Giants for wild win on MNF",
-      "href": "https://www.espn.com/video/clip/_/id/50906673/lions-fend-giants-wild-win-mnf",
-      "published": 1798518858000,
-      "image": null
+      "headline": "Making the case for and against Packers keeping coach Matt LaFleur",
+      "href": "https://www.espn.com/nfl/story/_/id/50896778/packers-matt-lafleur-contract-fire-playoff-record",
+      "published": 1798549321000,
+      "image": "https://a.espncdn.com/photo/2026/1228/r1765000_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Fantasy football buzz: Gibbs continues MVP-level season and other MNF takeaways",
+      "href": "https://www.espn.com/fantasy/football/story/_/id/40699880/fantasy-football-injuries-position-battles-nfl-news-analysis",
+      "published": 1798547636000,
+      "image": "https://a.espncdn.com/photo/2026/1229/r1765221_576x324_16-9.jpg"
+    },
+    {
+      "headline": "Fantasy football: Live Knockout, free agency, lineup advice with ESPN expert",
+      "href": "https://www.espn.com/fantasy/football/story/_/id/50901869/fantasy-football-waiver-wire-knockout-chat-week-17",
+      "published": 1798547529000,
+      "image": "https://a.espncdn.com/photo/2026/1229/r1765224_576x324_16-9.jpg"
+    },
+    {
+      "headline": "Seven things Solak thinks for NFL Week 17: Takes on Bowers, Chiefs, Simmons, more",
+      "href": "https://www.espn.com/nfl/story/_/id/50902966/week-17-seven-things-solak-thinks-bowers-chiefs-bears",
+      "published": 1798546301000,
+      "image": "https://a.espncdn.com/photo/2026/1228/r1765119_608x342_16-9.jpg"
+    },
+    {
+      "headline": "NFL Power Rankings: Stacking all 32 teams for Week 17, plus the best rookies",
+      "href": "https://www.espn.com/nfl/story/_/id/50902208/nfl-power-rankings-week-17-teams-best-rookies",
+      "published": 1798545578000,
+      "image": "https://a.espncdn.com/photo/2026/1228/nfl_power_rankings_608x342.png"
+    },
+    {
+      "headline": "2026 NFL playoff picture: Chances to make it, risers and fallers after Week 16",
+      "href": "https://www.espn.com/nfl/story/_/id/49745176/2026-nfl-playoff-predictions-afc-nfc-odds-super-bowl",
+      "published": 1798544631000,
+      "image": "https://a.espncdn.com/photo/2026/0806/nfl_probs_v1_1296x729.jpg"
+    },
+    {
+      "headline": "2027 NFL draft order projections for Round 1, chances for top pick after Week 16",
+      "href": "https://www.espn.com/nfl/draft2027/story/_/id/49794361/2027-nfl-draft-order-projections-first-round-picks",
+      "published": 1798544583000,
+      "image": "https://a.espncdn.com/photo/2026/0601/r1666608_608x342_16-9.jpg"
     },
     {
       "headline": "Live tracking 2026 NFL playoff picture after Week 16: Bracket, seeds, draft order",
       "href": "https://www.espn.com/espn/feature/story/_/id/50725352/2026-nfl-playoff-live-bracket-projections-seed-chances",
-      "published": 1798518718000,
+      "published": 1798544535000,
       "image": "https://a.espncdn.com/photo/2026/1217/nfl_playoffprobabilities_tt_1296x729.jpg"
+    },
+    {
+      "headline": "Saints contract incentives: Who could cash in, who could miss out?",
+      "href": "https://www.espn.com/nfl/story/_/id/50906168/new-orleans-saints-contract-incentives-cash-miss-out",
+      "published": 1798542006000,
+      "image": "https://a.espncdn.com/photo/2026/1229/r1765166_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Lions' Amon-Ra St. Brown has 104 receiving yards despite playing with broken rib",
+      "href": "https://www.espn.com/nfl/story/_/id/50907528/amon-ra-st-brown-plays-broken-rib-104-receiving-yards-lions-win-vs-giants",
+      "published": 1798533376000,
+      "image": "https://a.espncdn.com/photo/2026/1229/r1765192_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Giants' J.J. McCarthy injures right thumb in loss to Lions, will know more Tue.",
+      "href": "https://www.espn.com/nfl/story/_/id/50907648/giants-qb-jj-mccarthy-injures-right-thumb-loss-lions",
+      "published": 1798532438000,
+      "image": "https://a.espncdn.com/photo/2026/1229/r1765185_600x400_3-2.jpg"
     },
     {
       "headline": "Lions safety Brian Branch exits with concussion, back injury",
       "href": "https://www.espn.com/nfl/story/_/id/50906457/lions-safety-brian-branch-exits-concussion-back-injury",
-      "published": 1798517653000,
+      "published": 1798531089000,
       "image": "https://a.espncdn.com/photo/2026/1229/r1765167_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Lions hold off Giants as defense fuels fourth straight win",
+      "href": "https://www.espn.com/nfl/story/_/id/50905519/2026-nfl-week-16-detroit-lions-new-york-giants",
+      "published": 1798522602000,
+      "image": "https://a.espncdn.com/photo/2026/1229/r1765160_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Lions fend off Giants for wild win on MNF",
+      "href": "https://www.espn.com/video/clip/_/id/50906673/lions-fend-giants-wild-win-mnf",
+      "published": 1798518858000,
+      "image": null
     },
     {
       "headline": "Lions mascot 'Roary' gifts Scott Van Pelt a matching wig",
@@ -47,73 +113,7 @@
       "href": "https://www.espn.com/video/clip/_/id/50905187/jason-mccourty-makes-super-catch-send-lions-fan-super-bowl",
       "published": 1798506123000,
       "image": null
-    },
-    {
-      "headline": "Cold weather, bold fashion: Jahmyr Gibbs, Detroit Lions lead NFL Week 16 arrivals",
-      "href": "https://www.espn.com/nfl/story/_/id/50875482/nfl-fashion-arrivals-week-16",
-      "published": 1798503772000,
-      "image": "https://a.espncdn.com/photo/2026/1229/r1765123_608x342_16-9.png"
-    },
-    {
-      "headline": "Mike McCarthy not giving up playcalling: In 'best interest' of Steelers",
-      "href": "https://www.espn.com/nfl/story/_/id/50904028/mike-mccarthy-says-continue-steelers-playcaller",
-      "published": 1798503455000,
-      "image": "https://a.espncdn.com/photo/2026/1228/r1765085_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Lions WR Amon-Ra St. Brown active for MNF despite broken rib",
-      "href": "https://www.espn.com/nfl/story/_/id/50904576/lions-wr-amon-ra-st-brown-active-mnf-broken-rib",
-      "published": 1798502375000,
-      "image": "https://a.espncdn.com/photo/2026/1222/r1763187_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Sources: Packers LB Franklin expected to be fined, not suspended for Monangai play",
-      "href": "https://www.espn.com/nfl/story/_/id/50904019/packers-not-expecting-franklin-suspension-monangai-injury",
-      "published": 1798502262000,
-      "image": "https://a.espncdn.com/photo/2026/1228/r1765087_600x400_3-2.jpg"
-    },
-    {
-      "headline": "As Cowboys, Jones mull offseason changes, Schottenheimer keeps focus on field",
-      "href": "https://www.espn.com/nfl/story/_/id/50904377/amid-talk-change-schottenheimer-focused-next-game",
-      "published": 1798501852000,
-      "image": "https://a.espncdn.com/photo/2026/1228/r1765104_600x600_1-1.jpg"
-    },
-    {
-      "headline": "Cardinals sticking with QB Carson Beck despite 3 INTs vs. Saints",
-      "href": "https://www.espn.com/nfl/story/_/id/50904035/cardinals-qb-carson-beck-start-week-vs-raiders",
-      "published": 1798497165000,
-      "image": "https://a.espncdn.com/photo/2026/1228/r1765090_600x400_3-2.jpg"
-    },
-    {
-      "headline": "Broncos' Payton: Officials had 'all the angles' on critical replay",
-      "href": "https://www.espn.com/nfl/story/_/id/50903461/broncos-payton-says-officials-had-all-angles-critical-replay",
-      "published": 1798496963000,
-      "image": "https://a.espncdn.com/photo/2026/1226/r1764227_600x400_3-2.jpg"
-    },
-    {
-      "headline": "Sirianni regrets not giving Ertz chance to set Eagles' receptions mark Thursday",
-      "href": "https://www.espn.com/nfl/story/_/id/50903446/sirianni-regrets-not-giving-ertz-chance-set-receptions-mark",
-      "published": 1798495153000,
-      "image": "https://a.espncdn.com/photo/2026/1228/r1765061_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Raiders starting center Tyler Linderbaum needs season-ending bicep surgery",
-      "href": "https://www.espn.com/nfl/story/_/id/50903148/raiders-tyler-linderbaum-needs-season-ending-bicep-surgery",
-      "published": 1798492762000,
-      "image": "https://a.espncdn.com/photo/2026/1228/r1765045_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Colts' Charvarius Ward plans to play in '27 a year after considering retirement",
-      "href": "https://www.espn.com/nfl/story/_/id/50903120/colts-charvarius-ward-sure-plans-play-2027",
-      "published": 1798492376000,
-      "image": "https://a.espncdn.com/photo/2026/1228/r1765042_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "New York Jets head coach Aaron Glenn makes waves with replay flag toss technique",
-      "href": "https://www.espn.com/nfl/story/_/id/50902933/aaron-glenn-new-york-jets-challenge-flag-toss-viral",
-      "published": 1798490614000,
-      "image": "https://a.espncdn.com/photo/2026/1228/r1765035_1296x729_16-9.jpg"
     }
   ],
-  "checked": 1798519061495
+  "checked": 1798549830558
 }
