@@ -1,0 +1,103 @@
+.wxStudy {
+  margin-top: 16px;
+}
+.wxStudyHead,
+.wxContrast {
+  display: grid;
+  grid-template-columns: 1.25fr 0.55fr 1.7fr 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--edge);
+}
+.wxStudyHead {
+  margin-top: 14px;
+  background: var(--head);
+  color: var(--muted);
+  font-size: 12px;
+}
+.wxStudyHead b:last-child,
+.wxLimits,
+.wxMeans,
+.wxStudyHead b:nth-child(2) {
+  text-align: right;
+}
+.wxContrast {
+  font-size: 13px;
+}
+.wxMeans,
+.wxPlot,
+.wxLimits {
+  font: 13px var(--mono);
+}
+.wxPlot {
+  display: grid;
+  grid-template-columns: 7ch auto;
+  gap: 8px;
+  align-items: center;
+}
+.wxAxis {
+  height: 30px;
+  position: relative;
+  background: var(--head);
+}
+.wxAxis:before {
+  content: "";
+  width: 1px;
+  height: 100%;
+  position: absolute;
+  left: 50%;
+  background: var(--muted);
+}
+.wxAxis i,
+.wxAxis span {
+  position: absolute;
+  top: 50%;
+  background: var(--series1);
+  height: 3px;
+  transform: translateY(-50%);
+}
+.wxAxis span {
+  height: 10px;
+  width: 10px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.wxStudy details {
+  padding-top: 10px;
+}
+.wxStudy summary {
+  color: var(--accent);
+}
+.wxStudy .wxLimits small {
+  font:
+    11px Inter,
+    sans-serif;
+}
+@media (max-width: 760px) {
+  .wxStudyHead {
+    display: none;
+  }
+  .wxContrast {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 12px 0;
+  }
+  .wxPlot {
+    grid-column: 1/-1;
+  }
+  .wxLimits {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+  }
+  .wxLimits small {
+    margin: 0;
+  }
+  .wxNames strong:after {
+    content: " games";
+    font-weight: 400;
+  }
+}

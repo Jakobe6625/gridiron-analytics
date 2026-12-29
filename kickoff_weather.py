@@ -29,15 +29,15 @@ def kickoff(game):
 
 def fetch(coords):
     query = urlencode(
-        dict(
-            latitude=",".join(str(p[0]) for p in coords),
-            longitude=",".join(str(p[1]) for p in coords),
-            hourly=",".join(FIELDS),
-            temperature_unit="fahrenheit",
-            wind_speed_unit="mph",
-            forecast_days=16,
-            timezone="GMT",
-        )
+        {
+            "latitude": ",".join(str(p[0]) for p in coords),
+            "longitude": ",".join(str(p[1]) for p in coords),
+            "hourly": ",".join(FIELDS),
+            "temperature_unit": "fahrenheit",
+            "wind_speed_unit": "mph",
+            "forecast_days": 16,
+            "timezone": "GMT",
+        }
     )
     with urlopen(
         "https://api.open-meteo.com/v1/forecast?" + query, timeout=35
@@ -115,4 +115,7 @@ if __name__ == "__main__":
     games = json.loads((ROOT / "frontend/seasons/games-2026.json").read_text())
     old = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
     data = build(games, datetime.now(UTC).replace(microsecond=0), old)
+    from forecast_archive import append
+
+    print("Archived", append(data, datetime.now(UTC), "Open-Meteo"), "new forecasts")
     OUTPUT.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")

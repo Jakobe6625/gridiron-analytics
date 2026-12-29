@@ -1,0 +1,66 @@
+{
+  "2015": [],
+  "2016": [],
+  "2017": [],
+  "2018": [],
+  "2019": [],
+  "2020": [],
+  "2021": [],
+  "2022": [],
+  "2023": [],
+  "2024": [],
+  "2025": [
+    {
+      "game": "2025_01_KC_LAC",
+      "venue": "SoFi Stadium",
+      "roof": "dome"
+    },
+    {
+      "game": "2025_04_MIN_PIT",
+      "venue": "Acrisure Stadium",
+      "roof": "outdoors"
+    },
+    {
+      "game": "2025_05_MIN_CLE",
+      "venue": "FirstEnergy Stadium",
+      "roof": "outdoors"
+    },
+    {
+      "game": "2025_06_DEN_NYJ",
+      "venue": "MetLife Stadium",
+      "roof": "outdoors"
+    },
+    {
+      "game": "2025_07_LA_JAX",
+      "venue": "TIAA Bank Stadium",
+      "roof": "outdoors"
+    },
+    {
+      "game": "2025_10_ATL_IND",
+      "venue": "Lucas Oil Stadium",
+      "roof": "closed"
+    },
+    {
+      "game": "2025_11_WAS_MIA",
+      "venue": "Hard Rock Stadium",
+      "roof": "outdoors"
+    }
+  ],
+  "2026": [
+    {
+      "game": "2026_01_SF_LA",
+      "venue": "Melbourne Cricket Ground",
+      "roof": "dome"
+    },
+    {
+      "game": "2026_07_PIT_NO",
+      "venue": "Stade de France",
+      "roof": "dome"
+    },
+    {
+      "game": "2026_10_NE_DET",
+      "venue": "FC Bayern Munich Stadium",
+      "roof": "dome"
+    }
+  ]
+}

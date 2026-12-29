@@ -398,7 +398,7 @@ function Detail({ p, logs, Logo, names, colors, initial, dashboard }) {
               }
             />
           )}
-          {seasons.some((s) => s.year >= 2024) && (
+          {seasons.some((s) => s.year >= 2015) && (
             <React.Suspense fallback={<p>Loading weather history…</p>}>
               <PlayerWeather
                 key={selected.year}

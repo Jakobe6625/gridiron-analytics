@@ -457,6 +457,13 @@ The projection and accuracy models receive no weather inputs.
   records during partial outages. A total outage fails the action without
   overwriting the cache. Weather watch thresholds are descriptive UI rules.
 
+#### League weather study
+
+In Matchups, choose **League study** below player projections to compare
+12 statistics across wind, cold, heat, rain and snow. Read the
+[findings, coverage audit and reproduction instructions](research/README.md).
+The pregame archive is separate from observed conditions and projections.
+
 #### Historical splits
 
 - Run `python weather_history.py 2024 2025 2026` after ingestion and the
@@ -465,7 +472,7 @@ The projection and accuracy models receive no weather inputs.
   independently of the forecast feed. No archived forecast is reconstructed.
 - Team splits include earlier regular-season and playoff games through the
   selected matchup's previous week. Player splits use recorded appearances
-  in the selected phase across 2024–2026 or a single selected season.
+  in the selected phase across 2015–2026 or a single selected season.
   Percentages use summed attempts. Rush share uses carries divided by
   carries plus pass attempts. Net passing includes sack losses.
 - Covered includes dome and closed roof records. Outdoor includes open roofs.
@@ -475,5 +482,5 @@ The projection and accuracy models receive no weather inputs.
   reports only, so these are incomplete samples. Snow includes flurries,
   sleet and wintry mix. Groups overlap and samples below five are flagged.
   Differences can reflect opponent strength, playing time and other factors.
-- Run `python -m pytest test_weather.py` and
+- Run `python -m pytest test_weather.py test_weather_research.py` and
   `node --test frontend/weather.test.mjs` offline.
