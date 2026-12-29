@@ -1,16 +1,82 @@
 {
   "stories": [
     {
+      "headline": "Lions fend off Giants for wild win on MNF",
+      "href": "https://www.espn.com/video/clip/_/id/50906673/lions-fend-giants-wild-win-mnf",
+      "published": 1798518858000,
+      "image": null
+    },
+    {
+      "headline": "Live tracking 2026 NFL playoff picture after Week 16: Bracket, seeds, draft order",
+      "href": "https://www.espn.com/espn/feature/story/_/id/50725352/2026-nfl-playoff-live-bracket-projections-seed-chances",
+      "published": 1798518718000,
+      "image": "https://a.espncdn.com/photo/2026/1217/nfl_playoffprobabilities_tt_1296x729.jpg"
+    },
+    {
+      "headline": "Lions safety Brian Branch exits with concussion, back injury",
+      "href": "https://www.espn.com/nfl/story/_/id/50906457/lions-safety-brian-branch-exits-concussion-back-injury",
+      "published": 1798517653000,
+      "image": "https://a.espncdn.com/photo/2026/1229/r1765167_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Lions mascot 'Roary' gifts Scott Van Pelt a matching wig",
+      "href": "https://www.espn.com/video/clip/_/id/50906420/lions-mascot-roary-gifts-scott-van-pelt-matching-wig",
+      "published": 1798517449000,
+      "image": null
+    },
+    {
+      "headline": "Sources: Trotter bros -- Bucs' Josiah, Eagles' Jeremiah -- both have torn ACLs",
+      "href": "https://www.espn.com/nfl/story/_/id/50905521/trotter-brothers-suffer-torn-acls",
+      "published": 1798515908000,
+      "image": "https://a.espncdn.com/photo/2026/1229/r1765142_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Joe Burrow details pregame run-in with giant American flag before Bengals-Colts",
+      "href": "https://www.espn.com/nfl/story/_/id/50905136/joe-burrow-bengals-american-flag-pregame-colts",
+      "published": 1798511614000,
+      "image": "https://a.espncdn.com/photo/2026/0520/r1661024_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Ravens' Henry, 32, 'not tripping' over age amid worst season in 9 years",
+      "href": "https://www.espn.com/soccer/story/_/id/50905118/baltimore-ravens-derrick-henry-worst-season-9-years",
+      "published": 1798510101000,
+      "image": "https://a.espncdn.com/photo/2026/1106/r1741963_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Jason McCourty makes 'Super Catch' to send Lions fan to Super Bowl",
+      "href": "https://www.espn.com/video/clip/_/id/50905187/jason-mccourty-makes-super-catch-send-lions-fan-super-bowl",
+      "published": 1798506123000,
+      "image": null
+    },
+    {
+      "headline": "Cold weather, bold fashion: Jahmyr Gibbs, Detroit Lions lead NFL Week 16 arrivals",
+      "href": "https://www.espn.com/nfl/story/_/id/50875482/nfl-fashion-arrivals-week-16",
+      "published": 1798503772000,
+      "image": "https://a.espncdn.com/photo/2026/1229/r1765123_608x342_16-9.png"
+    },
+    {
       "headline": "Mike McCarthy not giving up playcalling: In 'best interest' of Steelers",
       "href": "https://www.espn.com/nfl/story/_/id/50904028/mike-mccarthy-says-continue-steelers-playcaller",
-      "published": 1798498302000,
+      "published": 1798503455000,
       "image": "https://a.espncdn.com/photo/2026/1228/r1765085_1296x729_16-9.jpg"
     },
     {
-      "headline": "Packers' LaFleur: Would be 'shocking' if Franklin suspended for Monangai injury",
+      "headline": "Lions WR Amon-Ra St. Brown active for MNF despite broken rib",
+      "href": "https://www.espn.com/nfl/story/_/id/50904576/lions-wr-amon-ra-st-brown-active-mnf-broken-rib",
+      "published": 1798502375000,
+      "image": "https://a.espncdn.com/photo/2026/1222/r1763187_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Sources: Packers LB Franklin expected to be fined, not suspended for Monangai play",
       "href": "https://www.espn.com/nfl/story/_/id/50904019/packers-not-expecting-franklin-suspension-monangai-injury",
-      "published": 1798497826000,
+      "published": 1798502262000,
       "image": "https://a.espncdn.com/photo/2026/1228/r1765087_600x400_3-2.jpg"
+    },
+    {
+      "headline": "As Cowboys, Jones mull offseason changes, Schottenheimer keeps focus on field",
+      "href": "https://www.espn.com/nfl/story/_/id/50904377/amid-talk-change-schottenheimer-focused-next-game",
+      "published": 1798501852000,
+      "image": "https://a.espncdn.com/photo/2026/1228/r1765104_600x600_1-1.jpg"
     },
     {
       "headline": "Cardinals sticking with QB Carson Beck despite 3 INTs vs. Saints",
@@ -25,22 +91,10 @@
       "image": "https://a.espncdn.com/photo/2026/1226/r1764227_600x400_3-2.jpg"
     },
     {
-      "headline": "Sources: Dolphins QB Malik Willis to have season-ending core muscle surgery",
-      "href": "https://www.espn.com/nfl/story/_/id/50902371/dolphins-shut-qb-malik-willis",
-      "published": 1798496180000,
-      "image": "https://a.espncdn.com/photo/2026/1105/r1741741_600x400_3-2.jpg"
-    },
-    {
       "headline": "Sirianni regrets not giving Ertz chance to set Eagles' receptions mark Thursday",
       "href": "https://www.espn.com/nfl/story/_/id/50903446/sirianni-regrets-not-giving-ertz-chance-set-receptions-mark",
       "published": 1798495153000,
       "image": "https://a.espncdn.com/photo/2026/1228/r1765061_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Glenn says Smith is Jets' QB1 if healthy despite Klubnik's strong showing",
-      "href": "https://www.espn.com/nfl/story/_/id/50901961/geno-smith-jets-clear-cut-qb1-healthy-aaron-glen-says",
-      "published": 1798493720000,
-      "image": "https://a.espncdn.com/photo/2026/1227/r1764716_2_1296x729_16-9.jpg"
     },
     {
       "headline": "Raiders starting center Tyler Linderbaum needs season-ending bicep surgery",
@@ -55,71 +109,11 @@
       "image": "https://a.espncdn.com/photo/2026/1228/r1765042_1296x729_16-9.jpg"
     },
     {
-      "headline": "Commanders turn to another ex-49er to aid hurting WR corps, sign Jauan Jennings",
-      "href": "https://www.espn.com/nfl/story/_/id/50902991/commanders-sign-wr-jauan-jennings-practice-squad",
-      "published": 1798491162000,
-      "image": "https://a.espncdn.com/photo/2026/1228/r1765028_1296x729_16-9.jpg"
-    },
-    {
       "headline": "New York Jets head coach Aaron Glenn makes waves with replay flag toss technique",
       "href": "https://www.espn.com/nfl/story/_/id/50902933/aaron-glenn-new-york-jets-challenge-flag-toss-viral",
       "published": 1798490614000,
       "image": "https://a.espncdn.com/photo/2026/1228/r1765035_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Panthers get 'great news' on OL Damien Lewis' knee injury, says Dave Canales",
-      "href": "https://www.espn.com/nfl/story/_/id/50902545/panthers-get-great-news-ol-damien-lewis-knee-injury",
-      "published": 1798488204000,
-      "image": "https://a.espncdn.com/photo/2026/1227/r1764672_600x400_3-2.jpg"
-    },
-    {
-      "headline": "Sources: Eagles LB Jeremiah Trotter Jr. has torn ACL",
-      "href": "https://www.espn.com/nfl/story/_/id/50901583/eagles-lb-jeremiah-trotter-jr-torn-acl-sources-say",
-      "published": 1798486812000,
-      "image": "https://a.espncdn.com/photo/2026/1228/r1764980_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Week 17 odds for every game: Bears early favorites over Lions",
-      "href": "https://www.espn.com/espn/betting/story/_/id/50901579/2026-nfl-week-17-schedule-odds-point-spreads-totals",
-      "published": 1798485574000,
-      "image": "https://a.espncdn.com/photo/2026/1228/r1764997_608x342_16-9.jpg"
-    },
-    {
-      "headline": "Patriots' Drake Maye to remain out vs. Broncos but could return for season finale",
-      "href": "https://www.espn.com/nfl/story/_/id/50902045/patriots-qb-drake-maye-not-practicing-likely-vs-broncos",
-      "published": 1798485015000,
-      "image": "https://a.espncdn.com/photo/2026/1116/r1746641_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Schefter: Drake Maye has a chance to return in Week 18",
-      "href": "https://www.espn.com/video/clip/_/id/50902321/drake-maye-chance-return-week-18",
-      "published": 1798483174000,
-      "image": null
-    },
-    {
-      "headline": "Rams WR Davante Adams not expected to play Sunday vs. Bucs, Sean McVay says",
-      "href": "https://www.espn.com/nfl/story/_/id/50902206/rams-davante-adams-not-expected-play-sunday-sean-mcvay",
-      "published": 1798482212000,
-      "image": "https://a.espncdn.com/photo/2026/1228/r1765002_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Early bets for Week 17: 3 totals and 1 spread to take now",
-      "href": "https://www.espn.com/espn/betting/story/_/id/50900891/nfl-week-17-betting-odds-props-early-picks-predictions",
-      "published": 1798479186000,
-      "image": "https://a.espncdn.com/photo/2026/1228/r1764976_608x342_16-9.jpg"
-    },
-    {
-      "headline": "Parker Washington's Week 16 fantasy recap",
-      "href": "https://www.espn.com/video/clip/_/id/50901624/parker-washington-week-16-fantasy-recap",
-      "published": 1798476417000,
-      "image": null
-    },
-    {
-      "headline": "Michael Irvin: Nobody's beating Josh Allen and the Bills",
-      "href": "https://www.espn.com/video/clip/_/id/50901559/beating-josh-allen-bills",
-      "published": 1798476220000,
-      "image": null
     }
   ],
-  "checked": 1798498628626
+  "checked": 1798519061495
 }
