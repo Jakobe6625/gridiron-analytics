@@ -10,7 +10,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: [".github/workflows/refresh.yml", "weather_history.py", "weekly.py", "profiles.py", "defense.py", "frontend/profile.mjs", "accuracy.py", "accuracy.mjs", "frontend/projection.mjs", "matchups.py", "export_season.py", "ingest.py"]
+    paths: [".github/workflows/refresh.yml", "weather_study.py", "weather_history.py", "weekly.py", "profiles.py", "defense.py", "frontend/profile.mjs", "accuracy.py", "accuracy.mjs", "frontend/projection.mjs", "matchups.py", "export_season.py", "ingest.py"]
 
 permissions:
   contents: write
@@ -38,6 +38,7 @@ jobs:
           python export_season.py 2026
           python weekly.py 2026
           python weather_history.py 2026
+          python weather_study.py
           python defense.py 2026
           python profiles.py
           python accuracy.py 2026
@@ -45,11 +46,12 @@ jobs:
           node --test accuracy.test.mjs frontend/projection.test.mjs frontend/profile.test.mjs frontend/defense.test.mjs frontend/defenseForecast.test.mjs frontend/weekly.test.mjs frontend/weather.test.mjs
       - name: Publish changed statistics
         run: |
-          git add frontend/public/weather-history.json frontend/seasons/games-2026.json frontend/public/defense/2026.json profiles/current.json frontend/seasons/2026.json frontend/public/accuracy/2026.json
+          git add research/coverage.csv research/associations.csv research/excluded.json frontend/public/weather-study.json frontend/public/weather-history.json frontend/seasons/games-2026.json frontend/public/defense/2026.json profiles/current.json frontend/seasons/2026.json frontend/public/accuracy/2026.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh 2026 NFL data"
+          git pull --rebase origin main
           git push origin HEAD:main
 
       - name: Sync Neon after static publication

@@ -93,7 +93,7 @@ export const teamStats = {
 export function teamSplits(history, game, metric, onlyYear = false) {
   const prior = history.filter(
     (g) =>
-      g.year >= 2024 &&
+      g.year >= 2015 &&
       (g.year < game.year || (g.year === game.year && g.week < game.week)) &&
       (!onlyYear || g.year === game.year),
   );

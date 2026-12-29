@@ -9,6 +9,7 @@ import {
   teamStats,
 } from "./weather.mjs";
 import "./weather.css";
+import WeatherStudy from "./WeatherStudy.jsx";
 const remote =
   "https://raw.githubusercontent.com/Jakobe6625/gridiron-analytics/refs/heads/main/frontend/public/";
 function useFeed(name) {
@@ -28,7 +29,7 @@ function useFeed(name) {
         throw Error();
       if (
         name === "weather-history.json" &&
-        ![2024, 2025, 2026].every(
+        !Array.from({ length: 12 }, (_, i) => 2015 + i).every(
           (y) =>
             Array.isArray(data[y]) &&
             data[y].length &&
@@ -37,6 +38,13 @@ function useFeed(name) {
                 g.year === y && Array.isArray(g.stats) && g.stats.length === 2,
             ),
         )
+      )
+        throw Error();
+      if (
+        name === "weather-study.json" &&
+        (!Array.isArray(data.results) ||
+          !data.results.length ||
+          !Array.isArray(data.coverage))
       )
         throw Error();
       return data;
@@ -50,9 +58,11 @@ function useFeed(name) {
       try {
         const next = await read(remote);
         if (
-          name === "weather-history.json" &&
           local &&
-          next["2026"].length < local["2026"].length
+          ((name === "weather-history.json" &&
+            next["2026"].length < local["2026"].length) ||
+            (name === "weather-study.json" &&
+              next.coverage.at(-1).finals < local.coverage.at(-1).finals))
         )
           return;
         if (active) set({ data: next });
@@ -181,84 +191,116 @@ function Range({ year, only, change, player = false }) {
   return (
     <select
       aria-label="Weather season range"
-      value={only ? "one" : "all"}
-      onChange={(e) => change(e.target.value === "one")}
+      value={only}
+      onChange={(e) => change(e.target.value)}
     >
-      <option value="all">
-        {player ? "2024–2026" : year === 2024 ? "2024" : "2024–" + year}
-      </option>
-      {(year > 2024 || (player && year >= 2024)) && (
-        <option value="one">{year} only</option>
+      <option value="all">{"2015–" + (player ? 2026 : year)}</option>
+      {(player || year > 2024) && (
+        <option value="recent">2024–{player ? 2026 : year}</option>
       )}
+      {year >= 2015 && <option value="one">{year} only</option>}
     </select>
   );
 }
 export function TeamWeather({ game }) {
   const { data, error } = useFeed("weather-history.json");
   const [metric, pick] = useState(Object.keys(teamStats)[0]);
-  const [only, change] = useState(false);
+  const [only, change] = useState("all");
+  const [league, showLeague] = useState(false);
+  const study = useFeed(league ? "weather-study.json" : null);
   const rows =
-    data && teamSplits(Object.values(data).flat(), game, metric, only);
+    data &&
+    teamSplits(
+      Object.values(data)
+        .flat()
+        .filter((g) => only !== "recent" || g.year >= 2024),
+      game,
+      metric,
+      only === "one",
+    );
   const pct = metric.endsWith("%");
   return (
     <section className="wxHistory">
-      <div className="row">
-        <h3>Team weather splits</h3>
-        <div className="wxControls">
-          <select
-            aria-label="Team weather metric"
-            value={metric}
-            onChange={(e) => pick(e.target.value)}
-          >
-            {Object.keys(teamStats).map((k) => (
-              <option key={k}>{k}</option>
-            ))}
-          </select>
-          <Range year={game.year} only={only} change={change} />
-        </div>
+      <div
+        className="switch"
+        style={{ width: "fit-content", marginBottom: 14 }}
+        aria-label="Weather comparison"
+        role="group"
+      >
+        <button aria-pressed={!league} onClick={() => showLeague(false)}>
+          Teams
+        </button>
+        <button aria-pressed={league} onClick={() => showLeague(true)}>
+          League study
+        </button>
       </div>
-      <small>
-        Earlier games only · Regular season and playoffs ·{" "}
-        {pct
-          ? metric === "Rush share %"
-            ? "Carries as a share of carries and pass attempts"
-            : "Made field goals per attempt · Attempts in parentheses"
-          : "Yards per game"}
-      </small>
-      {!rows ? (
-        <Pending error={error} />
-      ) : !rows[0].sides.some((t) => t.n) ? (
-        <p>No earlier games with recorded conditions for this range.</p>
+      {league ? (
+        study.data ? (
+          <WeatherStudy study={study.data} />
+        ) : (
+          <Pending error={study.error} />
+        )
       ) : (
         <>
-          <table aria-label="Team performance by weather">
-            <thead>
-              <tr>
-                <th>Conditions</th>
-                <th>GP</th>
-                <th>{game.away}</th>
-                <th>GP</th>
-                <th>{game.home}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.label}>
-                  <th scope="row">{r.label}</th>
-                  {r.sides.map((s, i) => (
-                    <React.Fragment key={i}>
-                      <td>{count(s.n)}</td>
-                      <td>
-                        {fmt(s.value, pct ? "%" : "", 1)}
-                        {s.attempts > 0 && " (" + s.attempts + ")"}
-                      </td>
-                    </React.Fragment>
+          <div className="row">
+            <h3>Team weather splits</h3>
+            <div className="wxControls">
+              <select
+                aria-label="Team weather metric"
+                value={metric}
+                onChange={(e) => pick(e.target.value)}
+              >
+                {Object.keys(teamStats).map((k) => (
+                  <option key={k}>{k}</option>
+                ))}
+              </select>
+              <Range year={game.year} only={only} change={change} />
+            </div>
+          </div>
+          <small>
+            Earlier games only · Regular season and playoffs ·{" "}
+            {pct
+              ? metric === "Rush share %"
+                ? "Carries as a share of carries and pass attempts"
+                : "Made field goals per attempt · Attempts in parentheses"
+              : "Yards per game"}
+          </small>
+          {!rows ? (
+            <Pending error={error} />
+          ) : !rows[0].sides.some((t) => t.n) ? (
+            <p>No earlier games with recorded conditions for this range.</p>
+          ) : (
+            <>
+              <table aria-label="Team performance by weather">
+                <thead>
+                  <tr>
+                    <th>Conditions</th>
+                    <th>GP</th>
+                    <th>{game.away}</th>
+                    <th>GP</th>
+                    <th>{game.home}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r) => (
+                    <tr key={r.label}>
+                      <th scope="row">{r.label}</th>
+                      {r.sides.map((s, i) => (
+                        <React.Fragment key={i}>
+                          <td>{count(s.n)}</td>
+                          <td>
+                            {fmt(s.value, pct ? "%" : "", 1)}
+                            {s.attempts > 0 && " (" + s.attempts + ")"}
+                          </td>
+                        </React.Fragment>
+                      ))}
+                    </tr>
                   ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <Notes />
+                </tbody>
+              </table>
+              <Notes />
+            </>
+          )}
         </>
       )}
     </section>
@@ -266,15 +308,17 @@ export function TeamWeather({ game }) {
 }
 export function PlayerWeather({ seasons, cat, labels, phase, year }) {
   const { data, error } = useFeed("weather-history.json");
-  const [only, change] = useState(false);
+  const [only, change] = useState("all");
   const splits =
     data &&
     playerSplits(
-      Object.values(data).flat(),
+      Object.values(data)
+        .flat()
+        .filter((g) => only !== "recent" || g.year >= 2024),
       seasons,
       cat,
       labels,
-      only ? year : null,
+      only === "one" ? year : null,
     );
   return (
     <section className="wxHistory">

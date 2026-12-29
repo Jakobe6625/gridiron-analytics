@@ -24,6 +24,7 @@ for (const path of [
   ...assets,
   "kickoff.json",
   "weather-history.json",
+  "weather-study.json",
   "favicon.svg",
   "404.html",
   "profiles/index.json",

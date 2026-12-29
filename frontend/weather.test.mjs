@@ -135,6 +135,18 @@ test("bundled weather records correspond to completed games with unique particip
   const read = (name) =>
     JSON.parse(readFileSync(new URL(name, import.meta.url)));
   const archive = read("./public/weather-history.json");
+  const first = archive[2015][0];
+  const teams = teamSplits([first], { ...first, year: 2016 }, "Net passing yards");
+  assert.equal(teams[0].sides[0].n, 1);
+  const log = { year: 2015, week: first.week, team: first.away, opponent: first.home, stats: [80, 1, 1, 2, 0] };
+  const season = [{ year: 2015, games: [log] }];
+  const counts = (year) => playerSplits([first], season, "Passing",
+    ["Yds", "TD", "Cmp", "Att", "INT"], year).rows[0].n;
+  assert.equal(counts(2015), 1);
+  assert.equal(counts(2016), 0);
+  const study = read("./public/weather-study.json");
+  assert.equal(study.coverage.length, 12);
+  assert.equal(study.results.length, 3 * 5 * 12);
   for (const year of [2024, 2025, 2026]) {
     const games = read("./seasons/games-" + year + ".json");
     const seen = new Set();
