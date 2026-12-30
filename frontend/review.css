@@ -1,0 +1,132 @@
+.wxHistory .wxTabs {
+  margin-bottom: 16px;
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.wxReview .wxFilters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.wxFilters label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+.wxFilters select {
+  width: 100%;
+  min-width: 0;
+  max-width: 235px;
+}
+.wxReview table {
+  margin: 14px 0;
+  table-layout: fixed;
+  width: 100%;
+}
+.wxReview small {
+  display: block;
+  line-height: 1.55;
+}
+.wxReview details {
+  border-top: 1px solid var(--edge);
+  padding: 10px 0;
+}
+.wxReview summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.wxReview .wxMatch summary {
+  display: grid;
+  grid-template-columns: 1.2fr 0.6fr 1.5fr 1fr;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.wxMatch summary > span:first-child {
+  color: var(--accent);
+}
+.wxMatch summary > span:first-child:before {
+  content: "+ ";
+  font-family: var(--mono);
+}
+.wxMatch[open] summary > span:first-child:before {
+  content: "− ";
+}
+.wxMatch summary > span:nth-child(even) {
+  text-align: right;
+}
+.wxReview .wxMatch summary small:last-child {
+  margin-top: 3px;
+}
+.wxReview summary small {
+  margin: 2px 0 0;
+  font-weight: 400;
+  font-size: 12px;
+}
+.wxReview .wxEmpty {
+  border-top: 1px solid var(--edge);
+  padding: 14px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.wxMeter {
+  display: block;
+  position: relative;
+  padding-bottom: 4px;
+}
+.wxMeter:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 2px;
+  width: var(--bar);
+  background: var(--series1);
+}
+@media (max-width: 760px) {
+  .wxHistory .wxTabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .wxHistory .wxTabs button {
+    white-space: normal;
+    padding: 8px 3px;
+    font-size: 12px;
+  }
+  .wxReview .wxMatch summary {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .wxMatch summary > span:last-child {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    text-align: right;
+    font-size: 12px;
+  }
+  .wxReview .wxFilters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .wxFilters select {
+    font-size: 12px;
+    max-width: none;
+    padding: 7px 3px;
+  }
+  .wxFilters label:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+  .wxReview .wxMatch .wxPlot {
+    grid-column: 1/-1;
+  }
+}

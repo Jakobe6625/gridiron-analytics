@@ -462,6 +462,9 @@ The projection and accuracy models receive no weather inputs.
 In Matchups, choose **League study** below player projections to compare
 12 statistics across wind, cold, heat, rain and snow. Read the
 [findings, coverage audit and reproduction instructions](research/README.md).
+Choose **Forecast accuracy** to audit pregame forecasts or **Sensitivity**
+to compare each player with their own same-season performance. See
+[forecast grading, player matching and limitations](research/weather-review.md).
 The pregame archive is separate from observed conditions and projections.
 
 #### Historical splits
