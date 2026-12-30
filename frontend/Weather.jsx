@@ -9,10 +9,11 @@ import {
   teamStats,
 } from "./weather.mjs";
 import "./weather.css";
+import { ForecastReview, Sensitivity } from "./WeatherReview.jsx";
 import WeatherStudy from "./WeatherStudy.jsx";
 const remote =
   "https://raw.githubusercontent.com/Jakobe6625/gridiron-analytics/refs/heads/main/frontend/public/";
-function useFeed(name) {
+function useFeed(name, archive = false) {
   const [state, set] = useState({});
   useEffect(() => {
     if (!name) return;
@@ -26,6 +27,16 @@ function useFeed(name) {
       if (!response.ok) throw Error();
       const data = await response.json();
       if (!data || typeof data !== "object" || Array.isArray(data))
+        throw Error();
+      if (
+        name === "weather/review.json" &&
+        (!data.current ||
+          !data.paired ||
+          !Array.isArray(data.results) ||
+          !Array.isArray(data.matches))
+      )
+        throw Error();
+      if (archive && (!data[2015]?.games || !data[2025]?.players))
         throw Error();
       if (
         name === "weather-history.json" &&
@@ -56,7 +67,14 @@ function useFeed(name) {
         if (active) set((prev) => (prev.data ? prev : { data: local }));
       } catch {}
       try {
+        if (archive && local) return;
         const next = await read(remote);
+        if (
+          local &&
+          name === "weather/review.json" &&
+          next.through < local.through
+        )
+          return;
         if (
           local &&
           ((name === "weather-history.json" &&
@@ -77,7 +95,7 @@ function useFeed(name) {
       stop.abort();
       clearInterval(timer);
     };
-  }, [name]);
+  }, [name, archive]);
   return state;
 }
 const fmt = (n, suffix = "", digits = 0) =>
@@ -206,8 +224,13 @@ export function TeamWeather({ game }) {
   const { data, error } = useFeed("weather-history.json");
   const [metric, pick] = useState(Object.keys(teamStats)[0]);
   const [only, change] = useState("all");
-  const [league, showLeague] = useState(false);
-  const study = useFeed(league ? "weather-study.json" : null);
+  const [tab, choose] = useState("Teams");
+  const study = useFeed(tab === "League study" ? "weather-study.json" : null);
+  const review = useFeed(
+    ["Forecast accuracy", "Sensitivity"].includes(tab)
+      ? "weather/review.json"
+      : null,
+  );
   const rows =
     data &&
     teamSplits(
@@ -222,19 +245,31 @@ export function TeamWeather({ game }) {
   return (
     <section className="wxHistory">
       <div
-        className="switch"
-        style={{ width: "fit-content", marginBottom: 14 }}
+        className="switch wxTabs"
         aria-label="Weather comparison"
         role="group"
       >
-        <button aria-pressed={!league} onClick={() => showLeague(false)}>
-          Teams
-        </button>
-        <button aria-pressed={league} onClick={() => showLeague(true)}>
-          League study
-        </button>
+        {["Teams", "League study", "Forecast accuracy", "Sensitivity"].map(
+          (label) => (
+            <button
+              key={label}
+              aria-pressed={tab === label}
+              onClick={() => choose(label)}
+            >
+              {label}
+            </button>
+          ),
+        )}
       </div>
-      {league ? (
+      {tab === "Forecast accuracy" || tab === "Sensitivity" ? (
+        !review.data ? (
+          <Pending error={review.error} />
+        ) : tab === "Forecast accuracy" ? (
+          <ForecastReview review={review.data} />
+        ) : (
+          <Sensitivity review={review.data} useFeed={useFeed} />
+        )
+      ) : tab === "League study" ? (
         study.data ? (
           <WeatherStudy study={study.data} />
         ) : (

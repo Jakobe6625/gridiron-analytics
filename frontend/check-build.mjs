@@ -25,6 +25,9 @@ for (const path of [
   "kickoff.json",
   "weather-history.json",
   "weather-study.json",
+  ...["QB", "RB", "WR", "TE", "Defense", "K", "review"].map(
+    (k) => "weather/" + k + ".json",
+  ),
   "favicon.svg",
   "404.html",
   "profiles/index.json",
