@@ -13,7 +13,7 @@ import { ForecastReview, Sensitivity } from "./WeatherReview.jsx";
 import WeatherStudy from "./WeatherStudy.jsx";
 const remote =
   "https://raw.githubusercontent.com/Jakobe6625/gridiron-analytics/refs/heads/main/frontend/public/";
-function useFeed(name, archive = false) {
+export function useFeed(name, archive = false) {
   const [state, set] = useState({});
   useEffect(() => {
     if (!name) return;
@@ -27,6 +27,16 @@ function useFeed(name, archive = false) {
       if (!response.ok) throw Error();
       const data = await response.json();
       if (!data || typeof data !== "object" || Array.isArray(data))
+        throw Error();
+      if (
+        name === "weather/v4.json" &&
+        (data.version !== "wind-1" ||
+          !data.model ||
+          !data.preview ||
+          !data.locks ||
+          !Array.isArray(data.results) ||
+          !Number.isFinite(Date.parse(data.generated)))
+      )
         throw Error();
       if (
         name === "weather/review.json" &&
@@ -69,6 +79,12 @@ function useFeed(name, archive = false) {
       try {
         if (archive && local) return;
         const next = await read(remote);
+        if (
+          local &&
+          name === "weather/v4.json" &&
+          Date.parse(next.generated) < Date.parse(local.generated)
+        )
+          return;
         if (
           local &&
           name === "weather/review.json" &&

@@ -416,7 +416,7 @@ provide live scores.
   not a confirmed lineup. Select yards, touchdowns or any of eight defensive
   stats. Completed games show actual offensive yardage leaders and ties.
 - Stadium, roof and recorded temperature and wind come from nflverse where
-  available. No weather adjustment is applied. A historical observation
+  available. Average, Matchup and Trend remain unchanged. A historical observation
   cannot substitute for the forecast available at prediction time.
 
 After local ingestion, `python weekly.py 2024 2025 2026` combines nflverse
@@ -431,7 +431,10 @@ tests, run `python -m pytest test_weekly.py` and
 Open Matchups and choose a scheduled game. The forecast shows temperature,
 wind, gusts, precipitation probability and the forecast condition near
 kickoff. Open a player name to compare recorded performances by weather.
-The projection and accuracy models receive no weather inputs.
+The three original projection models and their accuracy tracker receive no
+weather inputs. The separate [V4 Wind experiment](research/wind-trial.md)
+shows single-game quarterback passing yards for 2026 regular-season games.
+Open the V4 scorecard below player projections for prospective comparisons.
 
 #### Forecast feed
 
