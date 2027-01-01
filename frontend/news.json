@@ -1,10 +1,70 @@
 {
   "stories": [
     {
+      "headline": "Joe Burrow rallies Bengals to AFC North title, calls it just 'a stepping stone'",
+      "href": "https://www.espn.com/nfl/story/_/id/50936077/joe-burrow-rallies-bengals-afc-north-title-see-stepping-stone",
+      "published": 1798788313000,
+      "image": "https://a.espncdn.com/photo/2027/0101/r1766174_600x400_3-2.jpg"
+    },
+    {
+      "headline": "Bengals pull off OT stunner against Ravens to clinch AFC North",
+      "href": "https://www.espn.com/nfl/story/_/id/50931670/2026-nfl-baltimore-ravens-cincinnati-bengals-week-17",
+      "published": 1798784809000,
+      "image": "https://a.espncdn.com/photo/2027/0101/r1766165_608x342_16-9.jpg"
+    },
+    {
+      "headline": "Bengals beat Ravens in OT to clinch AFC North title",
+      "href": "https://www.espn.com/video/clip/_/id/50935551/bengals-beat-ravens-ot-clinch-afc-north-title",
+      "published": 1798779380000,
+      "image": null
+    },
+    {
+      "headline": "Live tracking 2026 NFL playoff picture in Week 17: Bracket, seeds, draft order",
+      "href": "https://www.espn.com/espn/feature/story/_/id/50725352/2026-nfl-playoff-live-bracket-projections-seed-chances",
+      "published": 1798779198000,
+      "image": "https://a.espncdn.com/photo/2026/1217/nfl_playoffprobabilities_tt_1296x729.jpg"
+    },
+    {
+      "headline": "Week 17 TNF highlights: Bengals pull out OT win over Ravens",
+      "href": "https://www.espn.com/nfl/story/_/id/50931762/nfl-thursday-night-football-ravens-bengals-week-17",
+      "published": 1798779114000,
+      "image": "https://a.espncdn.com/photo/2027/0101/r1766147_576x324_16-9.jpg"
+    },
+    {
+      "headline": "Seahawks' Byron Murphy II 'mad as hell' over Pro Bowl snub, vows to make foes pay",
+      "href": "https://www.espn.com/nfl/story/_/id/50934281/seahawks-dt-byron-murphy-mad-hell-pro-bowl-snub",
+      "published": 1798776027000,
+      "image": "https://a.espncdn.com/photo/2026/1010/r1728494_600x400_3-2.jpg"
+    },
+    {
       "headline": "Sources: 49ers expected to be without Christian McCaffrey (kidney) vs. Eagles",
       "href": "https://www.espn.com/nfl/story/_/id/50933338/sources-49ers-christian-mccaffrey-likely-vs-eagles",
-      "published": 1798762689000,
+      "published": 1798772488000,
       "image": "https://a.espncdn.com/photo/2026/1116/r1746434_600x600_1-1.jpg"
+    },
+    {
+      "headline": "Bengals fans bring black-and-white tiger stripes to the stands against Ravens",
+      "href": "https://www.espn.com/nfl/story/_/id/50933758/bengals-black-white-paycor-stadium-stripe",
+      "published": 1798771428000,
+      "image": "https://a.espncdn.com/photo/2027/0101/r1766131_608x342_16-9.png"
+    },
+    {
+      "headline": "NFL Week 17 uniforms: Bengals go all-white, Ravens counter with 'Darkness Falls'",
+      "href": "https://www.espn.com/nfl/story/_/id/50914016/nfl-week-17-uniforms",
+      "published": 1798770795000,
+      "image": "https://a.espncdn.com/photo/2026/1230/16x9.jpg"
+    },
+    {
+      "headline": "Fantasy football flex and superflex rankings for Week 17",
+      "href": "https://www.espn.com/fantasy/football/story/_/id/50910582/fantasy-football-superflex-rankings-2026-qb-rb-wr-te",
+      "published": 1798768034000,
+      "image": "https://a.espncdn.com/photo/2026/1229/r1765279_1296x729_16-9.jpg"
+    },
+    {
+      "headline": "Cowboys' George Pickens says punctuality questions to be kept in-house",
+      "href": "https://www.espn.com/nfl/story/_/id/50932344/george-pickens-talks-punctuality-status-cowboys",
+      "published": 1798763183000,
+      "image": "https://a.espncdn.com/photo/2026/1108/r1742981_600x600_1-1.jpg"
     },
     {
       "headline": "Dressed for the occasion: Joe Burrow leads best NFL arrivals of Week 17",
@@ -31,35 +91,11 @@
       "image": "https://a.espncdn.com/photo/2026/1221/r1762929_2_600x600_1-1.jpg"
     },
     {
-      "headline": "Cowboys' George Pickens says punctuality questions to be kept in-house",
-      "href": "https://www.espn.com/nfl/story/_/id/50932344/george-pickens-talks-punctuality-status-cowboys",
-      "published": 1798754828000,
-      "image": "https://a.espncdn.com/photo/2026/1108/r1742981_600x600_1-1.jpg"
-    },
-    {
       "headline": "Chiefs WR Worthy (shoulder) out vs. Chargers, missing first game of season",
       "href": "https://www.espn.com/nfl/story/_/id/50931954/chiefs-wr-worthy-shoulder-chargers",
       "published": 1798753248000,
       "image": "https://a.espncdn.com/photo/2026/1108/r1743175_1296x729_16-9.jpg"
-    },
-    {
-      "headline": "Live tracking 2026 NFL playoff picture in Week 17: Bracket, seeds, draft order",
-      "href": "https://www.espn.com/espn/feature/story/_/id/50725352/2026-nfl-playoff-live-bracket-projections-seed-chances",
-      "published": 1798753045000,
-      "image": "https://a.espncdn.com/photo/2026/1217/nfl_playoffprobabilities_tt_1296x729.jpg"
-    },
-    {
-      "headline": "NFL Week 17 uniforms: Bengals go all-white, Ravens counter with 'Darkness Falls'",
-      "href": "https://www.espn.com/nfl/story/_/id/50914016/nfl-week-17-uniforms",
-      "published": 1798752678000,
-      "image": "https://a.espncdn.com/photo/2026/1230/16x9.jpg"
-    },
-    {
-      "headline": "Vikings, with glut of QBs, waive veteran Carson Wentz",
-      "href": "https://www.espn.com/nfl/story/_/id/50931510/vikings-glut-qbs-waive-veteran-carson-wentz",
-      "published": 1798752292000,
-      "image": "https://a.espncdn.com/photo/2026/1107/r1742710_1296x729_16-9.jpg"
     }
   ],
-  "checked": 1798762957727
+  "checked": 1798789022598
 }
