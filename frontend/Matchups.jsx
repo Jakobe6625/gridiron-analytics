@@ -13,7 +13,8 @@ import a from "./seasons/games-2024.json?raw";
 import b from "./seasons/games-2025.json?raw";
 import c from "./seasons/games-2026.json?raw";
 import "./weekly.css";
-import { Kickoff, TeamWeather } from "./Weather.jsx";
+import WindTrial from "./WindTrial.jsx";
+import { Kickoff, TeamWeather, useFeed } from "./Weather.jsx";
 
 const archive = [a, b, c].flatMap((raw, i) =>
   JSON.parse(raw).map((g) => ({ ...g, year: 2024 + i })),
@@ -313,6 +314,9 @@ export default function Matchups({
     slate.find((g) => g.away === choice) ||
     slate.find((g) => !g.scores) ||
     slate[0];
+  const trial = useFeed(
+    game.year === 2026 && week <= 18 ? "weather/v4.json" : null,
+  );
   const prior = games.filter((g) => g.week < week && g.week <= 18 && g.scores);
   const series = history(
     [...archive.filter((g) => g.year < year), ...games],
@@ -487,6 +491,9 @@ export default function Matchups({
             </details>
           )}
           <Players key={week + game.away} {...{ season, game, openPlayer }} />
+          {game.year === 2026 && week <= 18 && (
+            <WindTrial game={game} {...trial} />
+          )}
           <TeamWeather key={year} game={game} />
           <section className="meetings">
             <div className="row">

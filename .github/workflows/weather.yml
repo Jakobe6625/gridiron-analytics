@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/weather.yml", "forecast_archive.py", "kickoff_weather.py", "venues.json"]
+    paths: [".github/workflows/weather.yml", "forecast_archive.py", "kickoff_weather.py", "wind_trial.py", "venues.json"]
 
 permissions:
   contents: write
@@ -33,11 +33,23 @@ jobs:
       - name: Fetch Open-Meteo forecast snapshot
         run: python kickoff_weather.py
       - name: Publish the weather cache and pregame archive
+        id: publish_cache
         run: |
           git add frontend/public/kickoff.json research/forecasts/2026.jsonl
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh kickoff forecasts"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Record the experimental QB trial independently
+        if: ${{ !cancelled() && steps.publish_cache.outcome != 'failure' }}
+        run: |
+          python wind_trial.py
+          git add frontend/public/weather/v4.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update experimental QB forecasts and matched results"
           git pull --rebase origin main
           git push origin HEAD:main

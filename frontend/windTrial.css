@@ -1,0 +1,106 @@
+.windTrial .row strong,
+.windTrial summary,
+.windTrial td b {
+  color: var(--accent);
+}
+.windTrial .row strong,
+.windTrial p {
+  font-size: 13px;
+}
+.windTrial summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.windTrial .windInfo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+.windInfo span {
+  border-top: 1px solid var(--edge);
+  padding-top: 9px;
+}
+.windInfo b {
+  font: 600 14px var(--mono);
+}
+.windTrial small {
+  display: block;
+  line-height: 1.5;
+  margin: 4px 0;
+}
+.windTrial table {
+  width: 100%;
+  margin: 12px 0;
+}
+.windTrial table :is(th, td) {
+  text-align: right;
+  padding: 8px 5px;
+  font-size: 13px;
+}
+.windTrial table th:first-child {
+  text-align: left;
+  white-space: normal;
+}
+.windTrial tbody td {
+  font-family: var(--mono);
+}
+.windTrial tbody th small {
+  margin: 0;
+}
+.windTrial .windBoard,
+.windTrial details {
+  border-top: 1px solid var(--edge);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.windBoard .row {
+  margin-top: 12px;
+}
+@media (max-width: 760px) {
+  .windTrial table :is(th, td) {
+    font-size: 11px;
+    padding: 7px 2px;
+  }
+  .windTrial .windInfo {
+    font-size: 11px;
+  }
+  .windInfo b {
+    font-size: 12px;
+  }
+  .windTrial table[aria-label^="Experimental"] thead {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .windTrial table[aria-label^="Experimental"] :is(tbody, tr) {
+    display: block;
+  }
+  .windTrial table[aria-label^="Experimental"] tr {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .windTrial table[aria-label^="Experimental"] th {
+    grid-column: 1/-1;
+    background: var(--head);
+    padding-inline: 6px;
+  }
+  .windTrial tbody th small {
+    display: inline;
+    margin-left: 8px;
+  }
+  .windTrial td[data-label]::before {
+    display: block;
+    content: attr(data-label);
+    font:
+      500 10px Inter,
+      sans-serif;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .windTrial td[data-label="Actual"] {
+    grid-column: 1/-1;
+  }
+}
